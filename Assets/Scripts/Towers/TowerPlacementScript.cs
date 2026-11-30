@@ -3,31 +3,36 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class TowerPlacementScript : MonoBehaviour
+namespace workshopTD
 {
-    [SerializeField] private InputActionReference selectTile;
-    [SerializeField] private GameObject currentTileCibled;
-    public LayerMask towerPlacement;
-    void Start()
+    public class TowerPlacementScript : MonoBehaviour
     {
-        
-    }
-
-    void Update()
-    {
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        [SerializeField] private InputActionReference selectTile;
+        [SerializeField] private GameObject currentTileCibled;
+        public LayerMask towerPlacement;
+        void Start()
         {
-             Vector2 mousePos = Mouse.current.position.ReadValue();
-             Ray ray = Camera.main.ScreenPointToRay(mousePos);
-             RaycastHit hit;
-             if (Physics.Raycast(ray, out hit, towerPlacement))
-             {
-                Debug.Log("Founded a tile!");
-             } else
+        
+        }
+
+        void Update()
+        {
+            if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
             {
-                Debug.Log("No tile founded!");
+                 Vector2 mousePos = Mouse.current.position.ReadValue();
+                 Ray ray = Camera.main.ScreenPointToRay(mousePos);
+                 RaycastHit hit;
+                 if (Physics.Raycast(ray, out hit, towerPlacement))
+                 {
+                    currentTileCibled = hit.collider.gameObject;
+                    Debug.Log("Tile founded!");
+                 } else
+                 {
+                    Debug.Log("No tile founded!");
+                 }
             }
         }
+
     }
 
 }
