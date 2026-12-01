@@ -14,11 +14,14 @@ namespace workshopTD
 
         [Header("Tower Deadzone")]
         [SerializeField] private float deadZone;
+        [SerializeField] private float gridSize = 1f;
 
         public LayerMask groundLayer;
+        public LayerMask towerLayer;
 
-        void Start()
+        void Awake()
         {
+            //enabled = false;
         }
 
         void Update()
@@ -29,43 +32,42 @@ namespace workshopTD
 
             if (Physics.Raycast(ray, out hit, Mathf.Infinity, groundLayer))
             {
-                Collider[] colliders = Physics.OverlapBox(hit.point, new Vector3(deadZone, 0f, deadZone));
+                Vector3 gridPoint = new Vector3(
+                    Mathf.Round(hit.point.x / gridSize) * gridSize,
+                    hit.point.y,
+                    Mathf.Round(hit.point.z / gridSize) * gridSize
+                );
+
                 if (currentTower == null)
                 {
-                    //if (towerPrefabTest.GetComponent<TowerScript>().towerCost <= FindAnyObjectByType<GoldManagerScript>().goldAmount)
-                    //{
-                    currentTower = Instantiate(towerPrefabTest, hit.point, Quaternion.identity);
-                    //}
+                    currentTower = Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
                 }
-
                 else
                 {
-                    currentTower.transform.position = hit.point;
+                    currentTower.transform.position = gridPoint;
                 }
 
-                //Checking numbers of colliders to know if it can place towers (if it works, it works. I'll modify it later)
+                Collider[] colliders = Physics.OverlapBox(gridPoint, new Vector3(deadZone, 0f, deadZone), Quaternion.identity, towerLayer);
+                bool canPlace = true;
+
+                foreach (Collider col in colliders)
+                {
+                    if (col.gameObject == currentTower) continue;
+                    canPlace = false;
+                    break;
+                }
+
                 Renderer previewRenderer = currentTower.GetComponentInChildren<Renderer>();
+                previewRenderer.material.color = canPlace ? Color.green : Color.red;
 
-                if (colliders.Length >= 6)
+                if (canPlace && placeTower != null && placeTower.action.WasPressedThisFrame())
                 {
-                    previewRenderer.material.color = Color.red;
-                }
-                else
-                {
-                    previewRenderer.material.color = Color.green;
-                }
-
-                if (placeTower != null && placeTower.action.WasPressedThisFrame() && colliders.Length < 6)
-                {
-                    //if (towerPrefabTest.GetComponent<TowerScript>().towerCost <= FindAnyObjectByType<GoldManagerScript>().goldAmount)
-                    //{
-                    //FindAnyObjectByType<GoldManagerScript>().TakeGold(towerPrefabTest.GetComponent<TowerScript>().towerCost);
-                    Instantiate(towerPrefabTest, hit.point, Quaternion.identity);
-                    //}
+                    Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
+                    Destroy(currentTower);
+                    currentTower = null;
                 }
             }
-
         }
-
     }
 }
+
