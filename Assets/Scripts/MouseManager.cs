@@ -13,10 +13,27 @@ namespace workshopTD
 
     public class MouseManager : MonoBehaviour
     {
-        [SerializeField] private SpellData holdSpell;
+        #region serialized
+        [Header("SerializedFields")]
+        [SerializeField] private GameObject circlePrefab;
+        #endregion
+
+        #region logic
+        private SpellData holdSpell;
 
         private MouseState mouseState;
         private InputAction clickAction;
+        #endregion
+
+        #region feedback
+        private GameObject circleInstance;
+        private Material CircleMaterial;
+
+        private bool validPosition;
+        [SerializeField] private float radius = 10f;
+        private const float pointOffset = 0.5f;
+        #endregion
+
 
         #region Gizmos
         Ray gizmoRay;
@@ -28,6 +45,15 @@ namespace workshopTD
         private void Start()
         {
             clickAction = InputSystem.actions.FindAction("Click");
+            if (circlePrefab != null)
+            {
+                circleInstance = Instantiate(circlePrefab);
+                float EulerX = circleInstance.transform.localEulerAngles.x;
+                if (EulerX > 90.1f || EulerX < 89.9f)
+                    circleInstance.transform.forward = Vector3.down;
+                circleInstance.SetActive(false);
+                CircleMaterial = circleInstance.GetComponent<Renderer>().material;
+            }
         }
 
         private void Update()
@@ -37,13 +63,20 @@ namespace workshopTD
                 case MouseState.Idle:
                     break;
                 case MouseState.HoldSpell:
-                    if (!IsHoveringUI())
+                    bool hoverUI = IsHoveringUI();
+                    if (Cursor.visible != hoverUI)
                     {
-                        UpdateGizmoPoint();
+                        SetMouseVisibile(hoverUI);
+                    }
+
+                    if (!hoverUI)
+                    {
+                        CheckMouseRay();
+                        UpdateFeedback();
                         if (clickAction.WasPressedThisFrame())
                         {
                             Debug.Log("Clicked with spell");
-                            mouseState = MouseState.Idle;
+                            ClearState();
                         }
                     }
                     break;
@@ -52,8 +85,21 @@ namespace workshopTD
 
         public void SetHoldSpell(SpellData spell)
         {
-            holdSpell = spell;
             mouseState = MouseState.HoldSpell;
+            SetMouseVisibile(false);
+            holdSpell = spell;
+        }
+
+        public void ClearState()
+        {
+            mouseState = MouseState.Idle;
+            SetMouseVisibile(true);
+            holdSpell = null;
+        }
+
+        private static void SetMouseVisibile(bool value)
+        {
+            Cursor.visible = value;
         }
 
         //shout outs unity forums
@@ -77,20 +123,31 @@ namespace workshopTD
 
             return false;
         }
-        private void UpdateGizmoPoint()
+
+        private void CheckMouseRay()
         {
             Ray ray = Camera.main.ScreenPointToRay(Pointer.current.position.ReadValue());
             gizmoRay = ray;
+
             if (Physics.Raycast(ray, out RaycastHit hit, 100f))
             {
-
-                gizmoPoint = hit.point;
                 rayHasHit = true;
+                gizmoPoint = hit.point;
+                validPosition = Vector3.Dot(hit.normal, Vector3.up) > 0.8f;
             }
             else
             {
                 rayHasHit = false;
             }
+        }
+        private void UpdateFeedback()
+        {
+            circleInstance.SetActive(rayHasHit);
+            circleInstance.transform.localScale = Vector3.one * radius;
+            Vector3 circlePos = gizmoPoint + (Vector3.up * pointOffset);
+            circleInstance.transform.position = circlePos;
+            int val = validPosition ? 1 : 0;
+            CircleMaterial.SetInt("_ValidPos", val);
         }
 
         private void OnDrawGizmos()
