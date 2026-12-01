@@ -1,16 +1,24 @@
+//Code made by VEROT Loïc
+
 using UnityEngine;
+using UnityEngine.UI;
 
-public class EnemyScript : MonoBehaviour
+namespace workshopTD
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class EnemyScript : MonoBehaviour
     {
-        
+        [Header("Enemy Options")]
+        [Range(1, 8)]
+        [SerializeField] private int goldDropMin;
+        [Range(8, 20)]
+        [SerializeField] private int goldDropMax;
+        //[SerializeField] private GoldManagerScript goldManager;
+        private int goldDropFinal;
+
+        [Header("Enemy Life")]
+        [SerializeField] private Slider lifebar;
+        [Range(0, 100)]
+        [SerializeField] private int life;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

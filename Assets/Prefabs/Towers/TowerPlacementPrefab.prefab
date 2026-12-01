@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5425043245054601305}
   - component: {fileID: 5896283795006204362}
   - component: {fileID: 3383318000857800236}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TowerPlacementPrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
