@@ -28,6 +28,7 @@ namespace workshopTD
                     Debug.Log("Tile founded!");
                  } else
                  {
+                    currentTileCibled = null;
                     Debug.Log("No tile founded!");
                  }
             }
