@@ -1,7 +1,12 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName ="Spell", menuName ="Scriptable Objects/Spell")]
-public class SpellData : ScriptableObject
+namespace workshopTD
 {
+
+    [CreateAssetMenu(fileName = "Spell", menuName = "Scriptable Objects/Spell")]
+    public class SpellData : ScriptableObject
+    {
+
+    }
 
 }

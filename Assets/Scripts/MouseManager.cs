@@ -13,9 +13,17 @@ namespace workshopTD
 
     public class MouseManager : MonoBehaviour
     {
+        [SerializeField] private SpellData holdSpell;
+
         private MouseState mouseState;
-        public SpellData holdSpell { get; private set; }
         private InputAction clickAction;
+
+        #region Gizmos
+        Ray gizmoRay;
+        private Vector3 gizmoPoint;
+        private bool rayHasHit;
+        private const float rayLength = 20f;
+        #endregion
 
         private void Start()
         {
@@ -29,12 +37,14 @@ namespace workshopTD
                 case MouseState.Idle:
                     break;
                 case MouseState.HoldSpell:
-                    if (clickAction.WasPressedThisFrame())
+                    if (!IsHoveringUI())
                     {
-                        if (IsHoveringUI())
-                            break;
-                        Debug.Log("Clicked with spell");
-                        mouseState = MouseState.Idle;
+                        UpdateGizmoPoint();
+                        if (clickAction.WasPressedThisFrame())
+                        {
+                            Debug.Log("Clicked with spell");
+                            mouseState = MouseState.Idle;
+                        }
                     }
                     break;
             }
@@ -46,6 +56,9 @@ namespace workshopTD
             mouseState = MouseState.HoldSpell;
         }
 
+        //shout outs unity forums
+        //Inpsiration: rtilton1
+        //Webpage: https://discussions.unity.com/t/how-to-raycast-onto-a-unity-canvas-ui-image/782699/3
         private bool IsHoveringUI()
         {
             EventSystem current = EventSystem.current;
@@ -63,6 +76,36 @@ namespace workshopTD
             }
 
             return false;
+        }
+        private void UpdateGizmoPoint()
+        {
+            Ray ray = Camera.main.ScreenPointToRay(Pointer.current.position.ReadValue());
+            gizmoRay = ray;
+            if (Physics.Raycast(ray, out RaycastHit hit, 100f))
+            {
+
+                gizmoPoint = hit.point;
+                rayHasHit = true;
+            }
+            else
+            {
+                rayHasHit = false;
+            }
+        }
+
+        private void OnDrawGizmos()
+        {
+            switch (mouseState)
+            {
+                case MouseState.HoldSpell:
+                    Vector3 rayOrigin = gizmoRay.origin, rayDirection = gizmoRay.direction * rayLength;
+                    Gizmos.DrawRay(rayOrigin, rayDirection);
+                    if (rayHasHit)
+                    {
+                        Gizmos.DrawWireSphere(gizmoPoint, 1f);
+                    }
+                    break;
+            }
         }
     }
 }
