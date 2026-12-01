@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: 30e7b66d3eeed014b89f8a1045763cae
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - holdSpell: {instanceID: 0}
+  - circlePrefab: {fileID: 6559371652158135902, guid: 98945c8fbbcd51746a873a94d0b78b87, type: 3}
+  - circleMaterial: {fileID: 2100000, guid: 84c817f64d733ec45aa7ac072c3afa5a, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
