@@ -7,7 +7,8 @@ namespace workshopTD
     public class BaseSpell : MonoBehaviour
     {
         [SerializeField] private SpellData spellData;
-        internal SpellData SpellData { set => spellData = value; }
+        public SpellData SpellData => spellData;
+
 
         #region logic
         private Collider collider;

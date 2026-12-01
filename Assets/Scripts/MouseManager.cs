@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -21,6 +20,7 @@ namespace workshopTD
 
         #region logic
         private GameObject currentSpell;
+        private SpellData currentData;
 
         private MouseState mouseState;
         private InputAction clickAction;
@@ -31,7 +31,6 @@ namespace workshopTD
         private Material CircleMaterial;
 
         private bool validPosition;
-        [SerializeField] private float radius = 10f;
         private const float pointOffset = 0.5f;
         #endregion
 
@@ -87,6 +86,7 @@ namespace workshopTD
         public void SetHoldSpell(GameObject spell)
         {
             currentSpell = spell;
+            currentData = currentSpell.GetComponent<BaseSpell>().SpellData;
             mouseState = MouseState.HoldingSpell;
             SetMouseVisibile(false);
         }
@@ -104,6 +104,7 @@ namespace workshopTD
             mouseState = MouseState.Idle;
             SetMouseVisibile(true);
             currentSpell = null;
+            currentData = null;
             UpdateFeedback();
         }
 
@@ -159,7 +160,7 @@ namespace workshopTD
             }
 
             circleInstance.SetActive(true);
-            circleInstance.transform.localScale = Vector3.one * radius;
+            circleInstance.transform.localScale = Vector3.one * currentData.Size;
             Vector3 circlePos = rayPoint + (Vector3.up * pointOffset);
             circleInstance.transform.position = circlePos;
             int val = validPosition ? 1 : 0;

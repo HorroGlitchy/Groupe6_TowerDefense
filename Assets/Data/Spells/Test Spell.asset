@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 435672cc9f2a949478d86852c2606660, type: 3}
   m_Name: Test Spell
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.SpellData
-  coliMap: {fileID: 11400000, guid: 9e8f4427776092543a8e3853042d67c2, type: 2}
-  collider: 0
   duration: 3
+  size: 1
