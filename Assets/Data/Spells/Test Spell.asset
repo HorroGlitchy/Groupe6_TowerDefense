@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 435672cc9f2a949478d86852c2606660, type: 3}
   m_Name: Test Spell
   m_EditorClassIdentifier: Assembly-CSharp::SpellData
+  duration: 3
