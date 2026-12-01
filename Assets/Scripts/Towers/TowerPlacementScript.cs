@@ -9,6 +9,7 @@ namespace workshopTD
     {
         [Header("Placement Settings")]
         [SerializeField] private GameObject towerPrefabTest;
+        [SerializeField] private GameObject path;
         private GameObject currentTower;
         [SerializeField] private InputActionReference placeTower;
 
@@ -32,11 +33,21 @@ namespace workshopTD
 
             if (Physics.Raycast(ray, out hit, Mathf.Infinity, groundLayer))
             {
+                bool canPlace = true;
+
                 Vector3 gridPoint = new Vector3(
                     Mathf.Round(hit.point.x / gridSize) * gridSize,
                     hit.point.y,
                     Mathf.Round(hit.point.z / gridSize) * gridSize
                 );
+
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Path"))
+                {
+                    canPlace = false;
+                } else
+                {
+                    canPlace = true;
+                }
 
                 if (currentTower == null)
                 {
@@ -48,10 +59,11 @@ namespace workshopTD
                 }
 
                 Collider[] colliders = Physics.OverlapBox(gridPoint, new Vector3(deadZone, 0f, deadZone), Quaternion.identity, towerLayer);
-                bool canPlace = true;
+                
 
                 foreach (Collider col in colliders)
                 {
+                    Debug.Log(col.gameObject.name);
                     if (col.gameObject == currentTower) continue;
                     canPlace = false;
                     break;
@@ -65,9 +77,15 @@ namespace workshopTD
                     Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
                     Destroy(currentTower);
                     currentTower = null;
+                    enabled = false;
                 }
+            }
+
+
+            void ActivateTowerPlacement()
+            {
+                enabled = true;
             }
         }
     }
 }
-
