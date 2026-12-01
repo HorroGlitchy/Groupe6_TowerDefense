@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,7 +9,7 @@ namespace workshopTD
     public enum MouseState
     {
         Idle,
-        HoldSpell
+        HoldingSpell
     }
 
     public class MouseManager : MonoBehaviour
@@ -19,7 +20,7 @@ namespace workshopTD
         #endregion
 
         #region logic
-        private SpellData holdSpell;
+        private GameObject currentSpell;
 
         private MouseState mouseState;
         private InputAction clickAction;
@@ -37,7 +38,7 @@ namespace workshopTD
 
         #region Gizmos
         Ray gizmoRay;
-        private Vector3 gizmoPoint;
+        private Vector3 rayPoint;
         private bool rayHasHit;
         private const float rayLength = 20f;
         #endregion
@@ -62,7 +63,7 @@ namespace workshopTD
             {
                 case MouseState.Idle:
                     break;
-                case MouseState.HoldSpell:
+                case MouseState.HoldingSpell:
                     bool hoverUI = IsHoveringUI();
                     if (Cursor.visible != hoverUI)
                     {
@@ -75,7 +76,7 @@ namespace workshopTD
                         UpdateFeedback();
                         if (clickAction.WasPressedThisFrame())
                         {
-                            Debug.Log("Clicked with spell");
+                            CastSpell(rayPoint);
                             ClearState();
                         }
                     }
@@ -83,18 +84,26 @@ namespace workshopTD
             }
         }
 
-        public void SetHoldSpell(SpellData spell)
+        public void SetHoldSpell(GameObject spell)
         {
-            mouseState = MouseState.HoldSpell;
+            currentSpell = spell;
+            mouseState = MouseState.HoldingSpell;
             SetMouseVisibile(false);
-            holdSpell = spell;
+        }
+
+        private void CastSpell(Vector3 rayPoint)
+        {
+
+            GameObject clone = Instantiate(currentSpell);
+            clone.transform.position = rayPoint;
+            Debug.Log("Clicked with spell");
         }
 
         public void ClearState()
         {
             mouseState = MouseState.Idle;
             SetMouseVisibile(true);
-            holdSpell = null;
+            currentSpell = null;
             UpdateFeedback();
         }
 
@@ -133,7 +142,7 @@ namespace workshopTD
             if (Physics.Raycast(ray, out RaycastHit hit, 100f))
             {
                 rayHasHit = true;
-                gizmoPoint = hit.point;
+                rayPoint = hit.point;
                 validPosition = Vector3.Dot(hit.normal, Vector3.up) > 0.8f;
             }
             else
@@ -143,7 +152,7 @@ namespace workshopTD
         }
         private void UpdateFeedback()
         {
-            if (!(holdSpell != null && rayHasHit))
+            if (!(currentSpell != null && rayHasHit))
             {
                 circleInstance.SetActive(false);
                 return;
@@ -151,7 +160,7 @@ namespace workshopTD
 
             circleInstance.SetActive(true);
             circleInstance.transform.localScale = Vector3.one * radius;
-            Vector3 circlePos = gizmoPoint + (Vector3.up * pointOffset);
+            Vector3 circlePos = rayPoint + (Vector3.up * pointOffset);
             circleInstance.transform.position = circlePos;
             int val = validPosition ? 1 : 0;
             CircleMaterial.SetInt("_ValidPos", val);
@@ -161,12 +170,12 @@ namespace workshopTD
         {
             switch (mouseState)
             {
-                case MouseState.HoldSpell:
+                case MouseState.HoldingSpell:
                     Vector3 rayOrigin = gizmoRay.origin, rayDirection = gizmoRay.direction * rayLength;
                     Gizmos.DrawRay(rayOrigin, rayDirection);
                     if (rayHasHit)
                     {
-                        Gizmos.DrawWireSphere(gizmoPoint, 1f);
+                        Gizmos.DrawWireSphere(rayPoint, 1f);
                     }
                     break;
             }

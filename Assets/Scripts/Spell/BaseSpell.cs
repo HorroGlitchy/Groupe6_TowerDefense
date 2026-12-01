@@ -1,11 +1,13 @@
+using System;
 using UnityEngine;
 
 namespace workshopTD
 {
-    [RequireComponent(typeof(Collider))]
+    [Serializable, RequireComponent(typeof(Collider))]
     public class BaseSpell : MonoBehaviour
     {
         [SerializeField] private SpellData spellData;
+        internal SpellData SpellData { set => spellData = value; }
 
         #region logic
         private Collider collider;
@@ -24,6 +26,7 @@ namespace workshopTD
             {
                 throw new System.ArgumentException("Spell data cannot be null");
             }
+
             collider = GetComponent<Collider>();
             material = GetComponent<Renderer>().material;
             material.SetFloat(durationProperty, spellData.Duration);
@@ -31,6 +34,7 @@ namespace workshopTD
 
         private void Start()
         {
+            gameObject.transform.localScale = spellData.Size * Vector3.one;
             _elapsedTime = 0f;
             Destroy(gameObject, spellData.Duration);
 
