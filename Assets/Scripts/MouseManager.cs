@@ -95,6 +95,7 @@ namespace workshopTD
             mouseState = MouseState.Idle;
             SetMouseVisibile(true);
             holdSpell = null;
+            UpdateFeedback();
         }
 
         private static void SetMouseVisibile(bool value)
@@ -142,7 +143,13 @@ namespace workshopTD
         }
         private void UpdateFeedback()
         {
-            circleInstance.SetActive(rayHasHit);
+            if (!(holdSpell != null && rayHasHit))
+            {
+                circleInstance.SetActive(false);
+                return;
+            }
+
+            circleInstance.SetActive(true);
             circleInstance.transform.localScale = Vector3.one * radius;
             Vector3 circlePos = gizmoPoint + (Vector3.up * pointOffset);
             circleInstance.transform.position = circlePos;
