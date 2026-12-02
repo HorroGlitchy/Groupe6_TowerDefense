@@ -6,10 +6,17 @@ namespace workshopTD
     [RequireComponent(typeof(Collider))]
     public class BaseSpell : MonoBehaviour
     {
+        private enum SpellType
+        {
+            LightRay,
+            Blizzard,
+        }
+
         [SerializeField] protected SpellData spellData;
         public SpellData SpellData => spellData;
 
         #region logic
+        [SerializeField] private SpellType spellType;
         private List<EnemyScript> enemies;
         #endregion
 
@@ -76,6 +83,15 @@ namespace workshopTD
         protected virtual void SpellAction()
         {
             Debug.Log("Basic spell: " + gameObject.name);
+            switch (spellType)
+            {
+                case SpellType.FireBall:
+                    break;
+                case SpellType.LightRay:
+                    break;
+                case SpellType.Blizzard:
+                    break;
+            }
         }
 
         protected virtual float DistributeTicks()

@@ -14,6 +14,7 @@ namespace workshopTD
         [Header("Shape")]
         [SerializeField] private float sizeX = 1f;
         [SerializeField] private float sizeZ = 1f;
+        [SerializeField] private float castDelay = 1f;
         [SerializeField] private SpellShape shape = SpellShape.Circle;
 
         [Header("Tick (Ignore if not tick spell)")]
@@ -22,6 +23,7 @@ namespace workshopTD
         public UnityEvent validation;
 
         public Vector3 Size => Vector3.up + (Vector3.right * sizeX) + (Vector3.forward * sizeZ);
+        public float CastDelay => castDelay;
         public SpellShape Shape => shape;
         public int Ticks => ticks;
         public float TickDelay => duration / ticks;

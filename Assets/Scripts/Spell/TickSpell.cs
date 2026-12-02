@@ -4,8 +4,18 @@ using UnityEngine;
 
 namespace workshopTD
 {
+
+
     public class TickSpell : BaseSpell
     {
+        private enum SpellType
+        {
+            FireBall,
+            ThunderStorm,
+        }
+
+        [SerializeField] private SpellType spellType;
+
         #region tick
         private int tickCount;
         private WaitForSeconds tickDelay;
@@ -38,6 +48,12 @@ namespace workshopTD
         }
         private void TickAction()
         {
+            switch (spellType)
+            {
+                case SpellType.ThunderStorm:
+
+                    break;
+            }
             Debug.Log($"Tick spell: {transform.name}, count : {tickCount}");
         }
 
