@@ -35,7 +35,7 @@ namespace workshopTD
 
         private void Start()
         {
-            gameObject.transform.localScale = spellData.Size * Vector3.one;
+            gameObject.transform.localScale = spellData.Size;
             _elapsedTime = 0f;
             Destroy(gameObject, spellData.Duration);
 
