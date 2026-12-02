@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace workshopTD
 {
@@ -15,7 +16,7 @@ namespace workshopTD
     {
         #region serialized
         [Header("SerializedFields")]
-        [SerializeField] private GameObject circlePrefab;
+        [SerializeField, FormerlySerializedAs("circlePrefab")] private GameObject feedbackPrefab;
         #endregion
 
         #region logic
@@ -24,11 +25,15 @@ namespace workshopTD
 
         private MouseState mouseState;
         private InputAction clickAction;
+        private const float spellOffset = 0.5f;
         #endregion
 
         #region feedback
-        private GameObject circleInstance;
-        private Material CircleMaterial;
+        [Header("Feedback")]
+        [SerializeField] private Material circleMat;
+        [SerializeField] private Material boxMat;
+        private GameObject feedbackInstance;
+        private Renderer feedbackRenderer;
 
         private bool validPosition;
         private const float pointOffset = 0.5f;
@@ -45,14 +50,14 @@ namespace workshopTD
         private void Start()
         {
             clickAction = InputSystem.actions.FindAction("Click");
-            if (circlePrefab != null)
+            if (feedbackPrefab != null)
             {
-                circleInstance = Instantiate(circlePrefab);
-                float EulerX = circleInstance.transform.localEulerAngles.x;
+                feedbackInstance = Instantiate(feedbackPrefab);
+                float EulerX = feedbackInstance.transform.localEulerAngles.x;
                 if (EulerX > 90.1f || EulerX < 89.9f)
-                    circleInstance.transform.forward = Vector3.down;
-                circleInstance.SetActive(false);
-                CircleMaterial = circleInstance.GetComponent<Renderer>().material;
+                    feedbackInstance.transform.forward = Vector3.down;
+                feedbackInstance.SetActive(false);
+                feedbackRenderer = feedbackInstance.GetComponent<Renderer>();
             }
         }
 
@@ -73,7 +78,7 @@ namespace workshopTD
                     {
                         CheckMouseRay();
                         UpdateFeedback();
-                        if (clickAction.WasPressedThisFrame())
+                        if (clickAction.WasPressedThisFrame() && validPosition)
                         {
                             CastSpell(rayPoint);
                             ClearState();
@@ -88,14 +93,26 @@ namespace workshopTD
             currentSpell = spell;
             currentData = currentSpell.GetComponent<BaseSpell>().SpellData;
             mouseState = MouseState.HoldingSpell;
+
+            switch (currentData.Type)
+            {
+                case SpellType.Circle:
+                    if (circleMat != null)
+                        feedbackRenderer.material = circleMat;
+                    break;
+                case SpellType.Box:
+                    if (boxMat != null)
+                        feedbackRenderer.material = boxMat;
+                    break;
+            }
+
             SetMouseVisibile(false);
         }
 
         private void CastSpell(Vector3 rayPoint)
         {
-
             GameObject clone = Instantiate(currentSpell);
-            clone.transform.position = rayPoint;
+            clone.transform.position = rayPoint + (Vector3.up * spellOffset);
             Debug.Log("Clicked with spell");
         }
 
@@ -155,16 +172,17 @@ namespace workshopTD
         {
             if (!(currentSpell != null && rayHasHit))
             {
-                circleInstance.SetActive(false);
+                feedbackInstance.SetActive(false);
                 return;
             }
 
-            circleInstance.SetActive(true);
-            circleInstance.transform.localScale = Vector3.one * currentData.Size;
-            Vector3 circlePos = rayPoint + (Vector3.up * pointOffset);
-            circleInstance.transform.position = circlePos;
+            feedbackInstance.SetActive(true);
+
+            feedbackInstance.transform.localScale = currentData.Size;
+            Vector3 feedbackPos = rayPoint + (Vector3.up * pointOffset);
+            feedbackInstance.transform.position = feedbackPos;
             int val = validPosition ? 1 : 0;
-            CircleMaterial.SetInt("_ValidPos", val);
+            feedbackRenderer.material.SetInt("_ValidPos", val);
         }
 
         private void OnDrawGizmos()
