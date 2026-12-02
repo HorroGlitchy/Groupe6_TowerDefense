@@ -136,4 +136,4 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
-Assets/Prefabs/Spells/SpellDebug.prefab
+Assets/Prefabs/Spells/SPELL_ShapeDebug.prefab
