@@ -1,16 +1,55 @@
+using System;
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Splines;
 
 public class WaveManagerScript : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private SplineContainer currentSpline;
+    [SerializeField] private SplineAnimate currentAnimateSpline;
+    [SerializeField] private Wave[] waves;
+
+    [Serializable]
+    public struct Wave
     {
-        
+        public GameObject[] Enemy;
+        public float waitTilNextEnemy;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Start()
     {
-        
+        //Starting spawning the waves
+        currentAnimateSpline = currentSpline.GetComponent<SplineAnimate>();
+        StartCoroutine(WaveSpawnSystem());
+    }
+
+    private IEnumerator WaveSpawnSystem()
+    {
+        Vector3 splinePosition = currentSpline.EvaluatePosition(0);
+        Vector3 tangent = currentSpline.EvaluateTangent(1);
+
+        foreach (Wave wave in waves)
+        {
+            yield return StartCoroutine(WaitNextEnemy(wave, splinePosition, tangent));
+        }
+    }
+
+    private IEnumerator WaitNextEnemy(Wave wave, Vector3 splinePosition, Vector3 tangent)
+    {
+        foreach (GameObject enemy in wave.Enemy)
+        {
+            GameObject spawnedEnemy = Instantiate(enemy, splinePosition, Quaternion.LookRotation(tangent));
+            //Use Debug.Break(); when want to stop the game and see what happens at the frame.
+            //Click the pause button again in the editor to go to the next statement, if another Debug.Break(); is used.
+
+            //SplineAnimate enemyAnimation = spawnedEnemy.GetComponentInChildren<SplineAnimate>();
+
+            //if (enemyAnimation != null)
+            //{
+            //    enemyAnimation.Container = currentSpline;
+            //}
+
+            yield return new WaitForSeconds(wave.waitTilNextEnemy);
+        }
     }
 }

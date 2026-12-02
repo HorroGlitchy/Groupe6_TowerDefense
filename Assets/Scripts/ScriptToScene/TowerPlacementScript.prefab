@@ -44,8 +44,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4d854e6e88fab74982d8737e4912a1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.TowerPlacementScript
-  selectTile: {fileID: 0}
-  currentTileCibled: {fileID: 0}
-  towerPlacement:
+  towerPrefabTest: {fileID: 6059457577511774391, guid: 501b55c2ab27b35408ac55800c820fed, type: 3}
+  path: {fileID: 0}
+  placeTower: {fileID: 3001919216989983466, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  deadZone: 0
+  gridSize: 1
+  groundLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
+  towerLayer:
+    serializedVersion: 2
+    m_Bits: 0
