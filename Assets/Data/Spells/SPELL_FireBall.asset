@@ -10,7 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 435672cc9f2a949478d86852c2606660, type: 3}
-  m_Name: Test Spell
+  m_Name: SPELL_FireBall
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.SpellData
-  duration: 3
-  size: 1
+  duration: 0
+  sizeX: 1
+  sizeY: 1
+  type: 0
+  validation:
+    m_PersistentCalls:
+      m_Calls: []

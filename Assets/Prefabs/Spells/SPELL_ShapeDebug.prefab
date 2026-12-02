@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5197030245121394518}
   - component: {fileID: 5481828379055108071}
   m_Layer: 0
-  m_Name: SpellDebug
+  m_Name: SPELL_ShapeDebug
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02b59f9879601164197b035c50901cad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.SpellDebug_Data
-  data: {fileID: 11400000, guid: 3fab6f545ce484047810b217519ebd7e, type: 2}
+  data: {fileID: 11400000, guid: 772658a6288572c4bb295ca9bfa49408, type: 2}
   circleMat: {fileID: -876546973899608171, guid: 0e36a66b7f6468f488a9a7be44eb69b5, type: 3}
   boxMat: {fileID: -876546973899608171, guid: e2a8a589f08942144b96de81436a753d, type: 3}
 --- !u!33 &5197030245121394518
