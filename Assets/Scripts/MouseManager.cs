@@ -53,9 +53,6 @@ namespace workshopTD
             if (feedbackPrefab != null)
             {
                 feedbackInstance = Instantiate(feedbackPrefab);
-                float EulerX = feedbackInstance.transform.localEulerAngles.x;
-                if (EulerX > 90.1f || EulerX < 89.9f)
-                    feedbackInstance.transform.forward = Vector3.down;
                 feedbackInstance.SetActive(false);
                 feedbackRenderer = feedbackInstance.GetComponent<Renderer>();
             }

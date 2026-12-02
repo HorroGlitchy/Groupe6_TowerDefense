@@ -1,9 +1,8 @@
-using System;
 using UnityEngine;
 
 namespace workshopTD
 {
-    [Serializable, RequireComponent(typeof(Collider))]
+    [RequireComponent(typeof(Collider))]
     public class BaseSpell : MonoBehaviour
     {
         [SerializeField] private SpellData spellData;

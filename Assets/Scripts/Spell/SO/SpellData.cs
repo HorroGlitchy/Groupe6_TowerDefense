@@ -14,11 +14,11 @@ namespace workshopTD
         [Header("Properties")]
         [SerializeField] private float duration;
         [SerializeField] private float sizeX = 1f;
-        [SerializeField] private float sizeY = 1f;
+        [SerializeField] private float sizeZ = 1f;
         [SerializeField] private SpellShape type = SpellShape.Circle;
         public UnityEvent validation;
         public float Duration => duration;
-        public Vector3 Size => Vector3.forward + (Vector3.right * sizeX) + (Vector3.up * sizeY);
+        public Vector3 Size => Vector3.up + (Vector3.right * sizeX) + (Vector3.forward * sizeZ);
         public SpellShape Type => type;
 
         private void OnValidate()
