@@ -22,6 +22,10 @@ namespace workshopTD
             data.validation.AddListener(ValueChanged);
         }
 
+        private void OnValidate()
+        {
+            ValueChanged();
+        }
         private void OnEnable()
         {
             ResetListener();
