@@ -37,6 +37,7 @@ namespace workshopTD
 
         protected virtual void Start()
         {
+            enemies = new List<EnemyScript>();
             gameObject.transform.localScale = spellData.Size;
             elapsedTime = 0f;
             Destroy(gameObject, spellData.Duration);
