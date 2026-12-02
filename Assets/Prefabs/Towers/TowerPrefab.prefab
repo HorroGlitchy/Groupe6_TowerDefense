@@ -68,7 +68,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerScript
   towerDamage: 10
-  towerCost: 0
+  towerCost: 100
   towerAttackCooldown: 1
   attackType: 0
   enemiesInTowerDetection: []

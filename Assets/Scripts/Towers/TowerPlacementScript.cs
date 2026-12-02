@@ -51,7 +51,10 @@ namespace workshopTD
 
                 if (currentTower == null)
                 {
-                    currentTower = Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
+                    if (towerPrefabTest.GetComponent<TowerScript>().towerCost <= FindAnyObjectByType<CurrencyManagerScript>().goldAmount)
+                    {
+                        currentTower = Instantiate(towerPrefabTest, hit.point, Quaternion.identity);
+                    }
                 }
                 else
                 {
@@ -74,10 +77,15 @@ namespace workshopTD
 
                 if (canPlace && placeTower != null && placeTower.action.WasPressedThisFrame())
                 {
-                    Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
-                    Destroy(currentTower);
-                    currentTower = null;
-                    enabled = false;
+                    if (towerPrefabTest.GetComponent<TowerScript>().towerCost <= FindAnyObjectByType<CurrencyManagerScript>().goldAmount)
+                    {
+                        FindAnyObjectByType<CurrencyManagerScript>().TakeGold(towerPrefabTest.GetComponent<TowerScript>().towerCost);
+                        Instantiate(towerPrefabTest, hit.point, Quaternion.identity);
+
+                        //Destroy(currentTower);
+                        //currentTower = null;
+                        //enabled = false;
+                    }
                 }
             }
 

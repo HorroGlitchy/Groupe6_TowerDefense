@@ -94,7 +94,7 @@ public class TowerScript : MonoBehaviour
             return;
         }
 
-        //enemyScript.TakeDamage(damage, this);
+        enemyScript.TakeDamage(damage, this);
     }
 
     public void SetDestruction(GameObject target)
