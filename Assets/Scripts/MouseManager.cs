@@ -91,7 +91,7 @@ namespace workshopTD
             currentData = currentSpell.GetComponent<BaseSpell>().SpellData;
             mouseState = MouseState.HoldingSpell;
 
-            switch (currentData.Type)
+            switch (currentData.Shape)
             {
                 case SpellShape.Circle:
                     if (circleMat != null)
