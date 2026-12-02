@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 435672cc9f2a949478d86852c2606660, type: 3}
   m_Name: SPELL_Test
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.SpellData
-  duration: 3
-  sizeX: 10.18
-  sizeY: 7.6
-  type: 1
+  sizeX: 5
+  sizeZ: 5
+  shape: 0
+  ticks: 0
+  duration: 0
   validation:
     m_PersistentCalls:
       m_Calls: []

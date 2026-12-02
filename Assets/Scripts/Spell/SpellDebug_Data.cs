@@ -39,7 +39,7 @@ namespace workshopTD
         private void ValueChanged()
         {
             renderer = GetComponent<Renderer>();
-            switch (data.Type)
+            switch (data.Shape)
             {
                 case SpellShape.Circle:
                     renderer.material = circleMat;

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3534930094657058208}
   - component: {fileID: 624525535263693986}
   m_Layer: 2
-  m_Name: SpellFeedback
+  m_Name: SPELL_Feedback
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

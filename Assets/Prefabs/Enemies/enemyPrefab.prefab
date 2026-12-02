@@ -373,7 +373,7 @@ GameObject:
   - component: {fileID: 623957023800614072}
   - component: {fileID: 993342722008797108}
   - component: {fileID: 1730759923922350175}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: enemyPrefab
   m_TagString: Enemy
   m_Icon: {fileID: 0}
