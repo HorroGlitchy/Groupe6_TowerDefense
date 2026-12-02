@@ -1,6 +1,7 @@
 //Code made by VEROT Loïc
 
 using UnityEngine;
+using UnityEngine.Splines;
 using UnityEngine.UI;
 
 namespace workshopTD
@@ -19,6 +20,19 @@ namespace workshopTD
         [SerializeField] private Slider lifebar;
         [Range(0, 100)]
         [SerializeField] private int life;
+
+        private SplineAnimate splineAnimate;
+
+        private void Awake()
+        {
+            splineAnimate = GetComponentInChildren<SplineAnimate>();
+        }
+
+        private void Start()
+        {
+            splineAnimate.Play();
+        }
+
     }
 
 }

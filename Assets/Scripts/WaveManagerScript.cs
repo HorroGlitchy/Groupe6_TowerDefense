@@ -1,3 +1,5 @@
+//Code made by VEROT Loïc
+
 using System;
 using System.Collections;
 using UnityEngine;
@@ -5,9 +7,12 @@ using UnityEngine.Splines;
 
 public class WaveManagerScript : MonoBehaviour
 {
-    [SerializeField] private SplineContainer currentSpline;
-    [SerializeField] private SplineAnimate currentAnimateSpline;
+    private SplineContainer currentSpline;
+    //[SerializeField] private SplineAnimate currentAnimateSpline;
     [SerializeField] private Wave[] waves;
+    [SerializeField] private SplineContainer[] splines;
+
+    private int randomSpline;
 
     [Serializable]
     public struct Wave
@@ -18,8 +23,10 @@ public class WaveManagerScript : MonoBehaviour
 
     private void Start()
     {
+        randomSpline = UnityEngine.Random.Range(0, splines.Length);
+        currentSpline = splines[randomSpline];
         //Starting spawning the waves
-        currentAnimateSpline = currentSpline.GetComponent<SplineAnimate>();
+        //currentAnimateSpline = currentSpline.GetComponent<SplineAnimate>();
         StartCoroutine(WaveSpawnSystem());
     }
 
@@ -30,6 +37,8 @@ public class WaveManagerScript : MonoBehaviour
 
         foreach (Wave wave in waves)
         {
+            randomSpline = UnityEngine.Random.Range(0, splines.Length);
+            currentSpline = splines[randomSpline];
             yield return StartCoroutine(WaitNextEnemy(wave, splinePosition, tangent));
         }
     }
@@ -42,12 +51,12 @@ public class WaveManagerScript : MonoBehaviour
             //Use Debug.Break(); when want to stop the game and see what happens at the frame.
             //Click the pause button again in the editor to go to the next statement, if another Debug.Break(); is used.
 
-            //SplineAnimate enemyAnimation = spawnedEnemy.GetComponentInChildren<SplineAnimate>();
+            SplineAnimate enemyAnimation = spawnedEnemy.GetComponentInChildren<SplineAnimate>();
 
-            //if (enemyAnimation != null)
-            //{
-            //    enemyAnimation.Container = currentSpline;
-            //}
+            if (enemyAnimation != null)
+            {
+                enemyAnimation.Container = currentSpline;
+            }
 
             yield return new WaitForSeconds(wave.waitTilNextEnemy);
         }
