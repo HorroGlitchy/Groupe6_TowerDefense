@@ -91,7 +91,7 @@ namespace workshopTD
             currentData = currentSpell.GetComponent<BaseSpell>().SpellData;
             mouseState = MouseState.HoldingSpell;
 
-            switch (currentData.Type)
+            switch (currentData.Shape)
             {
                 case SpellShape.Circle:
                     if (circleMat != null)
@@ -154,7 +154,8 @@ namespace workshopTD
             Ray ray = Camera.main.ScreenPointToRay(Pointer.current.position.ReadValue());
             gizmoRay = ray;
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f))
+            int mask = LayerMask.GetMask("Default");
+            if (Physics.Raycast(ray, out RaycastHit hit, 100f, mask))
             {
                 rayHasHit = true;
                 rayPoint = hit.point;
