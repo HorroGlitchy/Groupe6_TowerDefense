@@ -154,7 +154,8 @@ namespace workshopTD
             Ray ray = Camera.main.ScreenPointToRay(Pointer.current.position.ReadValue());
             gizmoRay = ray;
 
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f))
+            int mask = LayerMask.GetMask("Default");
+            if (Physics.Raycast(ray, out RaycastHit hit, 100f, mask))
             {
                 rayHasHit = true;
                 rayPoint = hit.point;
