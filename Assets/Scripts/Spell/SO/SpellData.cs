@@ -3,7 +3,7 @@ using UnityEngine.Events;
 
 namespace workshopTD
 {
-    public enum SpellType
+    public enum SpellShape
     {
         Circle,
         Box
@@ -15,11 +15,11 @@ namespace workshopTD
         [SerializeField] private float duration;
         [SerializeField] private float sizeX = 1f;
         [SerializeField] private float sizeY = 1f;
-        [SerializeField] private SpellType type = SpellType.Circle;
+        [SerializeField] private SpellShape type = SpellShape.Circle;
         public UnityEvent validation;
         public float Duration => duration;
         public Vector3 Size => Vector3.forward + (Vector3.right * sizeX) + (Vector3.up * sizeY);
-        public SpellType Type => type;
+        public SpellShape Type => type;
 
         private void OnValidate()
         {

@@ -96,11 +96,11 @@ namespace workshopTD
 
             switch (currentData.Type)
             {
-                case SpellType.Circle:
+                case SpellShape.Circle:
                     if (circleMat != null)
                         feedbackRenderer.material = circleMat;
                     break;
-                case SpellType.Box:
+                case SpellShape.Box:
                     if (boxMat != null)
                         feedbackRenderer.material = boxMat;
                     break;
