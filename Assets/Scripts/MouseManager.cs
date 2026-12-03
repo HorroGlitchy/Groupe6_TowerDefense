@@ -87,23 +87,31 @@ namespace workshopTD
 
         public void SetHoldSpell(GameObject spell)
         {
-            currentSpell = spell;
-            currentData = currentSpell.GetComponent<BaseSpell>().SpellData;
-            mouseState = MouseState.HoldingSpell;
-
-            switch (currentData.Shape)
+            if (spell == null)
             {
-                case SpellShape.Circle:
-                    if (circleMat != null)
-                        feedbackRenderer.material = circleMat;
-                    break;
-                case SpellShape.Box:
-                    if (boxMat != null)
-                        feedbackRenderer.material = boxMat;
-                    break;
+                return;
             }
 
-            SetMouseVisibile(false);
+            if (spell.TryGetComponent<BaseSpell>(out BaseSpell component))
+            {
+                currentSpell = spell;
+                currentData = currentSpell.GetComponent<BaseSpell>().SpellData;
+                mouseState = MouseState.HoldingSpell;
+
+                switch (currentData.Shape)
+                {
+                    case SpellShape.Circle:
+                        if (circleMat != null)
+                            feedbackRenderer.material = circleMat;
+                        break;
+                    case SpellShape.Box:
+                        if (boxMat != null)
+                            feedbackRenderer.material = boxMat;
+                        break;
+                }
+
+                SetMouseVisibile(false);
+            }
         }
 
         private void CastSpell(Vector3 rayPoint)
