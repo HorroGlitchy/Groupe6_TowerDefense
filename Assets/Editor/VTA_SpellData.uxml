@@ -14,8 +14,11 @@
             <ui:EnumField label="Shape" type="workshopTD.SpellShape, Assembly-CSharp" binding-path="shape" value="Circle" name="Shape"/>
             <ui:FloatField label="Delay" name="Delay" binding-path="castDelay"/>
             <ui:FloatField label="Duration" binding-path="duration" name="Duration"/>
+            <ui:IntegerField label="Damage" binding-path="damage" name="Damage"/>
+            <ui:Slider label="Slow efficiency" high-value="100" binding-path="slowEfficiency" name="Slow"/>
         </ui:VisualElement>
         <ui:GroupBox text="Tick Spell Data" name="TickSpells" class="group-box container">
+            <ui:IntegerField label="Tick Damage" binding-path="tickDamage" name="TickDamage"/>
             <ui:SliderInt label="Ticks" high-value="50" show-input-field="true" name="tick" low-value="1" binding-path="ticks"/>
             <ui:VisualElement name="TickInterval" class="flex-row">
                 <ui:Label text="Tick interval, delay between ticks &#10;(ticks / duration)" binding-path="TickDelay" class="text-center"/>
