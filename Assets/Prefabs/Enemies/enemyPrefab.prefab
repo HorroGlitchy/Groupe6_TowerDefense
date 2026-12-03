@@ -154,7 +154,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 0}
   m_FillRect: {fileID: 341235150525526017}
   m_HandleRect: {fileID: 0}
@@ -510,10 +510,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d83382eff2bda6242bff2313415cec2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.EnemyScript
+  type: 0
   goldDropMin: 1
   goldDropMax: 8
+  currencyManager: {fileID: 0}
   lifebar: {fileID: 5286521412557505622}
   life: 100
+  onDeath:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!54 &-3371057263848567052
 Rigidbody:
   m_ObjectHideFlags: 0

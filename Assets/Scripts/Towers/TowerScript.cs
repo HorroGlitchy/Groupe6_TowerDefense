@@ -11,11 +11,17 @@ namespace workshopTD
 {
     public class TowerScript : MonoBehaviour
     {
-
         public enum AttackType
         {
             Solo,
             Zone
+        }
+
+        public enum EnemyCibled
+        {
+            Ground,
+            Air,
+            Both
         }
 
         [Header("Tower Options")]
@@ -24,6 +30,7 @@ namespace workshopTD
         [SerializeField] private float towerAttackCooldown;
         [SerializeField] private AttackType attackType;
         [SerializeField] private CurrencyManagerScript currencyManager;
+        [SerializeField] private EnemyCibled enemyCibled;
         private GameObject soloEnemyCibled;
         private float baseTimer = 0.01f;
         private float timer;
@@ -102,7 +109,7 @@ namespace workshopTD
                 return;
             }
 
-            enemyScript.TakeDamage(damage, this);
+            enemyScript.TakeDamage(damage);
         }
         private void EnemyDeath(GameObject enemy)
         {
