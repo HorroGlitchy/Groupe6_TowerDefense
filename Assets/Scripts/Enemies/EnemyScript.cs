@@ -13,7 +13,7 @@ namespace workshopTD
         [SerializeField] private int goldDropMin;
         [Range(8, 20)]
         [SerializeField] private int goldDropMax;
-        //[SerializeField] private GoldManagerScript goldManager;
+        [SerializeField] private CurrencyManagerScript currencyManager;
         private int goldDropFinal;
 
         [Header("Enemy Life")]
@@ -28,9 +28,31 @@ namespace workshopTD
             splineAnimate = GetComponentInChildren<SplineAnimate>();
         }
 
-        private void Start()
+        void Start()
         {
             splineAnimate.Play();
+            currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
+            print(currencyManager); 
+            lifebar.value = life;
+            lifebar.maxValue = life;
+        }
+
+
+        public void TakeDamage(int damage, TowerScript attackingTower)
+        {
+            life -= damage;
+            UpdateBar();
+            if (life <= 0)
+            {
+                goldDropFinal = Random.Range(goldDropMin, goldDropMax);
+                currencyManager.AddGold(goldDropFinal);
+                attackingTower.SetDestruction(gameObject);
+            }
+        }
+
+        private void UpdateBar()
+        {
+            lifebar.value = life;
         }
 
     }

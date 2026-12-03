@@ -20,7 +20,7 @@ public class TowerScript : MonoBehaviour
     [SerializeField] public int towerCost;
     [SerializeField] private float towerAttackCooldown;
     [SerializeField] private AttackType attackType;
-    //[SerializeField] private GoldManagerScript goldManager;
+    [SerializeField] private CurrencyManagerScript currencyManager;
     private GameObject soloEnemyCibled;
     private float baseTimer = 0.01f;
     private float timer;
@@ -28,6 +28,10 @@ public class TowerScript : MonoBehaviour
     //List of enemies in the tower's detection range
     [SerializeField] private List<GameObject> enemiesInTowerDetection = new List<GameObject>();
 
+    private void Start()
+    {
+        currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
+    }
     void Update()
     {
         if (enemiesInTowerDetection.Count == 0)
@@ -94,7 +98,7 @@ public class TowerScript : MonoBehaviour
             return;
         }
 
-        //enemyScript.TakeDamage(damage, this);
+        enemyScript.TakeDamage(damage, this);
     }
 
     public void SetDestruction(GameObject target)
