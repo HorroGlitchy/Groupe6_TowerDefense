@@ -10,7 +10,7 @@ namespace workshopTD
         public SpellData SpellData => spellData;
 
         #region logic
-        private List<EnemyScript> enemies;
+        protected List<EnemyScript> enemies;
         #endregion
 
         #region feedback
