@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.SpellData
   sizeX: 5
   sizeZ: 5
-  shape: 1
+  shape: 0
+  type: 0
+  castDelay: 1
   ticks: 5
   duration: 5
   validation:

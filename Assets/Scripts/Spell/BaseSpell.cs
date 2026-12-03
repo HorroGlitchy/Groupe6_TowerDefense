@@ -78,9 +78,14 @@ namespace workshopTD
             Debug.Log("Basic spell: " + gameObject.name);
             switch (spellData.Type)
             {
+                case SpellType.FireBall:
+                    FireBall();
+                    break;
                 case SpellType.Blizzard:
+                    Blizzard();
                     break;
                 case SpellType.LightRay:
+                    LightRay();
                     break;
             }
         }
@@ -90,6 +95,18 @@ namespace workshopTD
             return spellData.Duration / spellData.Ticks;
         }
 
+        private void FireBall()
+        {
+            Debug.Log("Fire Ball cast: initial");
+        }
+        private void Blizzard()
+        {
+            Debug.Log("Blizzard cast");
+        }
+        private void LightRay()
+        {
+            Debug.Log("Ray of Light cast");
+        }
         private void AdvanceShader()
         {
             material.SetFloat(timeProperty, elapsedTime);

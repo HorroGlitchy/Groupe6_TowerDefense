@@ -24,7 +24,6 @@ namespace workshopTD
         {
             tickCount = 0;
             base.Start();
-
         }
         protected override void SpellAction()
         {
@@ -44,12 +43,21 @@ namespace workshopTD
             switch (spellData.Type)
             {
                 case SpellType.FireBall:
+                    FireBallTick();
                     break;
                 case SpellType.ThunderStorm:
+                    ThunderStormTick();
                     break;
             }
-            Debug.Log($"Tick spell: {transform.name}, count : {tickCount}");
         }
 
+        private void FireBallTick()
+        {
+            Debug.Log($"FireBall Tick: {tickCount}");
+        }
+        private void ThunderStormTick()
+        {
+            Debug.Log($"ThunderStorm Tick: {tickCount}");
+        }
     }
 }

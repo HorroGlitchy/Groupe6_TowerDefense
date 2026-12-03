@@ -14,6 +14,7 @@ namespace workshopTD
         FireBall,
         ThunderStorm,
         Blizzard,
+        [InspectorName("Ray of Light")]
         LightRay,
     }
 
