@@ -1,4 +1,6 @@
 using System;
+using System.Configuration;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine.UIElements;
@@ -11,9 +13,10 @@ namespace workshopTD
     {
         #region visualelement
         private EnumField typeElem;
+        private FloatField duraElem;
+        private FloatField delayElem;
         private VisualElement tickInputContainer;
         private SliderInt tickElem;
-        private FloatField duraElem;
         private FloatField intervalElem;
         #endregion
 
@@ -32,15 +35,16 @@ namespace workshopTD
             if (typeElem != null)
                 typeElem.RegisterValueChangedCallback(TypeChange);
 
-            tickElem = root.Q<SliderInt>("tick");
-            duraElem = root.Q<FloatField>("duration");
             intervalElem = root.Query("TickInterval").Children<FloatField>().First();
 
+            tickElem = root.Q<SliderInt>("tick");
             if (tickElem != null)
                 tickElem.RegisterValueChangedCallback(TickChange);
 
+            duraElem = root.Q<FloatField>("Duration");
             if (duraElem != null)
                 duraElem.RegisterValueChangedCallback(ValueChange);
+
             return root;
         }
 
@@ -73,6 +77,11 @@ namespace workshopTD
 
         private void UpdateDelayCount()
         {
+            int targetCount = serializedObject.targetObjects.Length;
+            if (targetCount == 0 || targetCount > 1)
+                return;
+
+            SpellData sd = serializedObject.targetObject as SpellData;
             float interval = duraElem.value / tickElem.value;
             intervalElem.value = interval;
         }
