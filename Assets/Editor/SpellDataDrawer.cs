@@ -1,6 +1,6 @@
 using System;
 using UnityEditor;
-using UnityEngine;
+using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace workshopTD
@@ -9,17 +9,20 @@ namespace workshopTD
     [CustomEditor(typeof(SpellData)), CanEditMultipleObjects]
     public class SpellDataDrawer : Editor
     {
+        #region visualelement
         private EnumField typeElem;
         private VisualElement tickInputContainer;
         private SliderInt tickElem;
         private FloatField duraElem;
         private FloatField intervalElem;
+        #endregion
+
         public override VisualElement CreateInspectorGUI()
         {
             VisualTreeAsset tree = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/Editor/VTA_SpellData.uxml");
             if (tree == null)
             {
-                throw new System.ArgumentException("Failed to load visual tree asset: SpellData");
+                throw new ArgumentException("Failed to load visual tree asset: SpellData");
             }
 
             VisualElement root = tree.CloneTree();
@@ -44,12 +47,12 @@ namespace workshopTD
 
         private void TickChange(ChangeEvent<int> evt)
         {
-            UpdateDelayeCount();
+            UpdateDelayCount();
         }
 
         private void ValueChange(ChangeEvent<float> evt)
         {
-            UpdateDelayeCount();
+            UpdateDelayCount();
         }
         private void TypeChange(ChangeEvent<Enum> evt)
         {
@@ -68,11 +71,10 @@ namespace workshopTD
             }
         }
 
-        private void UpdateDelayeCount()
+        private void UpdateDelayCount()
         {
             float interval = duraElem.value / tickElem.value;
             intervalElem.value = interval;
         }
-
     }
 }

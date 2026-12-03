@@ -6,13 +6,13 @@
                 <ui:Slider label="X" binding-path="sizeX" high-value="50" show-input-field="true" low-value="0.01" class="unity-property-field"/>
             </ui:VisualElement>
             <ui:VisualElement name="sizeY">
-                <ui:Slider binding-path="sizeY" high-value="50" name="" show-input-field="true" label="Y" low-value="0.01" style="flex-grow: 1;"/>
+                <ui:Slider binding-path="sizeZ" high-value="50" name="" show-input-field="true" label="Y" low-value="0.01" style="flex-grow: 1;"/>
             </ui:VisualElement>
         </ui:GroupBox>
         <ui:VisualElement name="SpellData" class="container">
             <ui:EnumField label="Type" value="FireBall" type="workshopTD.SpellType, Assembly-CSharp" binding-path="type" name="Type"/>
             <ui:EnumField label="Shape" type="workshopTD.SpellShape, Assembly-CSharp" binding-path="shape" value="Circle" name="Shape"/>
-            <ui:FloatField label="Delay" name="Delay"/>
+            <ui:FloatField label="Delay" name="Delay" binding-path="castDelay"/>
             <ui:FloatField label="Duration" binding-path="duration" name="duration"/>
         </ui:VisualElement>
         <ui:GroupBox text="TickSpellData" name="TickSpells" class="group-box container">
