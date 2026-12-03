@@ -1,0 +1,48 @@
+:root {
+}
+
+.container {
+    margin-top: 6px;
+    margin-bottom: 1px;
+    margin-left: 3px;
+    margin-right: 3px;
+    padding-left: 3px;
+}
+
+.hidden {
+    display: none;
+}
+
+.group-box Slider {
+    flex-grow: 1;
+}
+
+.group-box > Label {
+    -unity-font-style: bold;
+}
+
+.group-box#TickSpells > Label {
+    margin-top: 10px;
+}
+
+.flex-row {
+    flex-direction: row;
+}
+
+.text-center {
+    -unity-text-align: middle-center;
+}
+
+#TickInterval {
+    margin-top: 6px;
+    min-height: 50px;
+    justify-content: space-between;
+}
+
+#TickInterval > FloatField {
+    -unity-font-style: bold;
+    align-self: center;
+}
+
+#TickInterval > .unity-float-field * {
+}

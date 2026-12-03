@@ -4,8 +4,11 @@ using UnityEngine;
 
 namespace workshopTD
 {
+
+
     public class TickSpell : BaseSpell
     {
+
         #region tick
         private int tickCount;
         private WaitForSeconds tickDelay;
@@ -38,6 +41,13 @@ namespace workshopTD
         }
         private void TickAction()
         {
+            switch (spellData.Type)
+            {
+                case SpellType.FireBall:
+                    break;
+                case SpellType.ThunderStorm:
+                    break;
+            }
             Debug.Log($"Tick spell: {transform.name}, count : {tickCount}");
         }
 

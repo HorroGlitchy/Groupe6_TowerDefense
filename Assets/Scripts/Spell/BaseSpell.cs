@@ -76,6 +76,13 @@ namespace workshopTD
         protected virtual void SpellAction()
         {
             Debug.Log("Basic spell: " + gameObject.name);
+            switch (spellData.Type)
+            {
+                case SpellType.Blizzard:
+                    break;
+                case SpellType.LightRay:
+                    break;
+            }
         }
 
         protected virtual float DistributeTicks()
