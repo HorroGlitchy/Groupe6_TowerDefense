@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4152153140677385786}
   - component: {fileID: 5098195017342936466}
   - component: {fileID: 7263251437743708506}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: SPELL_RayOfLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}

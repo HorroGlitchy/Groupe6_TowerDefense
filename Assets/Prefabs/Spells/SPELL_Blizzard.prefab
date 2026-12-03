@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4152153140677385786}
   - component: {fileID: 3042472325522143371}
   - component: {fileID: 7263251437743708506}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: SPELL_Blizzard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
