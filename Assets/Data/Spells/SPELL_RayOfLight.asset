@@ -17,8 +17,11 @@ MonoBehaviour:
   shape: 1
   type: 3
   castDelay: 0.5
+  damage: 40
+  slowEfficiency: 0
   ticks: 1
   duration: 1
+  tickDamage: 1
   validation:
     m_PersistentCalls:
       m_Calls: []
