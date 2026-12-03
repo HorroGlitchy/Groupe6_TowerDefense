@@ -14,11 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.SpellData
   sizeX: 5
   sizeZ: 5
-  shape: 1
+  shape: 0
   type: 2
-  castDelay: 1
+  castDelay: 0.5
+  damage: 1
+  slowEfficiency: 40.5
   ticks: 5
   duration: 5
+  tickDamage: 1
   validation:
     m_PersistentCalls:
       m_Calls: []
