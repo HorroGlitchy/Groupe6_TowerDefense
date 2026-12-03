@@ -1,5 +1,6 @@
 //Code made by VEROT Loïc
 
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,7 +9,14 @@ namespace workshopTD
     public class TowerPlacementScript : MonoBehaviour
     {
         [Header("Placement Settings")]
-        public GameObject[] towers;
+        public Tower[] towers;
+        [Serializable]
+
+        public struct Tower
+        {
+            public GameObject[] towers;
+        }
+
         [SerializeField] private GameObject towerPrefabTest;
         [SerializeField] private GameObject path;
         private GameObject currentTower;
@@ -21,13 +29,14 @@ namespace workshopTD
         public LayerMask groundLayer;
         public LayerMask towerLayer;
 
-        void Awake()
-        {
-            //enabled = false;
-        }
+        [SerializeField] private bool isActive = false;
 
         void Update()
         {
+            if (!isActive)
+            {
+                return;
+            }
             Vector2 mousePosition = Mouse.current.position.ReadValue();
             Ray ray = Camera.main.ScreenPointToRay(mousePosition);
             RaycastHit hit;
@@ -45,7 +54,8 @@ namespace workshopTD
                 if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Path"))
                 {
                     canPlace = false;
-                } else
+                }
+                else
                 {
                     canPlace = true;
                 }
@@ -63,7 +73,7 @@ namespace workshopTD
                 }
 
                 Collider[] colliders = Physics.OverlapBox(gridPoint, new Vector3(deadZone, 0f, deadZone), Quaternion.identity, towerLayer);
-                
+
 
                 foreach (Collider col in colliders)
                 {
@@ -83,18 +93,22 @@ namespace workshopTD
                         FindAnyObjectByType<CurrencyManagerScript>().TakeGold(towerPrefabTest.GetComponent<TowerScript>().towerCost);
                         Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
 
-                        //Destroy(currentTower);
-                        //currentTower = null;
-                        //enabled = false;
+                        Destroy(currentTower);
+                        currentTower = null;
+                        isActive = false;
                     }
                 }
             }
-
-
-            void ActivateTowerPlacement()
-            {
-                enabled = true;
-            }
         }
+
+
+        public void ActivateTowerPlacement(GameObject tower)
+        {
+            isActive = true;
+            GameObject heldTower;
+            towerPrefabTest = tower;
+        }
+        
     }
 }
+
