@@ -27,6 +27,7 @@ namespace workshopTD
         }
         protected override void SpellAction()
         {
+            base.SpellAction();
             StartCoroutine(SpellCR());
         }
         protected virtual IEnumerator SpellCR()
@@ -53,6 +54,10 @@ namespace workshopTD
 
         private void FireBallTick()
         {
+            foreach (EnemyScript enemy in enemies)
+            {
+                enemy.TakeDamage(spellData.TickDamage);
+            }
             Debug.Log($"FireBall Tick: {tickCount}");
         }
         private void ThunderStormTick()
