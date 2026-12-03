@@ -5,60 +5,62 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Splines;
 
-public class WaveManagerScript : MonoBehaviour
+namespace workshopTD
 {
-    private SplineContainer currentSpline;
-    //[SerializeField] private SplineAnimate currentAnimateSpline;
-    [SerializeField] private Wave[] waves;
-    [SerializeField] private SplineContainer[] splines;
-
-    private int randomSpline;
-
-    [Serializable]
-    public struct Wave
+    public class WaveManagerScript : MonoBehaviour
     {
-        public GameObject[] Enemy;
-        public float waitTilNextEnemy;
-    }
+        private SplineContainer currentSpline;
+        [SerializeField] private Wave[] waves;
+        [SerializeField] private SplineContainer[] splines;
 
-    private void Start()
-    {
-        randomSpline = UnityEngine.Random.Range(0, splines.Length);
-        currentSpline = splines[randomSpline];
-        //Starting spawning the waves
-        //currentAnimateSpline = currentSpline.GetComponent<SplineAnimate>();
-        StartCoroutine(WaveSpawnSystem());
-    }
+        private int randomSpline;
 
-    private IEnumerator WaveSpawnSystem()
-    {
-        Vector3 splinePosition = currentSpline.EvaluatePosition(0);
-        Vector3 tangent = currentSpline.EvaluateTangent(1);
+        [Serializable]
+        public struct Wave
+        {
+            public GameObject[] Enemy;
+            public float waitTilNextEnemy;
+        }
 
-        foreach (Wave wave in waves)
+        private void Start()
         {
             randomSpline = UnityEngine.Random.Range(0, splines.Length);
             currentSpline = splines[randomSpline];
-            yield return StartCoroutine(WaitNextEnemy(wave, splinePosition, tangent));
+            //Starting spawning the waves
+            StartCoroutine(WaveSpawnSystem());
         }
-    }
 
-    private IEnumerator WaitNextEnemy(Wave wave, Vector3 splinePosition, Vector3 tangent)
-    {
-        foreach (GameObject enemy in wave.Enemy)
+        private IEnumerator WaveSpawnSystem()
         {
-            GameObject spawnedEnemy = Instantiate(enemy, splinePosition, Quaternion.LookRotation(tangent));
-            //Use Debug.Break(); when want to stop the game and see what happens at the frame.
-            //Click the pause button again in the editor to go to the next statement, if another Debug.Break(); is used.
+            Vector3 splinePosition = currentSpline.EvaluatePosition(0);
+            Vector3 tangent = currentSpline.EvaluateTangent(1);
 
-            SplineAnimate enemyAnimation = spawnedEnemy.GetComponentInChildren<SplineAnimate>();
-
-            if (enemyAnimation != null)
+            foreach (Wave wave in waves)
             {
-                enemyAnimation.Container = currentSpline;
+                randomSpline = UnityEngine.Random.Range(0, splines.Length);
+                currentSpline = splines[randomSpline];
+                yield return StartCoroutine(WaitNextEnemy(wave, splinePosition, tangent));
             }
+        }
 
-            yield return new WaitForSeconds(wave.waitTilNextEnemy);
+        private IEnumerator WaitNextEnemy(Wave wave, Vector3 splinePosition, Vector3 tangent)
+        {
+            foreach (GameObject enemy in wave.Enemy)
+            {
+                GameObject spawnedEnemy = Instantiate(enemy, splinePosition, Quaternion.LookRotation(tangent));
+                //Use Debug.Break(); when want to stop the game and see what happens at the frame.
+                //Click the pause button again in the editor to go to the next statement, if another Debug.Break(); is used.
+
+                SplineAnimate enemyAnimation = spawnedEnemy.GetComponentInChildren<SplineAnimate>();
+
+                if (enemyAnimation != null)
+                {
+                    enemyAnimation.Container = currentSpline;
+                }
+
+                yield return new WaitForSeconds(wave.waitTilNextEnemy);
+            }
         }
     }
 }
+

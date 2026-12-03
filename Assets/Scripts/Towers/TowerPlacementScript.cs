@@ -8,6 +8,7 @@ namespace workshopTD
     public class TowerPlacementScript : MonoBehaviour
     {
         [Header("Placement Settings")]
+        public GameObject[] towers;
         [SerializeField] private GameObject towerPrefabTest;
         [SerializeField] private GameObject path;
         private GameObject currentTower;
@@ -53,7 +54,7 @@ namespace workshopTD
                 {
                     if (towerPrefabTest.GetComponent<TowerScript>().towerCost <= FindAnyObjectByType<CurrencyManagerScript>().goldAmount)
                     {
-                        currentTower = Instantiate(towerPrefabTest, hit.point, Quaternion.identity);
+                        currentTower = Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
                     }
                 }
                 else
@@ -80,7 +81,7 @@ namespace workshopTD
                     if (towerPrefabTest.GetComponent<TowerScript>().towerCost <= FindAnyObjectByType<CurrencyManagerScript>().goldAmount)
                     {
                         FindAnyObjectByType<CurrencyManagerScript>().TakeGold(towerPrefabTest.GetComponent<TowerScript>().towerCost);
-                        Instantiate(towerPrefabTest, hit.point, Quaternion.identity);
+                        Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
 
                         //Destroy(currentTower);
                         //currentTower = null;
