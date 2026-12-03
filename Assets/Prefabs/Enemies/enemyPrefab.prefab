@@ -510,7 +510,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d83382eff2bda6242bff2313415cec2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.EnemyScript
-  type: 0
+  enemyType: 0
   goldDropMin: 1
   goldDropMax: 8
   currencyManager: {fileID: 0}
