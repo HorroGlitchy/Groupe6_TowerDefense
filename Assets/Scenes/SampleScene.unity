@@ -778,6 +778,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &739688979 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3240657890114611659, guid: 789e994e8437e844aba9d612a1082183, type: 3}
+  m_PrefabInstance: {fileID: 8451515510112206379}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4d854e6e88fab74982d8737e4912a1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::workshopTD.TowerPlacementScript
 --- !u!1 &816312113
 GameObject:
   m_ObjectHideFlags: 0
@@ -1727,6 +1738,30 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameBaseUI
       objectReference: {fileID: 0}
+    - target: {fileID: 7087721563473827325, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7087721563473827325, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 739688979}
+    - target: {fileID: 7087721563473827325, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ActivateTowerPlacement
+      objectReference: {fileID: 0}
+    - target: {fileID: 7087721563473827325, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: workshopTD.TowerPlacementScript, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7087721563473827325, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 6059457577511774391, guid: 966d6ece48cb38a4fbec516f75727f8c, type: 3}
+    - target: {fileID: 7087721563473827325, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7993488007393294379, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 151.5
@@ -1927,6 +1962,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3240657890114611659, guid: 789e994e8437e844aba9d612a1082183, type: 3}
+      propertyPath: isActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3240657890114611659, guid: 789e994e8437e844aba9d612a1082183, type: 3}
       propertyPath: placeTower
       value: 
       objectReference: {fileID: 3001919216989983466, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -1943,9 +1982,25 @@ PrefabInstance:
       value: 256
       objectReference: {fileID: 0}
     - target: {fileID: 3240657890114611659, guid: 789e994e8437e844aba9d612a1082183, type: 3}
+      propertyPath: towers.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3240657890114611659, guid: 789e994e8437e844aba9d612a1082183, type: 3}
       propertyPath: groundLayer.m_Bits
       value: 1536
       objectReference: {fileID: 0}
+    - target: {fileID: 3240657890114611659, guid: 789e994e8437e844aba9d612a1082183, type: 3}
+      propertyPath: towers.Array.data[0].towers.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3240657890114611659, guid: 789e994e8437e844aba9d612a1082183, type: 3}
+      propertyPath: towers.Array.data[1].towers.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3240657890114611659, guid: 789e994e8437e844aba9d612a1082183, type: 3}
+      propertyPath: 'towers.Array.data[0].towers.Array.data[0]'
+      value: 
+      objectReference: {fileID: 6059457577511774391, guid: 966d6ece48cb38a4fbec516f75727f8c, type: 3}
     - target: {fileID: 8497557821510579073, guid: 789e994e8437e844aba9d612a1082183, type: 3}
       propertyPath: m_Name
       value: TowerPlacementScript

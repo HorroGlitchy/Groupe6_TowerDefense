@@ -67,10 +67,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c12c28a89aa90f459472ee8c6ad2a53, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerScript
-  towerDamage: 10
-  towerCost: 100
-  towerAttackCooldown: 1
+  towerDamage: 0
+  towerCost: 0
+  towerAttackCooldown: 0
   attackType: 0
+  currencyManager: {fileID: 0}
   enemiesInTowerDetection: []
 --- !u!1 &7482077072012023785
 GameObject:
