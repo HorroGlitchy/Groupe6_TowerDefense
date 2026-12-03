@@ -40,7 +40,7 @@ namespace workshopTD
         }
 
 
-        public void TakeDamage(int damage, TowerScript attackingTower)
+        public void TakeDamage(int damage)
         {
             life -= damage;
             UpdateBar();
