@@ -6,17 +6,17 @@
                 <ui:Slider label="X" binding-path="sizeX" high-value="50" show-input-field="true" low-value="0.01" class="unity-property-field"/>
             </ui:VisualElement>
             <ui:VisualElement name="sizeY">
-                <ui:Slider binding-path="sizeY" high-value="50" name="" show-input-field="true" label="Y" low-value="0.01" style="flex-grow: 1;"/>
+                <ui:Slider binding-path="sizeZ" high-value="50" name="" show-input-field="true" label="Y" low-value="0.01" style="flex-grow: 1;"/>
             </ui:VisualElement>
         </ui:GroupBox>
         <ui:VisualElement name="SpellData" class="container">
             <ui:EnumField label="Type" value="FireBall" type="workshopTD.SpellType, Assembly-CSharp" binding-path="type" name="Type"/>
             <ui:EnumField label="Shape" type="workshopTD.SpellShape, Assembly-CSharp" binding-path="shape" value="Circle" name="Shape"/>
-            <ui:FloatField label="Delay" name="Delay"/>
-            <ui:FloatField label="Duration" binding-path="duration" name="duration"/>
+            <ui:FloatField label="Delay" name="Delay" binding-path="castDelay"/>
+            <ui:FloatField label="Duration" binding-path="duration" name="Duration"/>
         </ui:VisualElement>
-        <ui:GroupBox text="TickSpellData" name="TickSpells" class="group-box container">
-            <ui:SliderInt label="Ticks" high-value="50" show-input-field="true" name="tick" low-value="1"/>
+        <ui:GroupBox text="Tick Spell Data" name="TickSpells" class="group-box container">
+            <ui:SliderInt label="Ticks" high-value="50" show-input-field="true" name="tick" low-value="1" binding-path="ticks"/>
             <ui:VisualElement name="TickInterval" class="flex-row">
                 <ui:Label text="Tick interval, delay between ticks &#10;(ticks / duration)" binding-path="TickDelay" class="text-center"/>
                 <ui:FloatField readonly="true" class="unity-disabled" style="flex-grow: 0.5;"/>

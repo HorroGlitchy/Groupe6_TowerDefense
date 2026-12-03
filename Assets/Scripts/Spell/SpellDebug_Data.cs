@@ -1,11 +1,13 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace workshopTD
 {
     [RequireComponent(typeof(Renderer)), ExecuteAlways]
     public class SpellDebug_Data : MonoBehaviour
     {
-        public SpellData data;
+        [SerializeField]
+        private SpellData data;
         public Material circleMat;
         public Material boxMat;
 
@@ -24,6 +26,7 @@ namespace workshopTD
 
         private void OnValidate()
         {
+            ResetListener();
             ValueChanged();
         }
         private void OnEnable()
@@ -34,8 +37,9 @@ namespace workshopTD
         private void OnDisable()
         {
             data.validation.RemoveListener(ValueChanged);
-
         }
+
+
         private void ValueChanged()
         {
             renderer = GetComponent<Renderer>();

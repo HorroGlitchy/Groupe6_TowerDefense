@@ -1,6 +1,8 @@
 using System;
+using System.Configuration;
+using Unity.VisualScripting;
 using UnityEditor;
-using UnityEngine;
+using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 namespace workshopTD
@@ -9,17 +11,21 @@ namespace workshopTD
     [CustomEditor(typeof(SpellData)), CanEditMultipleObjects]
     public class SpellDataDrawer : Editor
     {
+        #region visualelement
         private EnumField typeElem;
+        private FloatField duraElem;
+        private FloatField delayElem;
         private VisualElement tickInputContainer;
         private SliderInt tickElem;
-        private FloatField duraElem;
         private FloatField intervalElem;
+        #endregion
+
         public override VisualElement CreateInspectorGUI()
         {
             VisualTreeAsset tree = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/Editor/VTA_SpellData.uxml");
             if (tree == null)
             {
-                throw new System.ArgumentException("Failed to load visual tree asset: SpellData");
+                throw new ArgumentException("Failed to load visual tree asset: SpellData");
             }
 
             VisualElement root = tree.CloneTree();
@@ -29,27 +35,28 @@ namespace workshopTD
             if (typeElem != null)
                 typeElem.RegisterValueChangedCallback(TypeChange);
 
-            tickElem = root.Q<SliderInt>("tick");
-            duraElem = root.Q<FloatField>("duration");
             intervalElem = root.Query("TickInterval").Children<FloatField>().First();
 
+            tickElem = root.Q<SliderInt>("tick");
             if (tickElem != null)
                 tickElem.RegisterValueChangedCallback(TickChange);
 
+            duraElem = root.Q<FloatField>("Duration");
             if (duraElem != null)
                 duraElem.RegisterValueChangedCallback(ValueChange);
+
             return root;
         }
 
 
         private void TickChange(ChangeEvent<int> evt)
         {
-            UpdateDelayeCount();
+            UpdateDelayCount();
         }
 
         private void ValueChange(ChangeEvent<float> evt)
         {
-            UpdateDelayeCount();
+            UpdateDelayCount();
         }
         private void TypeChange(ChangeEvent<Enum> evt)
         {
@@ -68,11 +75,15 @@ namespace workshopTD
             }
         }
 
-        private void UpdateDelayeCount()
+        private void UpdateDelayCount()
         {
+            int targetCount = serializedObject.targetObjects.Length;
+            if (targetCount == 0 || targetCount > 1)
+                return;
+
+            SpellData sd = serializedObject.targetObject as SpellData;
             float interval = duraElem.value / tickElem.value;
             intervalElem.value = interval;
         }
-
     }
 }
