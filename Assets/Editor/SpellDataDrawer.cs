@@ -6,12 +6,12 @@ using UnityEngine.UIElements;
 namespace workshopTD
 
 {
-    [CustomEditor(typeof(SpellData))]
+    [CustomEditor(typeof(SpellData)), CanEditMultipleObjects]
     public class SpellDataDrawer : Editor
     {
         private EnumField typeElem;
-        private VisualElement tickSpell;
-        private IntegerField tickElem;
+        private VisualElement tickInputContainer;
+        private SliderInt tickElem;
         private FloatField duraElem;
         private FloatField intervalElem;
         public override VisualElement CreateInspectorGUI()
@@ -25,11 +25,11 @@ namespace workshopTD
             VisualElement root = tree.CloneTree();
 
             typeElem = root.Q<EnumField>("Type");
-            tickSpell = root.Q("TickSpells");
+            tickInputContainer = root.Q("TickSpells");
             if (typeElem != null)
                 typeElem.RegisterValueChangedCallback(TypeChange);
 
-            tickElem = root.Q<IntegerField>("tick");
+            tickElem = root.Q<SliderInt>("tick");
             duraElem = root.Q<FloatField>("duration");
             intervalElem = root.Query("TickInterval").Children<FloatField>().First();
 
@@ -59,11 +59,11 @@ namespace workshopTD
             {
                 case SpellType.Blizzard:
                 case SpellType.LightRay:
-                    tickSpell.AddToClassList("hidden");
+                    tickInputContainer.AddToClassList("hidden");
                     break;
                 case SpellType.FireBall:
                 case SpellType.ThunderStorm:
-                    tickSpell.RemoveFromClassList("hidden");
+                    tickInputContainer.RemoveFromClassList("hidden");
                     break;
             }
         }
