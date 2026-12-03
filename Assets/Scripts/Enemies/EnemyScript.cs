@@ -4,12 +4,20 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Splines;
 using UnityEngine.UI;
+using static workshopTD.TowerScript;
 
 namespace workshopTD
 {
     public class EnemyScript : MonoBehaviour
-    {
+    {   
+        public enum EnemyType
+        {
+            Ground,
+            Air
+        }
+
         [Header("Enemy Options")]
+        [SerializeField] private EnemyType type;
         [Range(1, 8)]
         [SerializeField] private int goldDropMin;
         [Range(8, 20)]
