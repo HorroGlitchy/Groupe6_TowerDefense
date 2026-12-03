@@ -73,6 +73,7 @@ namespace workshopTD
             if (other.gameObject.CompareTag("Enemy"))
             {
                 enemiesInTowerDetection.Add(other.gameObject);
+                other.GetComponent<EnemyScript>().onDeath.AddListener(EnemyDeath);
                 Debug.Log(other.gameObject.name + " entered the tower's detection range and has been added to the list.");
             }
         }
@@ -103,16 +104,9 @@ namespace workshopTD
 
             enemyScript.TakeDamage(damage, this);
         }
-
-        public void SetDestruction(GameObject target)
+        private void EnemyDeath(GameObject enemy)
         {
-            if (target == null)
-            {
-                return;
-            }
-
-            enemiesInTowerDetection.Remove(target);
-            Destroy(target);
+            enemiesInTowerDetection.Remove(enemy);
         }
     }
 
