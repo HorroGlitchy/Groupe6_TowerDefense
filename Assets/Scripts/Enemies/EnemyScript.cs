@@ -1,6 +1,7 @@
 //Code made by VEROT Loïc
 
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Splines;
 using UnityEngine.UI;
 
@@ -22,6 +23,7 @@ namespace workshopTD
         [SerializeField] private int life;
 
         private SplineAnimate splineAnimate;
+        public UnityEvent<GameObject> onDeath;
 
         private void Awake()
         {
@@ -46,7 +48,8 @@ namespace workshopTD
             {
                 goldDropFinal = Random.Range(goldDropMin, goldDropMax);
                 currencyManager.AddGold(goldDropFinal);
-                attackingTower.SetDestruction(gameObject);
+                onDeath.Invoke(gameObject);
+                Destroy(gameObject);
             }
         }
 
