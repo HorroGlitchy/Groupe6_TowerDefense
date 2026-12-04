@@ -4,12 +4,11 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Splines;
 using UnityEngine.UI;
-using static workshopTD.TowerScript;
 
 namespace workshopTD
 {
     public class EnemyScript : MonoBehaviour
-    {   
+    {
         public enum EnemyType
         {
             Ground,
@@ -42,7 +41,7 @@ namespace workshopTD
         {
             splineAnimate.Play();
             currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
-            print(currencyManager); 
+            print(currencyManager);
             lifebar.value = life;
             lifebar.maxValue = life;
         }
@@ -66,6 +65,23 @@ namespace workshopTD
             lifebar.value = life;
         }
 
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.tag == "Fog")
+            {
+                Debug.Log($"trigger enter fog: {other.name}");
+                GetComponent<Renderer>().enabled = false;
+            }
+        }
+
+        private void OnTriggerExit(Collider other)
+        {
+            if (other.tag == "Fog")
+            {
+                Debug.Log($"trigger exit fog: {other.name}");
+                GetComponent<Renderer>().enabled = true;
+            }
+        }
     }
 
 }
