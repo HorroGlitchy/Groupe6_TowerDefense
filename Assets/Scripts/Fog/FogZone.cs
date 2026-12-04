@@ -26,8 +26,6 @@ namespace workshopTD
                 {
                     child.GetComponent<Renderer>().material = fogMaterial;
                 }
-
-                Debug.Log($"{child.name}");
                 childs[i] = new FogStatus(child);
             }
         }

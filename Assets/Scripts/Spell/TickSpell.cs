@@ -16,9 +16,7 @@ namespace workshopTD
         protected override void Awake()
         {
             base.Awake();
-            float tickTime = DistributeTicks();
             tickDelay = new WaitForSeconds(spellData.TickDelay);
-
         }
         protected override void Start()
         {
