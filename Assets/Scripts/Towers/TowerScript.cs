@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using workshopTD;
 using static workshopTD.TowerPlacementScript;
 
@@ -20,7 +21,7 @@ namespace workshopTD
             Zone
         }
 
-        public enum EnemyCibled
+        public enum EnemyTarget
         {
             Ground,
             Air,
@@ -37,7 +38,7 @@ namespace workshopTD
         [SerializeField] private int towerDamage;
         [SerializeField] private float towerAttackCooldown;
         [SerializeField] private AttackType attackType;
-        [SerializeField] private EnemyCibled enemyCibled;
+        [SerializeField] private EnemyTarget enemyTarget;
 
         [Header("Currency Options")]
         [SerializeField] private CurrencyManagerScript currencyManager;
@@ -46,6 +47,8 @@ namespace workshopTD
         [SerializeField] private int shootCost;
         [SerializeField] private int weapTypeStock;
 
+        [Header("Tower UI")]
+        [SerializeField] private Canvas towerCanva;
 
         private GameObject soloEnemyCibled;
         private float baseTimer = 0.01f;
@@ -57,6 +60,7 @@ namespace workshopTD
         private void Start()
         {
             currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
+            towerCanva.enabled = false;
         }
         void Update()
         {
@@ -140,11 +144,11 @@ namespace workshopTD
         {
             if (other.gameObject.TryGetComponent<EnemyScript>(out EnemyScript enemy))
             {
-                if (enemy.enemyType.ToString() == enemyCibled.ToString() && typeCost.ToString() == "")
+                if (enemy.enemyType.ToString() == enemyTarget.ToString())
                 {
                     return true;
                 }
-                else if (enemyCibled.ToString() == "Both")
+                else if (enemyTarget.ToString() == "Both")
                 {
                     return true;
                 }
@@ -155,7 +159,7 @@ namespace workshopTD
         public void OnPointerClick(PointerEventData eventData)
         {
             Debug.Log(name + " a été cliqué !");
-            // Actions à exécuter lors du clic
+            towerCanva.enabled = true;
         }
     }
 
