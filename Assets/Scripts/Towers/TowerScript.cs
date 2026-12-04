@@ -26,13 +26,26 @@ namespace workshopTD
             Both
         }
 
+        public enum TypeCost
+        {
+            Gold,
+            Mana
+        }
+
         [Header("Tower Options")]
         [SerializeField] private int towerDamage;
-        [SerializeField] public int towerCost;
         [SerializeField] private float towerAttackCooldown;
         [SerializeField] private AttackType attackType;
-        [SerializeField] private CurrencyManagerScript currencyManager;
         [SerializeField] private EnemyCibled enemyCibled;
+
+        [Header("Currency Options")]
+        [SerializeField] private CurrencyManagerScript currencyManager;
+        [SerializeField] private TypeCost typeCost;
+        [SerializeField] public int towerCost;
+        [SerializeField] private int shootCost;
+        [SerializeField] private int weapTypeStock;
+
+
         private GameObject soloEnemyCibled;
         private float baseTimer = 0.01f;
         private float timer;
@@ -51,13 +64,15 @@ namespace workshopTD
                 return;
             }
 
-            if (attackType == AttackType.Solo)
+            if (attackType == AttackType.Solo && weapTypeStock >= shootCost)
             {
                 soloEnemyCibled = enemiesInTowerDetection[0];
                 timer = timer += Time.deltaTime;
 
                 if (timer >= towerAttackCooldown)
                 {
+                    weapTypeStock -= shootCost;
+                    Debug.Log(weapTypeStock);
                     AfflictDamage(towerDamage, soloEnemyCibled);
                     timer = baseTimer;
                 }
@@ -125,7 +140,7 @@ namespace workshopTD
         {
             if (other.gameObject.TryGetComponent<EnemyScript>(out EnemyScript enemy))
             {
-                if (enemy.enemyType.ToString() == enemyCibled.ToString())
+                if (enemy.enemyType.ToString() == enemyCibled.ToString() && typeCost.ToString() == "")
                 {
                     return true;
                 }
