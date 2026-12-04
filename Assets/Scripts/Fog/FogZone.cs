@@ -1,6 +1,3 @@
-using NUnit.Framework;
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace workshopTD
@@ -15,14 +12,21 @@ namespace workshopTD
             public Transform Transform => transform;
         }
 
+        [SerializeField] private Material fogMaterial;
         private FogStatus[] childs;
 
         private void Start()
         {
+            bool matSet = fogMaterial != null;
             childs = new FogStatus[transform.childCount];
             for (int i = 0, l = transform.childCount; i < l; i++)
             {
                 Transform child = transform.GetChild(i);
+                if (matSet)
+                {
+                    child.GetComponent<Renderer>().material = fogMaterial;
+                }
+
                 Debug.Log($"{child.name}");
                 childs[i] = new FogStatus(child);
             }
