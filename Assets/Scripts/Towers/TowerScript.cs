@@ -1,10 +1,12 @@
 //Code made by VEROT Loïc
 
 using NUnit.Framework;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using workshopTD;
+using static workshopTD.TowerPlacementScript;
 
 
 namespace workshopTD
@@ -79,9 +81,12 @@ namespace workshopTD
         {
             if (other.gameObject.CompareTag("Enemy"))
             {
-                enemiesInTowerDetection.Add(other.gameObject);
-                other.GetComponent<EnemyScript>().onDeath.AddListener(EnemyDeath);
-                Debug.Log(other.gameObject.name + " entered the tower's detection range and has been added to the list.");
+                if (CheckIfRight(other))
+                {
+                    enemiesInTowerDetection.Add(other.gameObject);
+                    other.GetComponent<EnemyScript>().onDeath.AddListener(EnemyDeath);
+                    Debug.Log(other.gameObject.name + " entered the tower's detection range and has been added to the list.");
+                } 
             }
         }
 
@@ -114,6 +119,22 @@ namespace workshopTD
         private void EnemyDeath(GameObject enemy)
         {
             enemiesInTowerDetection.Remove(enemy);
+        }
+
+        private bool CheckIfRight(Collider other)
+        {
+            if (other.gameObject.TryGetComponent<EnemyScript>(out EnemyScript enemy))
+            {
+                if (enemy.enemyType.ToString() == enemyCibled.ToString())
+                {
+                    return true;
+                }
+                else if (enemyCibled.ToString() == "Both")
+                {
+                    return true;
+                }
+            }
+            return false;
         }
     }
 

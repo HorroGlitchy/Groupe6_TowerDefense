@@ -17,7 +17,7 @@ namespace workshopTD
         }
 
         [Header("Enemy Options")]
-        [SerializeField] private EnemyType type;
+        [SerializeField] public EnemyType enemyType;
         [Range(1, 8)]
         [SerializeField] private int goldDropMin;
         [Range(8, 20)]
