@@ -68,11 +68,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerScript
   towerDamage: 15
-  towerCost: 120
   towerAttackCooldown: 0.8
   attackType: 0
-  currencyManager: {fileID: 0}
   enemyCibled: 2
+  currencyManager: {fileID: 0}
+  typeCost: 0
+  towerCost: 120
+  shootCost: 5
+  weapTypeStock: 50
   enemiesInTowerDetection: []
 --- !u!1 &7482077072012023785
 GameObject:
@@ -180,7 +183,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3

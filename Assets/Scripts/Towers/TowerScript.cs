@@ -5,13 +5,14 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using workshopTD;
 using static workshopTD.TowerPlacementScript;
 
 
 namespace workshopTD
 {
-    public class TowerScript : MonoBehaviour
+    public class TowerScript : MonoBehaviour, IPointerClickHandler
     {
         public enum AttackType
         {
@@ -72,7 +73,7 @@ namespace workshopTD
                 if (timer >= towerAttackCooldown)
                 {
                     weapTypeStock -= shootCost;
-                    Debug.Log(weapTypeStock);
+                    //Debug.Log(weapTypeStock);
                     AfflictDamage(towerDamage, soloEnemyCibled);
                     timer = baseTimer;
                 }
@@ -88,7 +89,6 @@ namespace workshopTD
                         timer = baseTimer;
                     }
                 }
-
             }
         }
 
@@ -150,6 +150,12 @@ namespace workshopTD
                 }
             }
             return false;
+        }
+
+        public void OnPointerClick(PointerEventData eventData)
+        {
+            Debug.Log(name + " a été cliqué !");
+            // Actions à exécuter lors du clic
         }
     }
 
