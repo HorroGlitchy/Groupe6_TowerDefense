@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace workshopTD
@@ -9,9 +8,9 @@ namespace workshopTD
     public class FogManager : MonoBehaviour
     {
         [Serializable]
-        private struct FogArray<T> : IEnumerable<T> where T : UnityEngine.Object
+        private struct FogArray<GameObject> : IEnumerable
         {
-            private T[,] _items;
+            private GameObject[,] _items;
 
             public readonly int Length => _items.Length;
 
@@ -21,10 +20,10 @@ namespace workshopTD
                 {
                     throw new ArgumentException();
                 }
-                _items = new T[depth, size];
+                _items = new GameObject[depth, size];
             }
 
-            public T this[int d, int i]
+            public GameObject this[int d, int i]
             {
                 get => _items[d, i];
                 set => _items[d, i] = value;
@@ -35,14 +34,9 @@ namespace workshopTD
                 //if (_items.)
             }
 
-            public IEnumerator<T> GetEnumerator()
+            public IEnumerator GetEnumerator()
             {
                 throw new NotImplementedException();
-            }
-
-            IEnumerator IEnumerable.GetEnumerator()
-            {
-                return GetEnumerator();
             }
         }
 
