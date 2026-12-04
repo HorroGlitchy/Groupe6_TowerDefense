@@ -25,6 +25,7 @@ namespace workshopTD
                 if (matSet)
                 {
                     child.GetComponent<Renderer>().material = fogMaterial;
+                    child.tag = "Fog";
                 }
                 childs[i] = new FogStatus(child);
             }

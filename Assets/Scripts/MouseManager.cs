@@ -40,6 +40,7 @@ namespace workshopTD
         private Renderer feedbackRenderer;
 
         private const float pointOffset = 0.5f;
+        private const float dispelScale = 5f;
         #endregion
 
 
@@ -86,10 +87,12 @@ namespace workshopTD
                         }
                     }
                     break;
-                case MouseState.Dispelling:
 
+                case MouseState.Dispelling:
                     if (IsHoveringUI())
                         return;
+
+                    UpdateFeedback();
                     CheckDispelPos();
                     if (clicked && validPosition)
                     {
@@ -147,6 +150,8 @@ namespace workshopTD
         #region Dispel
         public void StartDispelling()
         {
+            feedbackInstance.transform.localScale = Vector3.one * dispelScale;
+            feedbackRenderer.material = circleMat;
             mouseState = MouseState.Dispelling;
         }
         private void DispelFog()
@@ -236,15 +241,25 @@ namespace workshopTD
         #region feedback
         private void UpdateFeedback()
         {
-            if (!(currentSpell != null && rayHasHit))
+            switch (mouseState)
             {
-                feedbackInstance.SetActive(false);
-                return;
+                case MouseState.HoldingSpell:
+                    bool rayMissedOrNoSpell = !(rayHasHit && currentSpell != null);
+                    if (rayMissedOrNoSpell)
+                    {
+                        feedbackInstance.SetActive(false);
+                        return;
+                    }
+
+                    feedbackInstance.SetActive(true);
+                    feedbackInstance.transform.localScale = currentData.Size;
+                    break;
+
+                case MouseState.Dispelling:
+                    feedbackInstance.SetActive(rayHasHit);
+                    break;
             }
 
-            feedbackInstance.SetActive(true);
-
-            feedbackInstance.transform.localScale = currentData.Size;
             Vector3 feedbackPos = rayPoint + (Vector3.up * pointOffset);
             feedbackInstance.transform.position = feedbackPos;
             int val = validPosition ? 1 : 0;
