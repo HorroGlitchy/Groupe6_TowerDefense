@@ -26,7 +26,8 @@ namespace workshopTD
         private SpellData currentData;
 
         private MouseState mouseState;
-        private InputAction clickAction;
+        [SerializeField] private InputActionReference confirmAction;
+        [SerializeField] private InputActionReference cancelAction;
         private const float spellOffset = 0.5f;
 
         private bool validPosition;
@@ -53,7 +54,16 @@ namespace workshopTD
 
         private void Start()
         {
-            clickAction = InputSystem.actions.FindAction("Click");
+            if (confirmAction == null)
+            {
+                throw new NullReferenceException("Click action cannot be null");
+            }
+
+            if (cancelAction == null)
+            {
+                throw new NullReferenceException("Cancel action cannot be null");
+            }
+
             if (feedbackPrefab != null)
             {
                 feedbackInstance = Instantiate(feedbackPrefab);
@@ -64,7 +74,12 @@ namespace workshopTD
 
         private void Update()
         {
-            bool clicked = clickAction.WasPressedThisFrame();
+            if (cancelAction.action.WasPerformedThisFrame())
+            {
+                ResetMouse();
+                return;
+            }
+            bool clicked = confirmAction.action.WasPressedThisFrame();
             switch (mouseState)
             {
                 case MouseState.Idle:
@@ -92,14 +107,22 @@ namespace workshopTD
                     if (IsHoveringUI())
                         return;
 
-                    UpdateFeedback();
                     CheckDispelPos();
+                    UpdateFeedback();
                     if (clicked && validPosition)
                     {
                         DispelFog();
+                        ResetMouse();
                     }
                     break;
             }
+        }
+
+        private void ResetMouse()
+        {
+            mouseState = MouseState.Idle;
+            SetMouseVisibile(true);
+            UpdateFeedback();
         }
 
         #region Spells
@@ -139,11 +162,9 @@ namespace workshopTD
         }
         public void ClearSpell()
         {
-            mouseState = MouseState.Idle;
-            SetMouseVisibile(true);
             currentSpell = null;
             currentData = null;
-            UpdateFeedback();
+            ResetMouse();
         }
         #endregion
 
@@ -157,6 +178,7 @@ namespace workshopTD
         private void DispelFog()
         {
             mouseState = MouseState.Idle;
+            ResetMouse();
         }
         #endregion
 
@@ -218,9 +240,9 @@ namespace workshopTD
         {
             Ray ray = MakePointerRay();
             int mask = LayerMask.GetMask("Default"); ;
-            if (TryGetRaycastHit(ray, mask, out RaycastHit hitInfo))
+            if (TryGetRaycastHit(ray, mask, out RaycastHit hit))
             {
-                bool hitPointsUp = Vector3.Dot(hitInfo.normal, Vector3.up) > 0.8f;
+                bool hitPointsUp = Vector3.Dot(hit.normal, Vector3.up) > 0.8f;
                 validPosition = hitPointsUp;
             }
 
@@ -243,6 +265,10 @@ namespace workshopTD
         {
             switch (mouseState)
             {
+                case MouseState.Idle:
+                    feedbackInstance.SetActive(false);
+                    break;
+
                 case MouseState.HoldingSpell:
                     bool rayMissedOrNoSpell = !(rayHasHit && currentSpell != null);
                     if (rayMissedOrNoSpell)
@@ -268,18 +294,16 @@ namespace workshopTD
 
         private void OnDrawGizmos()
         {
-            switch (mouseState)
+            if (mouseState == MouseState.Idle)
+                return;
+
+            Vector3 rayOrigin = gizmoRay.origin, rayDirection = gizmoRay.direction * rayLength;
+            Gizmos.DrawRay(rayOrigin, rayDirection);
+            if (rayHasHit)
             {
-                case MouseState.HoldingSpell:
-                    Vector3 rayOrigin = gizmoRay.origin, rayDirection = gizmoRay.direction * rayLength;
-                    Gizmos.DrawRay(rayOrigin, rayDirection);
-                    if (rayHasHit)
-                    {
-                        Gizmos.DrawWireSphere(rayPoint, 1f);
-                    }
-                    break;
+                Gizmos.DrawWireSphere(rayPoint, 1f);
             }
         }
-        #endregion
     }
+    #endregion
 }
