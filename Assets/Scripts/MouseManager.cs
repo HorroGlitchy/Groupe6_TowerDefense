@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,7 +10,8 @@ namespace workshopTD
     public enum MouseState
     {
         Idle,
-        HoldingSpell
+        HoldingSpell,
+        Dispelling
     }
 
     public class MouseManager : MonoBehaviour
@@ -24,8 +26,11 @@ namespace workshopTD
         private SpellData currentData;
 
         private MouseState mouseState;
-        private InputAction clickAction;
+        [SerializeField] private InputActionReference confirmAction;
+        [SerializeField] private InputActionReference cancelAction;
         private const float spellOffset = 0.5f;
+
+        private bool validPosition;
         #endregion
 
         #region feedback
@@ -35,8 +40,8 @@ namespace workshopTD
         private GameObject feedbackInstance;
         private Renderer feedbackRenderer;
 
-        private bool validPosition;
         private const float pointOffset = 0.5f;
+        private const float dispelScale = 5f;
         #endregion
 
 
@@ -49,7 +54,16 @@ namespace workshopTD
 
         private void Start()
         {
-            clickAction = InputSystem.actions.FindAction("Click");
+            if (confirmAction == null)
+            {
+                throw new NullReferenceException("Click action cannot be null");
+            }
+
+            if (cancelAction == null)
+            {
+                throw new NullReferenceException("Cancel action cannot be null");
+            }
+
             if (feedbackPrefab != null)
             {
                 feedbackInstance = Instantiate(feedbackPrefab);
@@ -60,6 +74,12 @@ namespace workshopTD
 
         private void Update()
         {
+            if (cancelAction.action.WasPerformedThisFrame())
+            {
+                ResetMouse();
+                return;
+            }
+            bool clicked = confirmAction.action.WasPressedThisFrame();
             switch (mouseState)
             {
                 case MouseState.Idle:
@@ -73,18 +93,39 @@ namespace workshopTD
 
                     if (!hoverUI)
                     {
-                        CheckMouseRay();
+                        CheckSpellPos();
                         UpdateFeedback();
-                        if (clickAction.WasPressedThisFrame() && validPosition)
+                        if (clicked && validPosition)
                         {
                             CastSpell(rayPoint);
-                            ClearState();
+                            ClearSpell();
                         }
+                    }
+                    break;
+
+                case MouseState.Dispelling:
+                    if (IsHoveringUI())
+                        return;
+
+                    CheckDispelPos();
+                    UpdateFeedback();
+                    if (clicked && validPosition)
+                    {
+                        DispelFog();
+                        ResetMouse();
                     }
                     break;
             }
         }
 
+        private void ResetMouse()
+        {
+            mouseState = MouseState.Idle;
+            SetMouseVisibile(true);
+            UpdateFeedback();
+        }
+
+        #region Spells
         public void SetHoldSpell(GameObject spell)
         {
             if (spell == null)
@@ -118,18 +159,30 @@ namespace workshopTD
         {
             GameObject clone = Instantiate(currentSpell);
             clone.transform.position = rayPoint + (Vector3.up * spellOffset);
-            Debug.Log("Clicked with spell");
         }
-
-        public void ClearState()
+        public void ClearSpell()
         {
-            mouseState = MouseState.Idle;
-            SetMouseVisibile(true);
             currentSpell = null;
             currentData = null;
-            UpdateFeedback();
+            ResetMouse();
         }
+        #endregion
 
+        #region Dispel
+        public void StartDispelling()
+        {
+            feedbackInstance.transform.localScale = Vector3.one * dispelScale;
+            feedbackRenderer.material = circleMat;
+            mouseState = MouseState.Dispelling;
+        }
+        private void DispelFog()
+        {
+            mouseState = MouseState.Idle;
+            ResetMouse();
+        }
+        #endregion
+
+        #region helpers
         private static void SetMouseVisibile(bool value)
         {
             Cursor.visible = value;
@@ -157,34 +210,82 @@ namespace workshopTD
             return false;
         }
 
-        private void CheckMouseRay()
+        private Ray MakePointerRay()
         {
             Ray ray = Camera.main.ScreenPointToRay(Pointer.current.position.ReadValue());
             gizmoRay = ray;
+            return ray;
+        }
+        #endregion
 
-            int mask = LayerMask.GetMask("Default");
+        #region checkLogic
+        private bool TryGetRaycastHit(Ray ray, int mask, out RaycastHit hitInfo)
+        {
+            hitInfo = new RaycastHit();
             if (Physics.Raycast(ray, out RaycastHit hit, 100f, mask))
             {
                 rayHasHit = true;
                 rayPoint = hit.point;
-                validPosition = Vector3.Dot(hit.normal, Vector3.up) > 0.8f;
+                hitInfo = hit;
+                return true;
             }
             else
             {
                 rayHasHit = false;
+                return false;
             }
         }
-        private void UpdateFeedback()
+
+        private void CheckSpellPos()
         {
-            if (!(currentSpell != null && rayHasHit))
+            Ray ray = MakePointerRay();
+            int mask = LayerMask.GetMask("Default"); ;
+            if (TryGetRaycastHit(ray, mask, out RaycastHit hit))
             {
-                feedbackInstance.SetActive(false);
-                return;
+                bool hitPointsUp = Vector3.Dot(hit.normal, Vector3.up) > 0.8f;
+                validPosition = hitPointsUp;
             }
 
-            feedbackInstance.SetActive(true);
+        }
 
-            feedbackInstance.transform.localScale = currentData.Size;
+        private void CheckDispelPos()
+        {
+            Ray ray = MakePointerRay();
+            int mask = LayerMask.GetMask("Default", "Ignore Raycast");
+            if (TryGetRaycastHit(ray, mask, out RaycastHit hit))
+            {
+                bool hitFog = hit.collider.tag == "Fog";
+                validPosition = hitFog;
+            }
+        }
+        #endregion
+
+        #region feedback
+        private void UpdateFeedback()
+        {
+            switch (mouseState)
+            {
+                case MouseState.Idle:
+                    feedbackInstance.SetActive(false);
+                    break;
+
+                case MouseState.HoldingSpell:
+                    bool rayMissedOrNoSpell = !(rayHasHit && currentSpell != null);
+                    if (rayMissedOrNoSpell)
+                    {
+                        feedbackInstance.SetActive(false);
+                        return;
+                    }
+
+                    feedbackInstance.SetActive(true);
+                    feedbackInstance.transform.localScale = currentData.Size;
+                    break;
+
+                case MouseState.Dispelling:
+                    feedbackInstance.SetActive(rayHasHit);
+                    break;
+            }
+
             Vector3 feedbackPos = rayPoint + (Vector3.up * pointOffset);
             feedbackInstance.transform.position = feedbackPos;
             int val = validPosition ? 1 : 0;
@@ -193,17 +294,16 @@ namespace workshopTD
 
         private void OnDrawGizmos()
         {
-            switch (mouseState)
+            if (mouseState == MouseState.Idle)
+                return;
+
+            Vector3 rayOrigin = gizmoRay.origin, rayDirection = gizmoRay.direction * rayLength;
+            Gizmos.DrawRay(rayOrigin, rayDirection);
+            if (rayHasHit)
             {
-                case MouseState.HoldingSpell:
-                    Vector3 rayOrigin = gizmoRay.origin, rayDirection = gizmoRay.direction * rayLength;
-                    Gizmos.DrawRay(rayOrigin, rayDirection);
-                    if (rayHasHit)
-                    {
-                        Gizmos.DrawWireSphere(rayPoint, 1f);
-                    }
-                    break;
+                Gizmos.DrawWireSphere(rayPoint, 1f);
             }
         }
     }
+    #endregion
 }

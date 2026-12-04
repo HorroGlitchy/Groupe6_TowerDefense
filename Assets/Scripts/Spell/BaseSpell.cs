@@ -34,7 +34,7 @@ namespace workshopTD
         {
             if (spellData == null)
             {
-                throw new System.ArgumentException("Spell data cannot be null");
+                throw new ArgumentException("Spell data cannot be null");
             }
 
             Collider collider = GetComponent<Collider>();
@@ -115,7 +115,6 @@ namespace workshopTD
         protected virtual void SpellAction()
         {
             status = SpellStatus.Activated;
-            Debug.Log("Basic spell: " + gameObject.name);
             switch (spellData.Type)
             {
                 case SpellType.FireBall:
@@ -127,12 +126,6 @@ namespace workshopTD
                     break;
             }
         }
-
-        protected virtual float DistributeTicks()
-        {
-            return spellData.Duration / spellData.Ticks;
-        }
-
         private void DamageEnemies()
         {
             foreach (EnemyScript enemy in enemies)
