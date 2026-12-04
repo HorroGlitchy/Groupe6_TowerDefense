@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 341235150525526017}
   - component: {fileID: 4998469152708921850}
   - component: {fileID: 9065883750264695295}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -86,7 +86,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3393179050804764260}
   - component: {fileID: 5286521412557505622}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -179,7 +179,7 @@ GameObject:
   - component: {fileID: 3711229750278642547}
   - component: {fileID: 7143543446733437225}
   - component: {fileID: 6428990892586860931}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -294,7 +294,7 @@ GameObject:
   - component: {fileID: 7387742818935008833}
   - component: {fileID: 1872095197658378350}
   - component: {fileID: 628176048268783608}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -374,7 +374,7 @@ GameObject:
   - component: {fileID: 993342722008797108}
   - component: {fileID: 1730759923922350175}
   - component: {fileID: -3371057263848567052}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: enemyPrefab
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -469,7 +469,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -555,7 +555,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2913128350087020502}
-  m_Layer: 5
+  m_Layer: 7
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
