@@ -77,7 +77,7 @@ namespace workshopTD
 
                 foreach (Collider col in colliders)
                 {
-                    Debug.Log(col.gameObject.name);
+                    //Debug.Log(col.gameObject.name);
                     if (col.gameObject == currentTower) continue;
                     canPlace = false;
                     break;

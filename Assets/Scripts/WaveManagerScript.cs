@@ -15,6 +15,8 @@ namespace workshopTD
 
         private int randomSpline;
 
+        private int totalEnemiesOnScene;
+
         [Serializable]
         public struct Wave
         {
@@ -48,6 +50,8 @@ namespace workshopTD
             foreach (GameObject enemy in wave.Enemy)
             {
                 GameObject spawnedEnemy = Instantiate(enemy, splinePosition, Quaternion.LookRotation(tangent));
+                AddCountAllEnemies();
+
                 //Use Debug.Break(); when want to stop the game and see what happens at the frame.
                 //Click the pause button again in the editor to go to the next statement, if another Debug.Break(); is used.
 
@@ -60,6 +64,18 @@ namespace workshopTD
 
                 yield return new WaitForSeconds(wave.waitTilNextEnemy);
             }
+        }
+
+        void AddCountAllEnemies()
+        {
+            totalEnemiesOnScene += 1;
+            Debug.Log(totalEnemiesOnScene);
+        }
+
+        public void SubCountAllEnemies()
+        {
+            totalEnemiesOnScene -= 1;
+            Debug.Log(totalEnemiesOnScene);
         }
     }
 }

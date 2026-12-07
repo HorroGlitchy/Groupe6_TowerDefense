@@ -1,3 +1,5 @@
+//Code made by VEROT Loïc
+
 using TMPro;
 using UnityEngine;
 

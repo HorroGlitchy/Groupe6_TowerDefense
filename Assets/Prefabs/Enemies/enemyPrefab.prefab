@@ -513,6 +513,7 @@ MonoBehaviour:
   enemyType: 0
   goldDropMin: 1
   goldDropMax: 8
+  damage: 12
   currencyManager: {fileID: 0}
   lifebar: {fileID: 5286521412557505622}
   life: 100

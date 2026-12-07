@@ -21,6 +21,7 @@ namespace workshopTD
         [SerializeField] private int goldDropMin;
         [Range(8, 20)]
         [SerializeField] private int goldDropMax;
+        [SerializeField] private int damage;
         [SerializeField] private CurrencyManagerScript currencyManager;
         private int goldDropFinal;
 
@@ -53,6 +54,7 @@ namespace workshopTD
             UpdateBar();
             if (life <= 0)
             {
+                FindAnyObjectByType<WaveManagerScript>().SubCountAllEnemies();
                 goldDropFinal = Random.Range(goldDropMin, goldDropMax);
                 currencyManager.AddGold(goldDropFinal);
                 onDeath.Invoke(gameObject);
@@ -71,6 +73,12 @@ namespace workshopTD
             {
                 Debug.Log($"trigger enter fog: {other.name}");
                 GetComponent<Renderer>().enabled = false;
+            } else if (other.gameObject.CompareTag("Fountain"))
+            {
+                Debug.Log("enemy hit the base");
+                FindAnyObjectByType<BaseFountainScript>().TakeDamageFromEnemy(damage);
+                FindAnyObjectByType<WaveManagerScript>().SubCountAllEnemies();
+                Destroy(gameObject);
             }
         }
 
