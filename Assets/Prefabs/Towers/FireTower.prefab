@@ -261,12 +261,12 @@ MonoBehaviour:
   towerDamage: 15
   towerAttackCooldown: 0.8
   attackType: 0
-  enemyCibled: 2
+  enemyTarget: 0
   currencyManager: {fileID: 0}
   typeCost: 0
   towerCost: 120
   shootCost: 5
-  weapTypeStock: 50
+  weapTypeStock: 1000
   towerCanva: {fileID: 7285578608874110014}
   enemiesInTowerDetection: []
 --- !u!1 &7482077072012023785
