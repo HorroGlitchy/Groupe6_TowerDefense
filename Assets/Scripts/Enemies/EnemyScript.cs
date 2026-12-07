@@ -78,6 +78,7 @@ namespace workshopTD
                 Debug.Log("enemy hit the base");
                 FindAnyObjectByType<BaseFountainScript>().TakeDamageFromEnemy(damage);
                 FindAnyObjectByType<WaveManagerScript>().SubCountAllEnemies();
+                onDeath.Invoke(gameObject);
                 Destroy(gameObject);
             }
         }
