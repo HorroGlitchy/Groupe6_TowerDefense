@@ -26,8 +26,8 @@ namespace workshopTD
         private FogStatus[] childs;
         private List<EnemyEnter> enemiesList;
         private int ActiveChilds => GetActiveChilds();
-        private Bounds bound;
-        public Bounds Bound => bound;
+        private Bounds bounds;
+        public Bounds Bounds => bounds;
 
         private void Start()
         {
@@ -43,14 +43,15 @@ namespace workshopTD
                     if (render != null)
                     {
                         render.material = fogMaterial;
-                        bound.Encapsulate(render.bounds);
+                        bounds.Encapsulate(render.bounds);
                     }
                     child.tag = "Fog";
                 }
                 childs[i] = new FogStatus(child);
             }
-            bound = CalculateBounds();
+            bounds = CalculateBounds();
         }
+
         public void LiftFogArea()
         {
             if (TryGetFirstActive(out FogStatus status))
@@ -71,7 +72,7 @@ namespace workshopTD
                     RemoveEnemy(item.enemy);
                 }
                 Destroy(status.Transform.gameObject);
-                bound = CalculateBounds();
+                bounds = CalculateBounds();
             }
         }
         private bool TryGetFirstActive(out FogStatus first)
@@ -218,9 +219,9 @@ namespace workshopTD
                 Gizmos.color = Color.yellow;
                 Gizmos.DrawWireSphere(average, 1f);
             }
-            if (bound != null)
+            if (bounds != null)
             {
-                Gizmos.DrawWireCube(bound.center, bound.size);
+                Gizmos.DrawWireCube(bounds.center, bounds.size);
             }
         }
     }
