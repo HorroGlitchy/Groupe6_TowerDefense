@@ -30,6 +30,11 @@ namespace workshopTD
             //Debug.Log()
             fountainLife -= enemyDamage;
             fountainLifeBar.value = fountainLife;
+
+            if (fountainLife <= 0)
+            {
+                FindAnyObjectByType<UiManagerScript>().ShowLose();
+            }
         }
         
     }

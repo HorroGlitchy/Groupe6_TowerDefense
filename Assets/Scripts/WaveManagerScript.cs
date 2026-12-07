@@ -14,8 +14,9 @@ namespace workshopTD
         [SerializeField] private SplineContainer[] splines;
 
         private int randomSpline;
-
         private int totalEnemiesOnScene;
+
+        private bool allEnemiesHaveSpawned = false;
 
         [Serializable]
         public struct Wave
@@ -64,18 +65,24 @@ namespace workshopTD
 
                 yield return new WaitForSeconds(wave.waitTilNextEnemy);
             }
+            allEnemiesHaveSpawned = true;
         }
 
         void AddCountAllEnemies()
         {
             totalEnemiesOnScene += 1;
-            Debug.Log(totalEnemiesOnScene);
+            //Debug.Log(totalEnemiesOnScene);
         }
 
         public void SubCountAllEnemies()
         {
             totalEnemiesOnScene -= 1;
-            Debug.Log(totalEnemiesOnScene);
+            //Debug.Log(totalEnemiesOnScene);
+
+            if (allEnemiesHaveSpawned && totalEnemiesOnScene == 0)
+            {
+                FindAnyObjectByType<UiManagerScript>().ShowWin();
+            }
         }
     }
 }
