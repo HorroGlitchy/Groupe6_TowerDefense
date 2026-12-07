@@ -7,25 +7,40 @@ namespace workshopTD
     public class FogManager : MonoBehaviour
     {
         [SerializeField] private FogZone[] zones;
+        public static FogManager Instance;
 
         private void Awake()
         {
+            Instance = this;
             if (zones == null)
             {
                 throw new ArgumentNullException("fogZones cannot be null");
             }
         }
 
-        private void Start()
+        public static FogZone[] GetZones()
         {
-            
+            if (Instance.zones == null)
+            {
+                return null;
+            }
+            return Instance.zones;
         }
 
-        public void FindObject(GameObject go)
+        public static bool IntersectRay(Ray ray, out FogZone zone)
         {
-            //
+            bool inter = false;
+            zone = null;
+            for (int i = 0, l = Instance.zones.Length; i < l; i++)
+            {
+                zone = Instance.zones[i];
+                if (zone.Bound.IntersectRay(ray))
+                {
+                    inter = true;
+                    break;
+                }
+            }
+            return inter;
         }
-
-
     }
 }
