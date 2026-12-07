@@ -179,7 +179,10 @@ namespace workshopTD
         private void DispelFog()
         {
             mouseState = MouseState.Idle;
-            Debug.Log($"{target.name}");
+            if (target.TryGetComponent<FogZone>(out FogZone comp))
+            {
+                comp.LiftFogArea();
+            }
             ResetMouse();
         }
         #endregion
@@ -254,14 +257,24 @@ namespace workshopTD
         {
             Ray ray = MakePointerRay();
             int mask = LayerMask.GetMask("Default", "Ignore Raycast");
-            if (TryGetRaycastHit(ray, mask, out RaycastHit hit))
+            if (Physics.Raycast(ray, out RaycastHit hit, 100f))
             {
-                bool hitFog = hit.collider.tag == "Fog";
-                if (hitFog)
-                {
-                    target = hit.transform.gameObject;
-                }
-                validPosition = hitFog;
+                rayHasHit = true;
+                rayPoint = hit.point;
+            }
+            else
+            {
+                rayHasHit = false;
+            }
+            if (FogManager.IntersectRay(ray, out FogZone zone))
+            {
+                target = zone.transform.gameObject;
+                validPosition = true;
+            }
+            else
+            {
+                target = null;
+                validPosition = false;
             }
         }
         #endregion
