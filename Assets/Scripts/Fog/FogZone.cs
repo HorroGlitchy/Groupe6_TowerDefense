@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace workshopTD
 {
+    [RequireComponent(typeof(Rigidbody))]
     public class FogZone : MonoBehaviour
     {
         private class FogStatus
@@ -159,7 +160,11 @@ namespace workshopTD
                 RemoveEnemy(e);
             }
         }
-
+        private void ToggleRender(EnemyScript enemy, bool show)
+        {
+            Renderer renderer = enemy.GetComponent<Renderer>();
+            renderer.enabled = show;
+        }
 
         private void AddEnemy(EnemyScript enemy)
         {
@@ -169,31 +174,26 @@ namespace workshopTD
             }
             else
             {
+                enemy.SetIsInFog(true);
                 ToggleRender(enemy, false);
                 EnemyEnter en = new EnemyEnter(enemy);
                 enemiesList.Add(en);
             }
         }
 
-        private void ToggleRender(EnemyScript enemy, bool show)
-        {
-            Renderer renderer = enemy.GetComponent<Renderer>();
-            renderer.enabled = show;
-        }
-
         private void RemoveEnemy(EnemyScript enemy)
         {
-            if (isAdded(enemy, out EnemyEnter enemyEnter))
+            if (isAdded(enemy, out EnemyEnter count))
             {
-                enemyEnter.count--;
-                if (enemyEnter.count <= 0)
+                count.count--;
+                if (count.count <= 0)
                 {
+                    enemy.SetIsInFog(false);
                     ToggleRender(enemy, true);
-                    enemiesList.Remove(enemyEnter);
+                    enemiesList.Remove(count);
                 }
             }
         }
-
         private bool isAdded(EnemyScript enemy, out EnemyEnter enemyEnter)
         {
             bool added = false;

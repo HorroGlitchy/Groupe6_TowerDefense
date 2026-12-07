@@ -30,6 +30,9 @@ namespace workshopTD
         [Range(0, 100)]
         [SerializeField] private int life;
 
+        private bool isInFog = false;
+        public bool IsInFog => isInFog;
+
         private SplineAnimate splineAnimate;
         public UnityEvent<GameObject> onDeath;
 
@@ -69,11 +72,7 @@ namespace workshopTD
 
         private void OnTriggerEnter(Collider other)
         {
-            if (other.tag == "Fog")
-            {
-                Debug.Log($"trigger enter fog: {other.name}");
-                GetComponent<Renderer>().enabled = false;
-            } else if (other.gameObject.CompareTag("Fountain"))
+            if (other.gameObject.CompareTag("Fountain"))
             {
                 Debug.Log("enemy hit the base");
                 FindAnyObjectByType<BaseFountainScript>().TakeDamageFromEnemy(damage);
@@ -82,13 +81,9 @@ namespace workshopTD
             }
         }
 
-        private void OnTriggerExit(Collider other)
+        public void SetIsInFog(bool value)
         {
-            if (other.tag == "Fog")
-            {
-                Debug.Log($"trigger exit fog: {other.name}");
-                GetComponent<Renderer>().enabled = true;
-            }
+            isInFog = value;
         }
     }
 

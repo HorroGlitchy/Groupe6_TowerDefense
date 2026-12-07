@@ -69,10 +69,15 @@ namespace workshopTD
                 return;
             }
 
+            timer = timer += Time.deltaTime;
             if (attackType == AttackType.Solo && weapTypeStock >= shootCost)
             {
-                soloEnemyCibled = enemiesInTowerDetection[0];
-                timer = timer += Time.deltaTime;
+
+                soloEnemyCibled = GetFirstVisibleEnemy();
+                if (soloEnemyCibled == null)
+                {
+                    return;
+                }
 
                 if (timer >= towerAttackCooldown)
                 {
@@ -84,7 +89,7 @@ namespace workshopTD
             }
             else if (attackType == AttackType.Zone)
             {
-                timer = timer += Time.deltaTime;
+
                 foreach (GameObject enemy in enemiesInTowerDetection)
                 {
                     if (timer >= towerAttackCooldown)
@@ -105,7 +110,7 @@ namespace workshopTD
                     enemiesInTowerDetection.Add(other.gameObject);
                     other.GetComponent<EnemyScript>().onDeath.AddListener(EnemyDeath);
                     Debug.Log(other.gameObject.name + " entered the tower's detection range and has been added to the list.");
-                } 
+                }
             }
         }
 
@@ -122,7 +127,6 @@ namespace workshopTD
         {
             if (target == null)
             {
-                enemiesInTowerDetection.Remove(target);
                 return;
             }
 
@@ -160,6 +164,23 @@ namespace workshopTD
         {
             Debug.Log(name + " a été cliqué !");
             towerCanva.enabled = true;
+        }
+        private GameObject GetFirstVisibleEnemy()
+        {
+            GameObject enemyVal = null;
+            for (int i = 0, l = enemiesInTowerDetection.Count; i < l; i++)
+            {
+                GameObject e = enemiesInTowerDetection[i];
+                if (e.TryGetComponent<EnemyScript>(out EnemyScript enemy))
+                {
+                    if (!enemy.IsInFog)
+                    {
+                        enemyVal = e;
+                        break;
+                    }
+                }
+            }
+            return enemyVal;
         }
     }
 
