@@ -51,13 +51,13 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _CellDensity: 9.51
-    - _Dsiplacement: 0.73
+    - _CellDensity: 9.6
+    - _Dsiplacement: 0.58
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _SpecularSpeed: 1.07
-    - _SpecularThikness: 3
+    - _SpecularThikness: 3.96
     - _WaterDepth: 1.66
     - _Wave_Amplitude: 0.24
     - _Wave_Speed: 0.9
