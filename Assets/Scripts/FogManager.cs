@@ -34,7 +34,7 @@ namespace workshopTD
             for (int i = 0, l = Instance.zones.Length; i < l; i++)
             {
                 zone = Instance.zones[i];
-                if (zone.Bound.IntersectRay(ray))
+                if (zone.Bounds.IntersectRay(ray))
                 {
                     inter = true;
                     break;

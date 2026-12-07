@@ -105,7 +105,6 @@ namespace workshopTD
         public void ActivateTowerPlacement(GameObject tower)
         {
             isActive = true;
-            GameObject heldTower;
             towerPrefabTest = tower;
         }
         
