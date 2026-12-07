@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
 namespace workshopTD
@@ -7,39 +6,26 @@ namespace workshopTD
 
     public class FogManager : MonoBehaviour
     {
-        [Serializable]
-        private struct FogArray<GameObject> : IEnumerable
+        [SerializeField] private FogZone[] zones;
+
+        private void Awake()
         {
-            private GameObject[,] _items;
-
-            public readonly int Length => _items.Length;
-
-            public FogArray(int depth, int size)
+            if (zones == null)
             {
-                if (depth <= 0 || size <= 0)
-                {
-                    throw new ArgumentException();
-                }
-                _items = new GameObject[depth, size];
-            }
-
-            public GameObject this[int d, int i]
-            {
-                get => _items[d, i];
-                set => _items[d, i] = value;
-            }
-
-            private void ValidateIndex(int d, int i)
-            {
-                //if (_items.)
-            }
-
-            public IEnumerator GetEnumerator()
-            {
-                throw new NotImplementedException();
+                throw new ArgumentNullException("fogZones cannot be null");
             }
         }
 
-        [SerializeField] FogArray<GameObject> fogs;
+        private void Start()
+        {
+            
+        }
+
+        public void FindObject(GameObject go)
+        {
+            //
+        }
+
+
     }
 }

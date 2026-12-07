@@ -409,7 +409,7 @@ GameObject:
   - component: {fileID: 288206558}
   - component: {fileID: 288206559}
   m_Layer: 0
-  m_Name: FogZone
+  m_Name: FogZone1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -445,6 +445,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e24b52c6bd876dc4fb653cd35f8880f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FogZone
+  fogMaterial: {fileID: 0}
 --- !u!1 &322257130
 GameObject:
   m_ObjectHideFlags: 0
@@ -459,7 +460,7 @@ GameObject:
   - component: {fileID: 322257134}
   m_Layer: 0
   m_Name: FogItem (2)
-  m_TagString: Untagged
+  m_TagString: Fog
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -978,6 +979,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.MouseManager
   feedbackPrefab: {fileID: 6559371652158135902, guid: 98945c8fbbcd51746a873a94d0b78b87, type: 3}
+  confirmAction: {fileID: 3001919216989983466, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  cancelAction: {fileID: 7727032971491509709, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   circleMat: {fileID: -876546973899608171, guid: 0e36a66b7f6468f488a9a7be44eb69b5, type: 3}
   boxMat: {fileID: -876546973899608171, guid: e2a8a589f08942144b96de81436a753d, type: 3}
 --- !u!4 &512401599
@@ -1187,7 +1190,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Advance Fog
+  m_text: Dispel fog
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1282,7 +1285,7 @@ GameObject:
   - component: {fileID: 910201638}
   m_Layer: 0
   m_Name: FogItem (3)
-  m_TagString: Untagged
+  m_TagString: Fog
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1752,7 +1755,7 @@ GameObject:
   - component: {fileID: 1606954257}
   - component: {fileID: 1606954256}
   m_Layer: 5
-  m_Name: AdvanceFog Button
+  m_Name: DispelFog Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1823,9 +1826,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 288206559}
-        m_TargetAssemblyTypeName: workshopTD.FogZone, Assembly-CSharp
-        m_MethodName: LiftFogArea
+      - m_Target: {fileID: 512401598}
+        m_TargetAssemblyTypeName: workshopTD.MouseManager, Assembly-CSharp
+        m_MethodName: StartDispelling
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2372,7 +2375,7 @@ GameObject:
   - component: {fileID: 1725387588}
   m_Layer: 0
   m_Name: FogItem (1)
-  m_TagString: Untagged
+  m_TagString: Fog
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2470,6 +2473,52 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1747717893
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1747717895}
+  - component: {fileID: 1747717894}
+  m_Layer: 0
+  m_Name: FogManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1747717894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747717893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb53021286769cd4188bc4a5b6bc890a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::workshopTD.FogManager
+  zones:
+  - {fileID: 288206559}
+--- !u!4 &1747717895
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747717893}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -14.40413, y: -1.17107, z: 5.80584}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1807262002
 GameObject:
   m_ObjectHideFlags: 0
@@ -2634,7 +2683,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1209779120393682584, guid: ce065bffb13afdb44b39e55ce638a9ca, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.9325521
+      value: 1.46
       objectReference: {fileID: 0}
     - target: {fileID: 1209779120393682584, guid: ce065bffb13afdb44b39e55ce638a9ca, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2904,3 +2953,4 @@ SceneRoots:
   - {fileID: 1922752855}
   - {fileID: 1687991647}
   - {fileID: 288206558}
+  - {fileID: 1747717895}

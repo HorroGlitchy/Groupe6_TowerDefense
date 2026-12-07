@@ -22,6 +22,7 @@ namespace workshopTD
         #endregion
 
         #region logic
+        private GameObject target;
         private GameObject currentSpell;
         private SpellData currentData;
 
@@ -178,6 +179,7 @@ namespace workshopTD
         private void DispelFog()
         {
             mouseState = MouseState.Idle;
+            Debug.Log($"{target.name}");
             ResetMouse();
         }
         #endregion
@@ -255,6 +257,10 @@ namespace workshopTD
             if (TryGetRaycastHit(ray, mask, out RaycastHit hit))
             {
                 bool hitFog = hit.collider.tag == "Fog";
+                if (hitFog)
+                {
+                    target = hit.transform.gameObject;
+                }
                 validPosition = hitFog;
             }
         }
