@@ -72,6 +72,9 @@ namespace workshopTD
 
                 enemies.Add(enemy);
 
+                if (enemy.IsInFog)
+                    return;
+
                 if (status == SpellStatus.Activated)
                 {
                     switch (spellData.Type)
@@ -102,6 +105,30 @@ namespace workshopTD
             }
         }
 
+        protected EnemyScript GetStrongest()
+        {
+            int highest = 0;
+            EnemyScript enemy = null;
+            if (enemies.Count > 0)
+            {
+                for (int i = 0, l = enemies.Count; i < l; i++)
+                {
+                    EnemyScript temp = enemies[i];
+                    if (temp.IsInFog)
+                    {
+                        continue;
+                    }
+                    if (temp.Life > highest)
+                    {
+                        highest = temp.Life;
+                        enemy = temp;
+                    }
+                }
+            }
+
+            return enemy;
+        }
+
         private IEnumerator WaitDelayCR()
         {
             yield return delayWFS;
@@ -130,6 +157,9 @@ namespace workshopTD
         {
             foreach (EnemyScript enemy in enemies)
             {
+                if (enemy.IsInFog)
+                    continue;
+
                 enemy.TakeDamage(spellData.Damage);
             }
         }
@@ -142,6 +172,8 @@ namespace workshopTD
         {
             foreach (EnemyScript enemy in enemies)
             {
+                if (enemy.IsInFog)
+                    continue;
                 //slow logic
             }
             Debug.Log("Blizzard cast");

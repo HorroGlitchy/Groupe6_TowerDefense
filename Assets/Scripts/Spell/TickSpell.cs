@@ -54,13 +54,18 @@ namespace workshopTD
         {
             foreach (EnemyScript enemy in enemies)
             {
+                if (enemy.IsInFog)
+                    continue;
                 enemy.TakeDamage(spellData.TickDamage);
             }
-            Debug.Log($"FireBall Tick: {tickCount}");
         }
         private void ThunderStormTick()
         {
-            Debug.Log($"ThunderStorm Tick: {tickCount}");
+            EnemyScript target = GetStrongest();
+            if (target != null)
+            {
+                target.TakeDamage(spellData.Damage);
+            }
         }
     }
 }
