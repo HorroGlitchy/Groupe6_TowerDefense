@@ -29,6 +29,7 @@ namespace workshopTD
         [SerializeField] private Slider lifebar;
         [Range(0, 100)]
         [SerializeField] private int life;
+        public int Life => life;
 
         private bool isInFog = false;
         public bool IsInFog => isInFog;
