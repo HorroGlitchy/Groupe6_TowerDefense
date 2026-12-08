@@ -1169,6 +1169,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5564635181692595970, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
   m_PrefabInstance: {fileID: 2263845394862063901}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1162019423 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2003544661961582244, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+  m_PrefabInstance: {fileID: 2263845394862063901}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &1359373206
 GameObject:
   m_ObjectHideFlags: 0
@@ -1522,6 +1533,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.BaseFountainScript
   fountainMaxLife: 100
   fountainLife: 100
+  manaGenerated: 2
+  maxManaStock: 100
+  manaStock: 0
+  timeTillMana: 1
+  manaStockUI: {fileID: 1162019423}
   fountainLifeBar: {fileID: 1451310903}
 --- !u!1001 &2093530615
 PrefabInstance:
@@ -2045,6 +2061,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 9938241}
+    - target: {fileID: 4886293933929429706, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_Name
+      value: LifeBar
+      objectReference: {fileID: 0}
     - target: {fileID: 5293378488339820003, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -2145,6 +2165,18 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 9938241}
+    - target: {fileID: 9209830844340732660, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9209830844340732660, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9209830844340732660, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 5952090977169414046, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
