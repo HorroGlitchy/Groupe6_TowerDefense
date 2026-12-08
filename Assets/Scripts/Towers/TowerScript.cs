@@ -13,7 +13,7 @@ using static workshopTD.TowerPlacementScript;
 
 namespace workshopTD
 {
-    public class TowerScript : MonoBehaviour, IPointerClickHandler
+    public class TowerScript : MonoBehaviour
     {
         public enum AttackType
         {
@@ -48,7 +48,6 @@ namespace workshopTD
         [SerializeField] private int weapTypeStock;
 
         [Header("Tower UI")]
-        [SerializeField] private Canvas towerCanva;
 
         private GameObject soloEnemyCibled;
         private float baseTimer = 0.01f;
@@ -60,7 +59,6 @@ namespace workshopTD
         private void Start()
         {
             currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
-            towerCanva.enabled = false;
         }
         void Update()
         {
@@ -160,11 +158,6 @@ namespace workshopTD
             return false;
         }
 
-        public void OnPointerClick(PointerEventData eventData)
-        {
-            Debug.Log(name + " a été cliqué !");
-            towerCanva.enabled = true;
-        }
         private GameObject GetFirstVisibleEnemy()
         {
             GameObject enemyVal = null;
