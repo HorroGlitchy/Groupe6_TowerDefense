@@ -60,8 +60,10 @@ Material:
     - _RimLightPower: 1.41
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
+    - _Smoothness: 0
     - _Transparency: 0
     - _UseRimLight: 1
+    - _UseSmoothTex: 0
     m_Colors:
     - _RimLightColor: {r: 0.5717869, g: 0, b: 1.319508, a: 0}
     - _Tint: {r: 1, g: 1, b: 1, a: 0}
