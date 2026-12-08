@@ -674,6 +674,114 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   m_MaxRayIntersections: 0
+--- !u!114 &760732300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760732287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 424b6720ff5999446843ba414e58a907, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.VirtualMouseInput
+  m_CursorMode: 0
+  m_CursorGraphic: {fileID: 0}
+  m_CursorTransform: {fileID: 0}
+  m_CursorSpeed: 400
+  m_ScrollSpeed: 45
+  m_StickAction:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Stick
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 62288797-e9fa-41fd-8add-782cde33bbc3
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_LeftButtonAction:
+    m_UseReference: 1
+    m_Action:
+      m_Name: Left Button
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 5a714a1b-1708-4fab-bc7a-b8c9730f46f7
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 0}
+  m_MiddleButtonAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Middle Button
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 85522620-ea39-4800-a4f9-86ea4451c12f
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 0}
+  m_RightButtonAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Right Button
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 51a1207f-3525-4b84-b3d7-d8466717388d
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 0}
+  m_ForwardButtonAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Forward Button
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 382fb366-488b-4dc9-aa21-65fbe3cfd521
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 0}
+  m_BackButtonAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Back Button
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: a5325c01-c0d0-4d36-8cd4-82dbe45340ac
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 0}
+  m_ScrollWheelAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Scroll Wheel
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 371351fb-7330-4fd7-87f8-1028b4611eac
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+      m_Priority: 0
+    m_Reference: {fileID: 0}
 --- !u!1 &816312113
 GameObject:
   m_ObjectHideFlags: 0
@@ -1061,6 +1169,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5564635181692595970, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
   m_PrefabInstance: {fileID: 2263845394862063901}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1162019423 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2003544661961582244, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+  m_PrefabInstance: {fileID: 2263845394862063901}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &1359373206
 GameObject:
   m_ObjectHideFlags: 0
@@ -1414,6 +1533,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.BaseFountainScript
   fountainMaxLife: 100
   fountainLife: 100
+  manaGenerated: 2
+  maxManaStock: 100
+  manaStock: 0
+  timeTillMana: 1
+  manaStockUI: {fileID: 1162019423}
   fountainLifeBar: {fileID: 1451310903}
 --- !u!1001 &2093530615
 PrefabInstance:
@@ -1909,6 +2033,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 1872556068461452692, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -497.75
+      objectReference: {fileID: 0}
     - target: {fileID: 2163785773504677514, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1933,6 +2061,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 9938241}
+    - target: {fileID: 4886293933929429706, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_Name
+      value: LifeBar
+      objectReference: {fileID: 0}
     - target: {fileID: 5293378488339820003, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -2033,6 +2165,18 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 9938241}
+    - target: {fileID: 9209830844340732660, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9209830844340732660, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9209830844340732660, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 5952090977169414046, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
@@ -2306,6 +2450,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1651948057298044596, guid: c0172cc99de59af45898287028d49d0f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 760732293}
+    - targetCorrespondingSourceObject: {fileID: 1651948057298044596, guid: c0172cc99de59af45898287028d49d0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 760732300}
   m_SourcePrefab: {fileID: 100100000, guid: c0172cc99de59af45898287028d49d0f, type: 3}
 --- !u!1001 &8451515510112206379
 PrefabInstance:

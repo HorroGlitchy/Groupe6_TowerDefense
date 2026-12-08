@@ -9,10 +9,6 @@ public class UiManagerScript : MonoBehaviour
     [SerializeField] private GameObject youWinUI;
     [SerializeField] private GameObject pauseMenuUI;
 
-    //[SerializeField] private Button retryButton;
-    //[SerializeField] private Button menuButton;
-    //[SerializeField] private Button quitButton;
-
     [SerializeField] private InputActionReference pauseMenu;
 
     private bool pauseIsActive = false;
