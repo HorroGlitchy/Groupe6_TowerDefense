@@ -46,7 +46,6 @@ namespace workshopTD
         {
             splineAnimate.Play();
             currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
-            print(currencyManager);
             lifebar.value = life;
             lifebar.maxValue = life;
         }
