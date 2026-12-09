@@ -62,8 +62,8 @@ Material:
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _WritesColor: 1
     m_Colors:
-    - _Color01: {r: 8, g: 0.4507042, b: 0, a: 1}
-    - _Color02: {r: 1.9622642, g: 1.6567985, b: 0.08330363, a: 1}
+    - _Color01: {r: 20.75669, g: 4.311081, b: 0, a: 1}
+    - _Color02: {r: 1.3098884, g: 0.10447871, b: 0, a: 1}
     - _DissolveSpeed: {r: -0.5, g: 0, b: 0, a: 0}
     - _MainTexSpeed: {r: -1.5, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
