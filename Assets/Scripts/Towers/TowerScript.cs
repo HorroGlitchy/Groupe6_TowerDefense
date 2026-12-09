@@ -45,7 +45,7 @@ namespace workshopTD
         [SerializeField] private TypeCost typeCost;
         [SerializeField] public int towerCost;
         [SerializeField] private int shootCost;
-        [SerializeField] private int weapTypeStock;
+        [SerializeField] private int shootAmmo;
 
         [Header("Tower UI")]
 
@@ -68,7 +68,7 @@ namespace workshopTD
             }
 
             timer = timer += Time.deltaTime;
-            if (attackType == AttackType.Solo && weapTypeStock >= shootCost)
+            if (attackType == AttackType.Solo && shootAmmo >= shootCost)
             {
 
                 soloEnemyCibled = GetFirstVisibleEnemy();
@@ -79,7 +79,7 @@ namespace workshopTD
 
                 if (timer >= towerAttackCooldown)
                 {
-                    weapTypeStock -= shootCost;
+                    shootAmmo -= shootCost;
                     //Debug.Log(weapTypeStock);
                     AfflictDamage(towerDamage, soloEnemyCibled);
                     timer = baseTimer;
@@ -174,6 +174,11 @@ namespace workshopTD
                 }
             }
             return enemyVal;
+        }
+
+        public void DrainAmmo(int value)
+        {
+            shootAmmo -= value;
         }
     }
 
