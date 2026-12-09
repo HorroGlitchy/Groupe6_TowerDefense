@@ -30,15 +30,15 @@ RectTransform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.0026666666, y: 0.0016736399, z: 0.0026666666}
+  m_LocalScale: {x: 0.0026666666, y: 0.0016736398, z: 0.0026666666}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2291695803382329741}
-  m_Father: {fileID: 3437049105737479142}
+  m_Father: {fileID: 3610543505416847062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 1.5690384}
+  m_AnchoredPosition: {x: 0, y: 1.0983272}
   m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &7285578608874110014
@@ -201,6 +201,7 @@ GameObject:
   - component: {fileID: 3437049105737479142}
   - component: {fileID: 33182057477312816}
   - component: {fileID: 7466181803862053092}
+  - component: {fileID: -6560426221391575929}
   m_Layer: 8
   m_Name: FireTower
   m_TagString: Tower
@@ -221,7 +222,6 @@ Transform:
   m_LocalScale: {x: 3, y: 4.78, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3490958047986314151}
   - {fileID: 3610543505416847062}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -267,8 +267,24 @@ MonoBehaviour:
   towerCost: 120
   shootCost: 5
   weapTypeStock: 1000
-  towerCanva: {fileID: 7285578608874110014}
   enemiesInTowerDetection: []
+--- !u!114 &-6560426221391575929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6059457577511774391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55c1bd5603946a74887315027c85d69e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingUpgradeScript
+  upgradePrefab: {fileID: 0}
+  upgradeCost: 0
+  towerUpgradeCanva: {fileID: 7285578608874110014}
+  towerUpgarde: {fileID: 0}
+  towerSell: {fileID: 0}
 --- !u!1 &7482077072012023785
 GameObject:
   m_ObjectHideFlags: 0
@@ -300,7 +316,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.47071126, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 3490958047986314151}
   m_Father: {fileID: 3437049105737479142}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &288868513661184855

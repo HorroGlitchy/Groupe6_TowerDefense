@@ -65,6 +65,7 @@ namespace workshopTD
                     if (towerPrefabTest.GetComponent<TowerScript>().towerCost <= FindAnyObjectByType<CurrencyManagerScript>().goldAmount)
                     {
                         currentTower = Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
+                        currentTower.GetComponent<TowerScript>().enabled = false;
                     }
                 }
                 else
@@ -107,7 +108,7 @@ namespace workshopTD
             isActive = true;
             towerPrefabTest = tower;
         }
-        
+
     }
 }
 
