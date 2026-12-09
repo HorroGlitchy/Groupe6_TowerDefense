@@ -343,7 +343,8 @@ MonoBehaviour:
   typeCost: 0
   towerCost: 120
   shootCost: 5
-  shootAmmo: 0
+  maxAmmo: 80
+  manaBar: {fileID: 8158542188141670193}
   enemiesInTowerDetection: []
 --- !u!114 &-6560426221391575929
 MonoBehaviour:

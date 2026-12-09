@@ -436,7 +436,8 @@ MonoBehaviour:
   typeCost: 0
   towerCost: 0
   shootCost: 0
-  shootAmmo: 0
+  maxAmmo: 0
+  manaBar: {fileID: 3316305475589949209}
   enemiesInTowerDetection: []
 --- !u!1 &7482077072012023785
 GameObject:

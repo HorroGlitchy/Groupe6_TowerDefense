@@ -45,9 +45,12 @@ namespace workshopTD
         [SerializeField] private TypeCost typeCost;
         [SerializeField] public int towerCost;
         [SerializeField] private int shootCost;
-        [SerializeField] private int shootAmmo;
+        [SerializeField] private int maxAmmo;
+        private int currentAmmo;
 
         [Header("Tower UI")]
+        [SerializeField] private Slider manaBar;
+        private float currentAmmoToMaxRatio;
 
         private GameObject soloEnemyCibled;
         private float baseTimer = 0.01f;
@@ -59,6 +62,8 @@ namespace workshopTD
         private void Start()
         {
             currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
+            currentAmmo = maxAmmo;
+
         }
         void Update()
         {
@@ -68,7 +73,7 @@ namespace workshopTD
             }
 
             timer = timer += Time.deltaTime;
-            if (attackType == AttackType.Solo && shootAmmo >= shootCost)
+            if (attackType == AttackType.Solo && currentAmmo >= shootCost)
             {
 
                 soloEnemyCibled = GetFirstVisibleEnemy();
@@ -79,7 +84,7 @@ namespace workshopTD
 
                 if (timer >= towerAttackCooldown)
                 {
-                    shootAmmo -= shootCost;
+                    DrainAmmo(shootCost);
                     //Debug.Log(weapTypeStock);
                     AfflictDamage(towerDamage, soloEnemyCibled);
                     timer = baseTimer;
@@ -178,7 +183,14 @@ namespace workshopTD
 
         public void DrainAmmo(int value)
         {
-            shootAmmo -= value;
+            currentAmmo -= value;
+            RefreshManaBar();
+        }
+
+        private void RefreshManaBar()
+        {
+            currentAmmoToMaxRatio = (float) currentAmmo / (float) maxAmmo;
+            manaBar.value = currentAmmoToMaxRatio;
         }
     }
 
