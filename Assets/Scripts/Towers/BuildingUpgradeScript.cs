@@ -10,7 +10,9 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
 
     [Header("Upgrades UI")]
     [SerializeField] private Canvas towerUpgradeCanva;
-    [SerializeField] private Button towerUpgarde;
+    [SerializeField] private Button towerUpgrade;
+    [SerializeField] private Button confirmUpgrade;
+    [SerializeField] private Button denyUpgrade;
 
     private static Canvas canvasActif;
 
@@ -20,6 +22,8 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
     void Start()
     {
         towerUpgradeCanva.enabled = false;
+        confirmUpgrade.enabled = false;
+        denyUpgrade.enabled = false;
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -37,6 +41,8 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
         else
         {
             towerUpgradeCanva.gameObject.SetActive(true);
+            confirmUpgrade.enabled = false;
+            denyUpgrade.enabled = false;
             canvasActif = towerUpgradeCanva;
         }
 
@@ -44,18 +50,22 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
         towerUpgradeCanva.enabled = true;
     }
 
-    public void BuyTower()
+    public void BuyTowerUpgrade()
     {
-
+        towerUpgrade.enabled = false;
+        denyUpgrade.enabled = true;
+        confirmUpgrade.enabled = true;
     }
 
     public void ConfirmChoice()
     {
-
+        Instantiate(upgradePrefab, gameObject.transform);
+        Destroy(gameObject);
     }
 
     public void DenyChoice()
     {
-
+        confirmUpgrade.enabled = false;
+        denyUpgrade.enabled = false;
     }
 }
