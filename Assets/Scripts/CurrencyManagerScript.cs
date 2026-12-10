@@ -12,9 +12,13 @@ namespace workshopTD
         [SerializeField] public int goldAmount = 250;
         [SerializeField] private TMP_Text goldAmountText;
 
-        [Header("Rune")]
-        [SerializeField] public int runeAmount = 3;
-        [SerializeField] private TMP_Text runeAmountText;
+        //[Header("Rune")]
+        //[SerializeField] public int fireRuneAmount = 3;
+        //[SerializeField] private TMP_Text fireRuneAmountText;
+        //[SerializeField] public int iceRuneAmount = 3;
+        //[SerializeField] private TMP_Text iceRuneAmountText;
+        //[SerializeField] public int thunderRuneAmount = 3;
+        //[SerializeField] private TMP_Text thunderRuneAmountText;
 
         //[Header("Mana")]
         //[SerializeField] public int manaAmount = 200;
@@ -47,7 +51,9 @@ namespace workshopTD
         void UpgradeCurrencyUI()
         {
             goldAmountText.text = goldAmount.ToString();
-            runeAmountText.text = runeAmount.ToString();
+            //fireRuneAmountText.text = fireRuneAmount.ToString();
+            //iceRuneAmountText.text = iceRuneAmount.ToString();
+            //thunderRuneAmountText.text = thunderRuneAmount.ToString();
             //manaAmountText.text = manaAmount.ToString();
         }
     }

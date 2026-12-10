@@ -26,7 +26,7 @@ public class UiManagerScript : MonoBehaviour
     {
         if (!endGameui)
         {
-            if (pauseMenu.action.WasPressedThisFrame() && !pauseIsActive)
+            if (pauseMenu.action.WasPressedThisFrame() && !pauseIsActive && !endGameui)
             {
                 pauseMenuUI.SetActive(true);
                 Time.timeScale = 0f;
@@ -46,6 +46,7 @@ public class UiManagerScript : MonoBehaviour
     {
         youWinUI.SetActive(true);
         Time.timeScale = 0f;
+        endGameui = true;
     }
 
     public void ShowLose()
