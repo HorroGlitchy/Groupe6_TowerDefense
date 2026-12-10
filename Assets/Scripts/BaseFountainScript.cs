@@ -23,8 +23,15 @@ namespace workshopTD
         private float baseTimer = 0.01f;
         private float timer;
 
+        public static BaseFountainScript Instance;
+
 
         private GameObject enemyWhoAttacked;
+
+        private void Awake()
+        {
+            Instance = this;
+        }
         void Start()
         {
             fountainLife = fountainMaxLife;

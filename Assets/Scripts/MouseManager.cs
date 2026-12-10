@@ -206,8 +206,16 @@ namespace workshopTD
             pointerEventData.position = Pointer.current.position.ReadValue();
             List<RaycastResult> hits = new();
             current.RaycastAll(pointerEventData, hits);
+            int count = 0;
+            foreach (RaycastResult item in hits)
+            {
+                if (item.gameObject.layer == LayerMask.NameToLayer("UI"))
+                {
+                    count++;
+                }
+            }
 
-            if (hits.Count > 0)
+            if (count > 0)
             {
                 return true;
             }
@@ -227,7 +235,7 @@ namespace workshopTD
         private bool TryGetRaycastHit(Ray ray, int mask, out RaycastHit hitInfo)
         {
             hitInfo = new RaycastHit();
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f, mask))
+            if (Physics.Raycast(ray, out RaycastHit hit, 1000f, mask))
             {
                 rayHasHit = true;
                 rayPoint = hit.point;
@@ -244,7 +252,7 @@ namespace workshopTD
         private void CheckSpellPos()
         {
             Ray ray = MakePointerRay();
-            int mask = LayerMask.GetMask("Default"); ;
+            int mask = LayerMask.GetMask("Default", "Ground"); ;
             if (TryGetRaycastHit(ray, mask, out RaycastHit hit))
             {
                 bool hitPointsUp = Vector3.Dot(hit.normal, Vector3.up) > 0.8f;
@@ -256,16 +264,9 @@ namespace workshopTD
         private void CheckDispelPos()
         {
             Ray ray = MakePointerRay();
-            int mask = LayerMask.GetMask("Default", "Ignore Raycast");
-            if (Physics.Raycast(ray, out RaycastHit hit, 100f))
-            {
-                rayHasHit = true;
-                rayPoint = hit.point;
-            }
-            else
-            {
-                rayHasHit = false;
-            }
+            int mask = LayerMask.GetMask("Default", "Ignore Raycast", "Ground");
+            TryGetRaycastHit(ray, mask, out RaycastHit _);
+
             if (FogManager.IntersectRay(ray, out FogZone zone))
             {
                 target = zone.transform.gameObject;

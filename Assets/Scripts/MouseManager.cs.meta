@@ -5,6 +5,8 @@ MonoImporter:
   serializedVersion: 2
   defaultReferences:
   - feedbackPrefab: {fileID: 6559371652158135902, guid: 98945c8fbbcd51746a873a94d0b78b87, type: 3}
+  - confirmAction: {fileID: 3001919216989983466, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - cancelAction: {fileID: 7727032971491509709, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   - circleMat: {fileID: -876546973899608171, guid: 0e36a66b7f6468f488a9a7be44eb69b5, type: 3}
   - boxMat: {fileID: -876546973899608171, guid: e2a8a589f08942144b96de81436a753d, type: 3}
   executionOrder: 0

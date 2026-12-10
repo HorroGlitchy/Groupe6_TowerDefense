@@ -34,18 +34,17 @@ namespace workshopTD
         public bool IsInFog => isInFog;
 
         private SplineAnimate splineAnimate;
-        public UnityEvent<GameObject> onDeath;
+        [HideInInspector] public UnityEvent<GameObject> onDeath;
 
         private void Awake()
         {
             splineAnimate = GetComponentInChildren<SplineAnimate>();
         }
 
-        void Start()
+        protected virtual void Start()
         {
             splineAnimate.Play();
             currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
-            print(currencyManager);
             lifebar.value = life;
             lifebar.maxValue = life;
         }
@@ -75,10 +74,11 @@ namespace workshopTD
             if (other.gameObject.CompareTag("Fountain"))
             {
                 Debug.Log("enemy hit the base");
-                FindAnyObjectByType<BaseFountainScript>().TakeDamageFromEnemy(damage);
+                BaseFountainScript.Instance.TakeDamageFromEnemy(damage);
                 FindAnyObjectByType<WaveManagerScript>().SubCountAllEnemies();
                 onDeath.Invoke(gameObject);
                 Destroy(gameObject);
+                return;
             }
         }
 
