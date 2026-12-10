@@ -1309,6 +1309,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_tour_de_glace_niv3
       objectReference: {fileID: 0}
+    - target: {fileID: 6419577918382457329, guid: 327725a0acbe63445aa9796441ec7cbf, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.6668826
+      objectReference: {fileID: 0}
+    - target: {fileID: 6419577918382457329, guid: 327725a0acbe63445aa9796441ec7cbf, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.80555
+      objectReference: {fileID: 0}
+    - target: {fileID: 6419577918382457329, guid: 327725a0acbe63445aa9796441ec7cbf, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.80555
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
