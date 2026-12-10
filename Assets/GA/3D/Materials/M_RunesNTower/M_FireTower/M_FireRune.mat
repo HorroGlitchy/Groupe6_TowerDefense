@@ -70,7 +70,7 @@ Material:
     - _Metalic: 0
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _RimLightPower: 2.09
+    - _RimLightPower: 3.69
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Smoothness: 0
@@ -80,7 +80,7 @@ Material:
     - _UseSmoothTex: 0
     m_Colors:
     - _Emission: {r: 0.3773585, g: 0, b: 0, a: 1}
-    - _RimLightColor: {r: 91.932304, g: 10.524123, b: 2.406604, a: 0}
+    - _RimLightColor: {r: 367.72934, g: 42.096508, b: 9.62642, a: 0}
     - _Tint: {r: 1, g: 0.8993346, b: 0.8915094, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
