@@ -67,7 +67,7 @@ Material:
     - _UseSmoothTex: 0
     m_Colors:
     - _Emission: {r: 0, g: 0.38679248, b: 0.2672877, a: 0.20784314}
-    - _RimLightColor: {r: 0, g: 112.74539, b: 56.54946, a: 0}
+    - _RimLightColor: {r: 0, g: 56.372696, b: 28.27473, a: 0}
     - _Tint: {r: 0.6462264, g: 0.8858074, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
