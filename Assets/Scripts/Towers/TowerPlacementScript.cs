@@ -66,6 +66,7 @@ namespace workshopTD
                     {
                         currentTower = Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
                         currentTower.GetComponent<TowerScript>().enabled = false;
+                        currentTower.GetComponent<Collider>().enabled = false;
                     }
                 }
                 else
