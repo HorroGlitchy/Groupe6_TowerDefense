@@ -16,9 +16,9 @@ namespace workshopTD
         [SerializeField] public int runeAmount = 3;
         [SerializeField] private TMP_Text runeAmountText;
 
-        [Header("Mana")]
-        [SerializeField] public int manaAmount = 200;
-        [SerializeField] private TMP_Text manaAmountText;
+        //[Header("Mana")]
+        //[SerializeField] public int manaAmount = 200;
+        //[SerializeField] private TMP_Text manaAmountText;
 
 
 
@@ -48,7 +48,7 @@ namespace workshopTD
         {
             goldAmountText.text = goldAmount.ToString();
             runeAmountText.text = runeAmount.ToString();
-            manaAmountText.text = manaAmount.ToString();
+            //manaAmountText.text = manaAmount.ToString();
         }
     }
 }

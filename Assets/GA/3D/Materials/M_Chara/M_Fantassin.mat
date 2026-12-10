@@ -62,9 +62,11 @@ Material:
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Smoothness: 0
     - _Transparency: 0
+    - _UseEmisionMap: 0
     - _UseRimLight: 1
     - _UseSmoothTex: 0
     m_Colors:
+    - _Emission: {r: 0, g: 0, b: 0, a: 1}
     - _RimLightColor: {r: 0.5717869, g: 0, b: 1.319508, a: 0}
     - _Tint: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []

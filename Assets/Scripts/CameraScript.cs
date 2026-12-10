@@ -52,8 +52,8 @@ namespace workshopTD
             }
 
             dir = move.action.ReadValue<Vector2>();
-            Quaternion rotation = Quaternion.Euler(0, 45f, 0);
-            transform.position += rotation * new Vector3(dir.x, 0.0f, dir.y) * moveSpeed * Time.deltaTime;
+            //Quaternion rotation = Quaternion.Euler(0, 45f, 0);
+            transform.position += new Vector3(dir.y, 0.0f, -dir.x) * moveSpeed * Time.deltaTime;
         }
 
         public void MoveTo(GameObject Obj)
