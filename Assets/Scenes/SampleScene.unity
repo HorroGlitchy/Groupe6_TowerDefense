@@ -253,12 +253,32 @@ MonoBehaviour:
           y: 0
           z: 0
           w: 1
+    - Position:
+        x: 3.58
+        y: 0
+        z: 25.6
+      TangentIn:
+        x: 0
+        y: 0
+        z: -1.2
+      TangentOut:
+        x: 0
+        y: 0
+        z: 1.2
+      Rotation:
+        value:
+          x: 0
+          y: 0
+          z: 0
+          w: 1
     m_MetaData:
     - Mode: 3
       Tension: 0.5
     - Mode: 3
       Tension: 0.5
     - Mode: 3
+      Tension: 0.5
+    - Mode: 2
       Tension: 0.5
     m_Closed: 0
     m_IntData:
@@ -1164,7 +1184,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: splines.Array.size
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: 'splines.Array.data[0]'
@@ -1188,11 +1208,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: waves.Array.data[0].Enemy.Array.size
-      value: 11
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: waves.Array.data[0].waitTilNextEnemy
-      value: 0.5
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: waves.Array.data[1].Enemy.Array.size
@@ -1205,23 +1225,23 @@ PrefabInstance:
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: 'waves.Array.data[0].Enemy.Array.data[0]'
       value: 
-      objectReference: {fileID: 6995158350992211576, guid: ce065bffb13afdb44b39e55ce638a9ca, type: 3}
+      objectReference: {fileID: 3551260098817539637, guid: 4a114c0b43bf6e44087bdb8ae1c11d09, type: 3}
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: 'waves.Array.data[0].Enemy.Array.data[1]'
       value: 
-      objectReference: {fileID: 6995158350992211576, guid: ce065bffb13afdb44b39e55ce638a9ca, type: 3}
+      objectReference: {fileID: 3551260098817539637, guid: 4a114c0b43bf6e44087bdb8ae1c11d09, type: 3}
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: 'waves.Array.data[0].Enemy.Array.data[2]'
       value: 
-      objectReference: {fileID: 6995158350992211576, guid: ce065bffb13afdb44b39e55ce638a9ca, type: 3}
+      objectReference: {fileID: 3551260098817539637, guid: 4a114c0b43bf6e44087bdb8ae1c11d09, type: 3}
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: 'waves.Array.data[0].Enemy.Array.data[3]'
       value: 
-      objectReference: {fileID: 6995158350992211576, guid: ce065bffb13afdb44b39e55ce638a9ca, type: 3}
+      objectReference: {fileID: 3551260098817539637, guid: 4a114c0b43bf6e44087bdb8ae1c11d09, type: 3}
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: 'waves.Array.data[0].Enemy.Array.data[4]'
       value: 
-      objectReference: {fileID: 6995158350992211576, guid: ce065bffb13afdb44b39e55ce638a9ca, type: 3}
+      objectReference: {fileID: 3551260098817539637, guid: 4a114c0b43bf6e44087bdb8ae1c11d09, type: 3}
     - target: {fileID: 2546526552456773114, guid: 3a2428ad981b76a41968929a2fdde673, type: 3}
       propertyPath: 'waves.Array.data[0].Enemy.Array.data[5]'
       value: 
@@ -1832,7 +1852,7 @@ PrefabInstance:
     - target: {fileID: 7087721563473827325, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
-      objectReference: {fileID: 6059457577511774391, guid: 966d6ece48cb38a4fbec516f75727f8c, type: 3}
+      objectReference: {fileID: 6059457577511774391, guid: 94b878e9b6eafb14da604fc4d6936c1f, type: 3}
     - target: {fileID: 7087721563473827325, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.GameObject, UnityEngine

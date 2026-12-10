@@ -28,6 +28,10 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        print("hello tower");
+        //if (EventSystem.current.IsPointerOverGameObject())
+        //    return;
+
         if (canvasActif != null && canvasActif != towerUpgradeCanva)
         {
             canvasActif.gameObject.SetActive(false);

@@ -12,9 +12,10 @@ GameObject:
   - component: {fileID: 4237639150048507680}
   - component: {fileID: 7034502542214699025}
   - component: {fileID: 8229762673939464221}
-  m_Layer: 0
+  - component: {fileID: 401690294567948407}
+  m_Layer: 7
   m_Name: FantassinPrefab
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -108,6 +109,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 126
   m_CollisionDetection: 0
+--- !u!65 &401690294567948407
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3551260098817539637}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 3.5957756, z: 1.3826599}
+  m_Center: {x: 0, y: 1.2978878, z: -0.19132996}
 --- !u!1 &6323940725221103195
 GameObject:
   m_ObjectHideFlags: 0
@@ -512,9 +534,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2766585650849497850}
     m_Modifications:
+    - target: {fileID: 129310507977765011, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 954908700839329251, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 1209604207866367431, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
       propertyPath: m_Name
       value: Fantassin Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 1209604207866367431, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1349669860712307314, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 1411562025404890621, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1982340518314579837, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
       propertyPath: m_LocalPosition.x
@@ -555,6 +597,42 @@ PrefabInstance:
     - target: {fileID: 1982340518314579837, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2699790722962477160, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3199005832910937650, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4350495974494852009, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4551963539101296001, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7041146506769450697, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7119263854033971628, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273924626577991997, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8561993938830812156, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8606198369125961187, guid: 536ef98c70e53b44b891912251bedcef, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

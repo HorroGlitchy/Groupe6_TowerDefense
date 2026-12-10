@@ -164,6 +164,7 @@ namespace workshopTD
         private void EnemyDeath(GameObject enemy)
         {
             enemiesInTowerDetection.Remove(enemy);
+            StopCoroutine(ShootProj());
         }
 
         private bool CheckIfRight(Collider other)
@@ -219,22 +220,36 @@ namespace workshopTD
             while (currentTime < flightTime)
             {
                 currentTime += Time.deltaTime;
+
+                if (targetPos == null)
+                {
+                    break;
+                }
+
                 float t = Mathf.Clamp01(currentTime / flightTime);
                 Vector3 nextPos = Evaluate(t);
 
                 proj.transform.position = nextPos;
                 yield return null;
             }
-            proj.transform.position = targetPos.position;
+
+            if (targetPos != null)
+            {
+                proj.transform.position = targetPos.position;
+            }
+
             Destroy(proj);
             projIsShot = false;
         }
 
         private Vector3 Evaluate(float t)
         {
+
             Vector3 linear = Vector3.Lerp(origPos.position, targetPos.position, t);
             float y = y_Curve.Evaluate(t) * y_Height;
             return linear + Vector3.up * y;
+
+                
         }
 
         private void OnDrawGizmos()
