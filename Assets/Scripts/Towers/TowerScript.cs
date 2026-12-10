@@ -56,12 +56,13 @@ namespace workshopTD
 
 
         [Header("Projectile"), Space(10f)]
+        [SerializeField] private bool hasProjectile = false;
         [SerializeField] private GameObject projectilePrefab;
         [SerializeField] private float flightTime = 1f;
         [SerializeField] private AnimationCurve y_Curve = new(new Keyframe(0f, 0f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0f));
         [SerializeField] private float y_Height = 3f;
         [SerializeField] private Transform origPos;
-        private bool projShot = false;
+        private bool projIsShot = false;
         private Transform targetPos;
 
         [Header("Gizmos")]
@@ -92,12 +93,13 @@ namespace workshopTD
                     return;
                 }
 
-                if (!projShot && timer >= towerAttackCooldown - flightTime)
+                if (hasProjectile && !projIsShot && timer >= towerAttackCooldown - flightTime)
                 {
                     targetPos = soloEnemyCibled.transform;
-                    projShot = true;
+                    projIsShot = true;
                     StartCoroutine(ShootProj());
                 }
+
                 if (timer >= towerAttackCooldown)
                 {
                     DrainAmmo(shootCost);
@@ -225,7 +227,7 @@ namespace workshopTD
             }
             proj.transform.position = targetPos.position;
             Destroy(proj);
-            projShot = false;
+            projIsShot = false;
         }
 
         private Vector3 Evaluate(float t)
@@ -237,7 +239,7 @@ namespace workshopTD
 
         private void OnDrawGizmos()
         {
-            if (origPos != null)
+            if (hasProjectile && origPos != null)
             {
                 if (debugPos != null)
                 {
