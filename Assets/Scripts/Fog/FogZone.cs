@@ -23,6 +23,7 @@ namespace workshopTD
         }
 
         [SerializeField] private Material fogMaterial;
+        [SerializeField] private GameObject fogParticle;
         private FogStatus[] childs;
         private List<EnemyEnter> enemiesList;
         private int ActiveChilds => GetActiveChilds();
@@ -33,6 +34,7 @@ namespace workshopTD
         {
             enemiesList = new();
             bool matSet = fogMaterial != null;
+            bool particleSet = fogParticle != null;
             childs = new FogStatus[transform.childCount];
             for (int i = 0, l = transform.childCount; i < l; i++)
             {
@@ -46,6 +48,14 @@ namespace workshopTD
                         bounds.Encapsulate(render.bounds);
                     }
                     child.tag = "Fog";
+                }
+                if (particleSet)
+                {
+                    GameObject obj = Instantiate(fogParticle, child.transform);
+                    ParticleSystem sys = obj.GetComponent<ParticleSystem>();
+                    var mod = sys.shape;
+                    mod.scale = Vector3.one * 3f;
+                    sys.Play();
                 }
                 childs[i] = new FogStatus(child);
             }
