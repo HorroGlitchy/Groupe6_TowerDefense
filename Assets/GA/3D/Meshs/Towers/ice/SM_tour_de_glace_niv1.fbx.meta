@@ -3,7 +3,22 @@ guid: b99c5fb2240477d45bdf52a1608c3181
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: eau
+    second: {fileID: 2100000, guid: a1d692b9a8811f146a060cf213a60bde, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: glace
+    second: {fileID: 2100000, guid: 21bf9be049edd92498a500f2bc802348, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: verre
+    second: {fileID: 2100000, guid: d1929903b0c092b438db0d7d58daafa7, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
