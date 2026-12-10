@@ -1,14 +1,10 @@
 //Code made by VEROT Loïc
 
-using NUnit.Framework;
 using System;
+using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using workshopTD;
-using static workshopTD.TowerPlacementScript;
 
 
 namespace workshopTD
@@ -40,6 +36,8 @@ namespace workshopTD
         [SerializeField] private AttackType attackType;
         [SerializeField] private EnemyTarget enemyTarget;
 
+        //List of enemies in the tower's detection range
+        [SerializeField] private List<GameObject> enemiesInTowerDetection = new List<GameObject>();
         [Header("Currency Options")]
         [SerializeField] private CurrencyManagerScript currencyManager;
         [SerializeField] private TypeCost typeCost;
@@ -56,14 +54,26 @@ namespace workshopTD
         private float baseTimer = 0.01f;
         private float timer;
 
-        //List of enemies in the tower's detection range
-        [SerializeField] private List<GameObject> enemiesInTowerDetection = new List<GameObject>();
+
+        [Header("Projectile"), Space(10f)]
+        [SerializeField] private GameObject projectilePrefab;
+        [SerializeField] private float flightTime = 1f;
+        [SerializeField] private AnimationCurve y_Curve = new(new Keyframe(0f, 0f), new Keyframe(0.5f, 1f), new Keyframe(1f, 0f));
+        [SerializeField] private float y_Height = 3f;
+        [SerializeField] private Transform origPos;
+        private bool projShot = false;
+        private Transform targetPos;
+
+        [Header("Gizmos")]
+        [SerializeField, Range(10f, 100f)] private int lineSegments = 10;
+        [SerializeField] private Transform debugPos;
+
 
         private void Start()
         {
-            currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
             currentAmmo = maxAmmo;
-
+            RefreshManaBar();
+            currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
         }
         void Update()
         {
@@ -75,19 +85,25 @@ namespace workshopTD
             timer = timer += Time.deltaTime;
             if (attackType == AttackType.Solo && currentAmmo >= shootCost)
             {
-
                 soloEnemyCibled = GetFirstVisibleEnemy();
                 if (soloEnemyCibled == null)
                 {
+                    targetPos = null;
                     return;
                 }
 
+                if (!projShot && timer >= towerAttackCooldown - flightTime)
+                {
+                    targetPos = soloEnemyCibled.transform;
+                    projShot = true;
+                    StartCoroutine(ShootProj());
+                }
                 if (timer >= towerAttackCooldown)
                 {
                     DrainAmmo(shootCost);
-                    //Debug.Log(weapTypeStock);
                     AfflictDamage(towerDamage, soloEnemyCibled);
                     timer = baseTimer;
+                    targetPos = soloEnemyCibled.transform;
                 }
             }
             else if (attackType == AttackType.Zone)
@@ -103,6 +119,7 @@ namespace workshopTD
                 }
             }
         }
+
 
         void OnTriggerEnter(Collider other)
         {
@@ -189,8 +206,55 @@ namespace workshopTD
 
         private void RefreshManaBar()
         {
-            currentAmmoToMaxRatio = (float) currentAmmo / (float) maxAmmo;
+
+            currentAmmoToMaxRatio = (float)currentAmmo / (float)maxAmmo;
             manaBar.value = currentAmmoToMaxRatio;
+        }
+        private IEnumerator ShootProj()
+        {
+            GameObject proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+            float currentTime = 0;
+            while (currentTime < flightTime)
+            {
+                currentTime += Time.deltaTime;
+                float t = Mathf.Clamp01(currentTime / flightTime);
+                Vector3 nextPos = Evaluate(t);
+
+                proj.transform.position = nextPos;
+                yield return null;
+            }
+            proj.transform.position = targetPos.position;
+            Destroy(proj);
+            projShot = false;
+        }
+
+        private Vector3 Evaluate(float t)
+        {
+            Vector3 linear = Vector3.Lerp(origPos.position, targetPos.position, t);
+            float y = y_Curve.Evaluate(t) * y_Height;
+            return linear + Vector3.up * y;
+        }
+
+        private void OnDrawGizmos()
+        {
+            if (origPos != null)
+            {
+                if (debugPos != null)
+                {
+                    targetPos = debugPos;
+                }
+                if (targetPos == null)
+                    return;
+                Gizmos.color = Color.indianRed;
+                Vector3 currentPos = Evaluate(0f);
+                for (int i = 1; i < lineSegments; i++)
+                {
+                    float t = i / (float)(lineSegments - 1);
+                    Vector3 nextPos = Evaluate(t);
+                    Gizmos.DrawLine(currentPos, nextPos);
+                    currentPos = nextPos;
+                }
+            }
         }
     }
 
