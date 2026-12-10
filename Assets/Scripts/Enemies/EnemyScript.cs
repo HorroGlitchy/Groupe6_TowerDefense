@@ -27,7 +27,6 @@ namespace workshopTD
 
         [Header("Enemy Life")]
         [SerializeField] private Slider lifebar;
-        [Range(0, 100)]
         [SerializeField] private int life;
         public int Life => life;
 
