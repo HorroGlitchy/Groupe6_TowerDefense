@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SM_Grass_NormalUp_01
       objectReference: {fileID: 0}
+    - target: {fileID: 4742473837712756890, guid: c7e64998e61116e4a81699c47b5d9447, type: 3}
+      propertyPath: m_FadeMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

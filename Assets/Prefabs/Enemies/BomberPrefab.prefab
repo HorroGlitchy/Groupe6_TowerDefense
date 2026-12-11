@@ -79,6 +79,7 @@ MonoBehaviour:
   currencyManager: {fileID: 0}
   lifebar: {fileID: 2521399798804302153}
   life: 150
+  speed: 0.5
   onDeath:
     m_PersistentCalls:
       m_Calls: []

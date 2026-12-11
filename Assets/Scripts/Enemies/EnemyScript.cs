@@ -34,17 +34,19 @@ namespace workshopTD
         public bool IsInFog => isInFog;
 
         private SplineAnimate splineAnimate;
+        [SerializeField] private float speed;
         [HideInInspector] public UnityEvent<GameObject> onDeath;
 
         private void Awake()
         {
             splineAnimate = GetComponentInChildren<SplineAnimate>();
+            splineAnimate.MaxSpeed = speed;
         }
 
         protected virtual void Start()
         {
             splineAnimate.Play();
-            //  currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
+            currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
             lifebar.maxValue = life;
             lifebar.value = life;
         }

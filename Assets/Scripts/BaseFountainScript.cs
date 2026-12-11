@@ -14,11 +14,11 @@ namespace workshopTD
         [SerializeField] private int fountainLife;
         [SerializeField] private int manaGenerated;
         [SerializeField] private int maxManaStock;
-        [SerializeField] private int manaStock;
+        [SerializeField] public int manaStock;
         [SerializeField] private int timeTillMana = 1;
 
         [Header("Fountain UI")]
-        [SerializeField] private Slider manaStockUI;
+        [SerializeField] public Slider manaStockUI;
         [SerializeField] private Slider fountainLifeBar;
         private float baseTimer = 0.01f;
         private float timer;
@@ -38,7 +38,6 @@ namespace workshopTD
             fountainLifeBar.value = fountainMaxLife;
             fountainLifeBar.maxValue = fountainMaxLife;
 
-            //manaStock = maxManaStock;
             manaGenerated = 2;
             manaStockUI.value = 0;
             manaStockUI.maxValue = maxManaStock;
@@ -70,7 +69,7 @@ namespace workshopTD
                 FindAnyObjectByType<UiManagerScript>().ShowLose();
             }
         }
-        private void UpdateManaBar()
+        public void UpdateManaBar()
         {
             manaStockUI.value = manaStock;
         }
