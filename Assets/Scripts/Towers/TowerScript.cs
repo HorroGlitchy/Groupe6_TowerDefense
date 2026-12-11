@@ -48,6 +48,7 @@ namespace workshopTD
         [SerializeField] public int thunderRuneCost;
         [SerializeField] private int shootCost;
         [SerializeField] private int maxAmmo;
+        [SerializeField] private int ammoRefillAmount;
         private int currentAmmo;
 
         [Header("Tower UI")]
@@ -212,12 +213,21 @@ namespace workshopTD
             RefreshManaBar();
         }
 
+        public void AddAmmo()
+        {
+            //int refill = MathF.Min(/* CurrencyCurrentCount*/, ammoRefillAmount);
+            //currentymanager.drain/reduce(refill)
+            //currentAmmo += refill;
+        }
+
         private void RefreshManaBar()
         {
 
             currentAmmoToMaxRatio = (float)currentAmmo / (float)maxAmmo;
             manaBar.value = currentAmmoToMaxRatio;
         }
+
+        #region projectile
         private IEnumerator ShootProj()
         {
             GameObject proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
@@ -254,7 +264,7 @@ namespace workshopTD
             float y = y_Curve.Evaluate(t) * y_Height;
             return linear + Vector3.up * y;
 
-                
+
         }
 
         private void OnDrawGizmos()
@@ -278,6 +288,7 @@ namespace workshopTD
                 }
             }
         }
+        #endregion
     }
 
 }
