@@ -27,9 +27,6 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
 
     [Header("Upgrades UI")]
     [SerializeField] private Canvas towerUpgradeCanva;
-    [SerializeField] private Button towerUpgrade;
-    [SerializeField] private Button denyUpgrade;
-    [SerializeField] private Button sellTower;
 
     private int countTo = 0;
 
@@ -46,7 +43,6 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
     void Start()
     {
         towerUpgradeCanva.enabled = false;
-        denyUpgrade.enabled = false;
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -91,7 +87,7 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
 
     public void DenyChoice()
     {
-        denyUpgrade.enabled = false;
+        towerUpgradeCanva.enabled = false;
     }
 
     public void SellTower()

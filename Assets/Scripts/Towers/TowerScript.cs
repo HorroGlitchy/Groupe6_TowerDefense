@@ -215,9 +215,11 @@ namespace workshopTD
 
         public void AddAmmo()
         {
-            int refill = Mathf.Min(currencyManager.manaAmount, ammoRefillAmount);
-            currencyManager.manaAmount -= refill;
+            int refill = Mathf.Min(BaseFountainScript.Instance.manaStock, ammoRefillAmount);
+            BaseFountainScript.Instance.manaStock -= refill;
             currentAmmo += refill;
+            RefreshManaBar();
+            BaseFountainScript.Instance.UpdateManaBar();
         }
 
         private void RefreshManaBar()
