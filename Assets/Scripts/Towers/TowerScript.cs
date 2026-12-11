@@ -38,10 +38,14 @@ namespace workshopTD
 
         //List of enemies in the tower's detection range
         [SerializeField] private List<GameObject> enemiesInTowerDetection = new List<GameObject>();
+
         [Header("Currency Options")]
         [SerializeField] private CurrencyManagerScript currencyManager;
         [SerializeField] private TypeCost typeCost;
-        [SerializeField] public int towerCost;
+        [SerializeField] public int towerGoldCost;
+        [SerializeField] public int fireRuneCost;
+        [SerializeField] public int iceRuneCost;
+        [SerializeField] public int thunderRuneCost;
         [SerializeField] private int shootCost;
         [SerializeField] private int maxAmmo;
         private int currentAmmo;

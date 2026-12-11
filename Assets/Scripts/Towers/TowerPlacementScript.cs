@@ -31,6 +31,17 @@ namespace workshopTD
 
         [SerializeField] private bool isActive = false;
 
+        private TowerScript towerScript;
+        private CurrencyManagerScript currencyManagerScript;
+
+        void Awake()
+        {
+            towerScript = towerPrefabTest.GetComponent<TowerScript>();
+            currencyManagerScript = FindAnyObjectByType<CurrencyManagerScript>();
+        }
+
+
+
         void Update()
         {
             if (!isActive)
@@ -62,7 +73,7 @@ namespace workshopTD
 
                 if (currentTower == null)
                 {
-                    if (towerPrefabTest.GetComponent<TowerScript>().towerCost <= FindAnyObjectByType<CurrencyManagerScript>().goldAmount)
+                    if (towerScript.towerGoldCost <= currencyManagerScript.goldAmount)
                     {
                         currentTower = Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
                         currentTower.GetComponent<TowerScript>().enabled = false;
@@ -90,9 +101,10 @@ namespace workshopTD
 
                 if (canPlace && placeTower != null && placeTower.action.WasPressedThisFrame())
                 {
-                    if (towerPrefabTest.GetComponent<TowerScript>().towerCost <= FindAnyObjectByType<CurrencyManagerScript>().goldAmount)
+                    if (towerScript.towerGoldCost <= currencyManagerScript.goldAmount)
                     {
-                        FindAnyObjectByType<CurrencyManagerScript>().TakeGold(towerPrefabTest.GetComponent<TowerScript>().towerCost);
+                        print(towerScript.towerGoldCost + " cost of the current tower placed");
+                        currencyManagerScript.TakeGold(towerScript.towerGoldCost);
                         Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
 
                         Destroy(currentTower);
@@ -108,6 +120,7 @@ namespace workshopTD
         {
             isActive = true;
             towerPrefabTest = tower;
+            towerScript = towerPrefabTest.GetComponent<TowerScript>();
         }
 
     }
