@@ -29,15 +29,18 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
     [SerializeField] private Canvas towerUpgradeCanva;
     [SerializeField] private Button towerUpgrade;
     [SerializeField] private Button denyUpgrade;
+    [SerializeField] private Button sellTower;
 
     private int countTo = 0;
 
     private static Canvas canvasActif;
 
     private CurrencyManagerScript currencyManagerScript;
+    private TowerScript towerScript;
     void Awake()
     {
         currencyManagerScript = FindAnyObjectByType<CurrencyManagerScript>();
+        towerScript = FindAnyObjectByType<TowerScript>();
     }
 
     void Start()
@@ -89,5 +92,12 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
     public void DenyChoice()
     {
         denyUpgrade.enabled = false;
+    }
+
+    public void SellTower()
+    {
+        currencyManagerScript.AddGold((cost.goldCost / 2));
+        print(cost);
+        Destroy(gameObject);
     }
 }
