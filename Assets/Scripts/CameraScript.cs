@@ -1,5 +1,6 @@
 //Code made by VEROT Loïc
 
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Windows;
@@ -11,6 +12,7 @@ namespace workshopTD
     {
         [Header("Input")]
         [SerializeField] private InputActionReference move;
+        [SerializeField] private InputActionReference zoom;
 
         [Header("Movement Statistics")]
         [SerializeField] private float moveSpeed = 10f;
@@ -18,14 +20,19 @@ namespace workshopTD
         #region AutoMove
         private static CameraScript Instance;
         private bool isMoving = false;
-        private static readonly float OFFSET_XZ = -9.43f;
-        private static readonly float OFFSET_Y = 19.04504f;
-        private static readonly Vector3 OFFSET = new(OFFSET_XZ, 0f, OFFSET_XZ);
+        private static float OFFSET_Y;
         private static float lerpTime = 0.5f;
         private float currentTime;
         private Vector3 origPos;
         private Vector3 targetPos;
         #endregion
+
+        [Header("Zoom")]
+        [SerializeField, Min(2.5f), Tooltip("lowest height above ground")] private float minZoom = 5f;
+        [SerializeField, Min(2.5f), Tooltip("highest height above ground")] private float maxZoom = 30f;
+        private float zoomMult = 1f;
+        private float minZoomMult = 1f;
+        [SerializeField] private float maxZoomMult = 5f;
 
         private Vector3 dir;
         private Vector3 rotationInput;
@@ -33,7 +40,19 @@ namespace workshopTD
         private void Awake()
         {
             Instance = this;
+            OFFSET_Y = Instance.transform.position.y;
+
+            if (zoom != null)
+            {
+                zoom.action.performed += DebugZoom;
+            }
         }
+
+        private void Start()
+        {
+            SetZoomSpeed();
+        }
+
 
         void Update()
         {
@@ -48,12 +67,29 @@ namespace workshopTD
                     return;
                 }
                 transform.position = Vector3.Lerp(origPos, targetPos, lerpValue);
+                SetZoomSpeed();
                 return;
             }
 
             dir = move.action.ReadValue<Vector2>();
             //Quaternion rotation = Quaternion.Euler(0, 45f, 0);
-            transform.position += new Vector3(dir.y, 0.0f, -dir.x) * moveSpeed * Time.deltaTime;
+
+            Vector3 pos = transform.position;
+            float y = pos.y;
+            if (y < minZoom)
+            {
+                pos.y = minZoom;
+                SetZoomSpeed();
+            }
+            else if (y > maxZoom)
+            {
+                pos.y = maxZoom;
+                SetZoomSpeed();
+            }
+            transform.position = pos;
+
+            transform.position += new Vector3(dir.y, 0.0f, -dir.x) * moveSpeed * zoomMult * Time.deltaTime;
+
         }
 
         public void MoveTo(GameObject Obj)
@@ -62,8 +98,26 @@ namespace workshopTD
             Instance.isMoving = true;
             Instance.currentTime = 0;
             Instance.origPos = Instance.transform.position;
-            Instance.targetPos = location + OFFSET;
+            Instance.targetPos = location;
             Instance.targetPos.y = OFFSET_Y;
+        }
+
+        private void DebugZoom(InputAction.CallbackContext ctx)
+        {
+            Vector2 zoom = ctx.ReadValue<Vector2>();
+            if (zoom.magnitude <= 0.001f)
+                return;
+            Vector3 pos = transform.position;
+            pos.y += zoom.y;
+            transform.position = pos;
+            SetZoomSpeed();
+        }
+
+        private void SetZoomSpeed()
+        {
+
+            float t = Mathf.InverseLerp(minZoom, maxZoom, transform.position.y);
+            zoomMult = Mathf.Lerp(minZoomMult, maxZoomMult, t);
         }
     }
 
