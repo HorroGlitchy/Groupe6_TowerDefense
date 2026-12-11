@@ -801,14 +801,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingUpgradeScript
   upgradePrefab: {fileID: 6059457577511774391, guid: 501b55c2ab27b35408ac55800c820fed, type: 3}
-  upgradeCost: 100
-  upgradeFireRuneCost: 1
-  upgradeIceRuneCost: 0
-  upgradeThunderRuneCost: 0
   cost:
     goldCost: 200
     runeCost: 1
-    rune: 1
+    rune: 0
   towerUpgradeCanva: {fileID: 858311278240778846}
   towerUpgrade: {fileID: 3164237296608220660}
   denyUpgrade: {fileID: 3648034341563473471}

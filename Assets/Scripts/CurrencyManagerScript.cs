@@ -81,8 +81,6 @@ namespace workshopTD
                     break;
             }
 
-
-
             UpgradeCurrencyUI();
             return canTake;
         }
