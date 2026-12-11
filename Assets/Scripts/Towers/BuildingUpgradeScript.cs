@@ -23,16 +23,14 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
 {
     [Header("Upgrades Options")]
     [SerializeField] private GameObject upgradePrefab;
-    [SerializeField] private int upgradeCost;
-    [SerializeField] private int upgradeFireRuneCost;
-    [SerializeField] private int upgradeIceRuneCost;
-    [SerializeField] private int upgradeThunderRuneCost;
     [SerializeField] private TowerCost cost;
 
     [Header("Upgrades UI")]
     [SerializeField] private Canvas towerUpgradeCanva;
     [SerializeField] private Button towerUpgrade;
     [SerializeField] private Button denyUpgrade;
+
+    private int countTo = 0;
 
     private static Canvas canvasActif;
 
@@ -75,11 +73,11 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
 
     public void BuyTowerUpgrade()
     {
-
+        countTo++;
         if (cost.goldCost <= currencyManagerScript.goldAmount && currencyManagerScript.TryTakeRune(cost.rune, cost.runeCost))
         {
             currencyManagerScript.TakeGold(cost.goldCost);
-            currencyManagerScript.TryTakeRune(cost.rune, cost.runeCost);
+            //currencyManagerScript.TryTakeRune(cost.rune, cost.runeCost);
 
             Vector3 pos = transform.position;
             Quaternion rot = transform.rotation;
