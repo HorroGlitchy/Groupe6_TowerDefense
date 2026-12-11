@@ -39,6 +39,7 @@ namespace workshopTD
 
         public void TakeGold(int goldCost)
         {
+            print(goldCost);
             goldAmount -= goldCost;
             print(goldAmount);
             if (goldAmount <= 0)
