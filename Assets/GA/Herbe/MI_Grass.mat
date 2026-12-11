@@ -47,7 +47,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _AlphaClippingThreshold: 0.4
-    - _BendStrength: -0.39
+    - _BendStrength: -0.63
     - _ColorVariationScale: 3
     - _NoiseScale: 1
     - _NoiseSpeed: 3
@@ -60,10 +60,10 @@ Material:
     - _WindIntensity: 1
     m_Colors:
     - _Color: {r: 0.36914426, g: 0.6037736, b: 0.31043077, a: 1}
-    - _ColorDown: {r: 0.36862746, g: 0.6039216, b: 0.30980393, a: 1}
+    - _ColorDown: {r: 0.07301467, g: 0.3679245, b: 0.050329305, a: 1}
     - _ColorUp: {r: 0.32260782, g: 0.7830189, b: 0.29178533, a: 1}
-    - _ColorUp_01: {r: 0, g: 0.21698111, b: 0.027122626, a: 1}
-    - _ColorUp_02: {r: 0.62328935, g: 0.735849, b: 0.30891773, a: 1}
+    - _ColorUp_01: {r: 0.1262905, g: 0.6226415, b: 0.1894625, a: 1}
+    - _ColorUp_02: {r: 0.25653026, g: 1, b: 0.0990566, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &7577778375025274008
