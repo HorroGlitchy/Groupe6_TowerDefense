@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-4868495589762923763
+--- !u!114 &-3288335751445703928
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_pierretour
+  m_Name: M_WindTower
   m_Shader: {fileID: -6465566751694194690, guid: f636506b5c55198468e16405da00febc, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
