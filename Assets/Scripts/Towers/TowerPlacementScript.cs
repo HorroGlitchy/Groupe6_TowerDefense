@@ -33,6 +33,7 @@ namespace workshopTD
 
         private TowerScript towerScript;
         private CurrencyManagerScript currencyManagerScript;
+        public TowerCost cost;
 
         void Awake()
         {
@@ -73,12 +74,9 @@ namespace workshopTD
 
                 if (currentTower == null)
                 {
-                    if (towerScript.towerGoldCost <= currencyManagerScript.goldAmount)
-                    {
-                        currentTower = Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
-                        currentTower.GetComponent<TowerScript>().enabled = false;
-                        currentTower.GetComponent<Collider>().enabled = false;
-                    }
+                    currentTower = Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
+                    currentTower.GetComponent<TowerScript>().enabled = false;
+                    currentTower.GetComponent<Collider>().enabled = false;
                 }
                 else
                 {
@@ -101,10 +99,13 @@ namespace workshopTD
 
                 if (canPlace && placeTower != null && placeTower.action.WasPressedThisFrame())
                 {
-                    if (towerScript.towerGoldCost <= currencyManagerScript.goldAmount)
+                    if (towerScript.towerGoldCost <= currencyManagerScript.goldAmount && currencyManagerScript.TryTakeRune(cost.rune, cost.runeCost))
                     {
+                        print(currentTower + " current tower");
                         print(towerScript.towerGoldCost + " cost of the current tower placed");
+                        print(towerScript.cost.runeCost + " cost of rune of the current tower placed");
                         currencyManagerScript.TakeGold(towerScript.towerGoldCost);
+                        currencyManagerScript.TryTakeRune(cost.rune, towerScript.cost.runeCost);
                         Instantiate(towerPrefabTest, gridPoint, Quaternion.identity);
 
                         Destroy(currentTower);
@@ -121,6 +122,7 @@ namespace workshopTD
             isActive = true;
             towerPrefabTest = tower;
             towerScript = towerPrefabTest.GetComponent<TowerScript>();
+            print(towerScript);
         }
 
     }

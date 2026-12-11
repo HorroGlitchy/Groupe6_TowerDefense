@@ -58,6 +58,8 @@ namespace workshopTD
         private float baseTimer = 0.01f;
         private float timer;
 
+        public TowerCost cost;
+
 
         [Header("Projectile"), Space(10f)]
         [SerializeField] private bool hasProjectile = false;
@@ -72,7 +74,6 @@ namespace workshopTD
         [Header("Gizmos")]
         [SerializeField, Range(10f, 100f)] private int lineSegments = 10;
         [SerializeField] private Transform debugPos;
-
 
         private void Start()
         {

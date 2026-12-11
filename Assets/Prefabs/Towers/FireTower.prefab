@@ -738,12 +738,16 @@ MonoBehaviour:
   currencyManager: {fileID: 0}
   typeCost: 0
   towerGoldCost: 100
-  fireRuneCost: 0
+  fireRuneCost: 1
   iceRuneCost: 0
   thunderRuneCost: 0
   shootCost: 5
   maxAmmo: 100
   manaBar: {fileID: 3316305475589949209}
+  cost:
+    goldCost: 0
+    runeCost: 1
+    rune: 0
   hasProjectile: 1
   projectilePrefab: {fileID: 3998398519835730609, guid: 089ce665e3313ec4894df1db958c7747, type: 3}
   flightTime: 1
@@ -797,7 +801,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingUpgradeScript
   upgradePrefab: {fileID: 6059457577511774391, guid: 501b55c2ab27b35408ac55800c820fed, type: 3}
-  upgradeCost: 0
+  upgradeCost: 100
+  upgradeFireRuneCost: 1
+  upgradeIceRuneCost: 0
+  upgradeThunderRuneCost: 0
+  cost:
+    goldCost: 200
+    runeCost: 1
+    rune: 1
   towerUpgradeCanva: {fileID: 858311278240778846}
   towerUpgrade: {fileID: 3164237296608220660}
   denyUpgrade: {fileID: 3648034341563473471}
