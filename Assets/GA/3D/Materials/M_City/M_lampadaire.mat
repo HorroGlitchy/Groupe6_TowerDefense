@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_brique
+  m_Name: M_lampadaire
   m_Shader: {fileID: -6465566751694194690, guid: f636506b5c55198468e16405da00febc, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -54,24 +54,24 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Metalic: 0
+    - _Metalic: 0.441
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _RimLightPower: 3.6
+    - _RimLightPower: 8.1
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Smoothness: 0
     - _Transparency: 0
     - _UseEmisionMap: 0
-    - _UseRimLight: 0
+    - _UseRimLight: 1
     - _UseSmoothTex: 0
     m_Colors:
     - _Emission: {r: 0, g: 0, b: 0, a: 1}
-    - _RimLightColor: {r: 0.5717869, g: 0, b: 1.319508, a: 0}
-    - _Tint: {r: 0.5377358, g: 0.30691525, b: 0.30691525, a: 0}
+    - _RimLightColor: {r: 2.9434795, g: 2.3506866, b: 0.98578805, a: 0}
+    - _Tint: {r: 0.3962264, g: 0.4525271, b: 0.5283019, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &7631406940370862643
+--- !u!114 &2413762117647485931
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}

@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_roue
+  m_Name: M_toiture
   m_Shader: {fileID: -6465566751694194690, guid: f636506b5c55198468e16405da00febc, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -57,21 +57,21 @@ Material:
     - _Metalic: 0
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _RimLightPower: 3.6
+    - _RimLightPower: 15.4
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Smoothness: 0
     - _Transparency: 0
     - _UseEmisionMap: 0
-    - _UseRimLight: 0
+    - _UseRimLight: 1
     - _UseSmoothTex: 0
     m_Colors:
     - _Emission: {r: 0, g: 0, b: 0, a: 1}
-    - _RimLightColor: {r: 0.5717869, g: 0, b: 1.319508, a: 0}
-    - _Tint: {r: 0.735849, g: 0.28744102, b: 0, a: 0}
+    - _RimLightColor: {r: 1.8393567, g: 1.2626668, b: 0.3563151, a: 0}
+    - _Tint: {r: 1, g: 0.23113209, b: 0.23113209, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &8368827369736778762
+--- !u!114 &1833847243798948936
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
