@@ -96,7 +96,8 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
 
     public void SellTower()
     {
-        currencyManagerScript.AddGold((towerScript.cost.goldCost) / 2);
+        currencyManagerScript.AddGold((cost.goldCost / 2));
+        print(cost);
         Destroy(gameObject);
     }
 }
