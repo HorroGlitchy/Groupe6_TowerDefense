@@ -1289,7 +1289,7 @@ MonoBehaviour:
   fireRuneCost: 1
   iceRuneCost: 0
   thunderRuneCost: 0
-  shootCost: 5
+  shootCost: 20
   maxAmmo: 100
   ammoRefillAmount: 50
   manaBar: {fileID: 3316305475589949209}
