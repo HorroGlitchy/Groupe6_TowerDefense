@@ -52,9 +52,17 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 013369da3f1428b4d9af6747e64f1426, type: 2}
+    - target: {fileID: 281855664364225751, guid: 5057f18220d321143ae1fcc1773e2389, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 5057f18220d321143ae1fcc1773e2389, type: 3}
       propertyPath: m_Name
       value: SM_AssetMaison01
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5057f18220d321143ae1fcc1773e2389, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

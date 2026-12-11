@@ -68,7 +68,7 @@ Material:
     m_Colors:
     - _Emission: {r: 0, g: 0, b: 0, a: 1}
     - _RimLightColor: {r: 1.8393567, g: 1.2626668, b: 0.3563151, a: 0}
-    - _Tint: {r: 1, g: 0.23113209, b: 0.23113209, a: 0}
+    - _Tint: {r: 0.5, g: 0.18537734, b: 0.15801886, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &1833847243798948936
