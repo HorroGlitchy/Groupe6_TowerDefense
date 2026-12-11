@@ -130,6 +130,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aaff64c402fac2e4d90a38feb0bc2d60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UiManagerScript
+--- !u!114 &43315182 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3562843401093067872, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+  m_PrefabInstance: {fileID: 1356894428}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &121274091
 GameObject:
   m_ObjectHideFlags: 0
@@ -1055,15 +1066,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7bd0d865dd2e14d428de9defbcdfb726, type: 3}
---- !u!1 &923362877 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5564635181692595970, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
-  m_PrefabInstance: {fileID: 2263845394862063901}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1162019423 stripped
+--- !u!114 &911126470 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2003544661961582244, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
-  m_PrefabInstance: {fileID: 2263845394862063901}
+  m_CorrespondingSourceObject: {fileID: 2864375287458565375, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+  m_PrefabInstance: {fileID: 1356894428}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -1071,6 +1077,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!1 &923362877 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5564635181692595970, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
+  m_PrefabInstance: {fileID: 2263845394862063901}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1356894428
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1857,17 +1868,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7bd0d865dd2e14d428de9defbcdfb726, type: 3}
---- !u!114 &1451310903 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 974613305152334579, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
-  m_PrefabInstance: {fileID: 2263845394862063901}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!114 &1646887185 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9121793565772312546, guid: 6b33e682d5c20c04a81561404ee35319, type: 3}
@@ -2232,11 +2232,11 @@ PrefabInstance:
     - target: {fileID: 2826153176796656215, guid: 161dccd304eb25e42b67c38477524ab3, type: 3}
       propertyPath: manaStockUI
       value: 
-      objectReference: {fileID: 1162019423}
+      objectReference: {fileID: 43315182}
     - target: {fileID: 2826153176796656215, guid: 161dccd304eb25e42b67c38477524ab3, type: 3}
       propertyPath: fountainLifeBar
       value: 
-      objectReference: {fileID: 1451310903}
+      objectReference: {fileID: 911126470}
     - target: {fileID: 8789253781680890507, guid: 161dccd304eb25e42b67c38477524ab3, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.3
@@ -2757,7 +2757,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8381914241122132106, guid: 63caf39c156f67e49a423fda36c1c6b1, type: 3}
       propertyPath: goldAmount
-      value: 1000
+      value: 100000
       objectReference: {fileID: 0}
     - target: {fileID: 8381914241122132106, guid: 63caf39c156f67e49a423fda36c1c6b1, type: 3}
       propertyPath: goldAmountText
@@ -2989,7 +2989,7 @@ PrefabInstance:
     - target: {fileID: 3240657890114611659, guid: 789e994e8437e844aba9d612a1082183, type: 3}
       propertyPath: towerPrefabTest
       value: 
-      objectReference: {fileID: 6059457577511774391, guid: 501b55c2ab27b35408ac55800c820fed, type: 3}
+      objectReference: {fileID: 6059457577511774391, guid: 94b878e9b6eafb14da604fc4d6936c1f, type: 3}
     - target: {fileID: 3240657890114611659, guid: 789e994e8437e844aba9d612a1082183, type: 3}
       propertyPath: towerTag.m_Bits
       value: 256
