@@ -1,10 +1,7 @@
 //Code made by VEROT Loïc
 
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Windows;
-using static UnityEngine.GraphicsBuffer;
 
 namespace workshopTD
 {
@@ -75,7 +72,9 @@ namespace workshopTD
             //Quaternion rotation = Quaternion.Euler(0, 45f, 0);
 
             Vector3 pos = transform.position;
-            float y = pos.y;
+            Physics.Raycast(new Ray(transform.position, transform.forward), out RaycastHit hit);
+            Vector3 hitPoint = hit.point;
+            float y = (transform.position - hitPoint).y;
             if (y < minZoom)
             {
                 pos.y = minZoom;
