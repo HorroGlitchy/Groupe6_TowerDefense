@@ -731,7 +731,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerScript
   towerDamage: 15
-  towerAttackCooldown: 1
+  towerAttackCooldown: 1.2
   attackType: 0
   enemyTarget: 0
   enemiesInTowerDetection: []
@@ -743,6 +743,7 @@ MonoBehaviour:
   thunderRuneCost: 0
   shootCost: 5
   maxAmmo: 100
+  ammoRefillAmount: 0
   manaBar: {fileID: 3316305475589949209}
   cost:
     goldCost: 0
@@ -750,7 +751,7 @@ MonoBehaviour:
     rune: 0
   hasProjectile: 1
   projectilePrefab: {fileID: 3998398519835730609, guid: 089ce665e3313ec4894df1db958c7747, type: 3}
-  flightTime: 1
+  flightTime: 1.2
   y_Curve:
     serializedVersion: 2
     m_Curve:
