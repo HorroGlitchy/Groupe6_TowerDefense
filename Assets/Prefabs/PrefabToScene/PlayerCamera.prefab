@@ -150,9 +150,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bd709af1edf2146458e4a9eed73b8ee4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraScript
+  m_EditorClassIdentifier: Assembly-CSharp::workshopTD.CameraScript
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  zoom: {fileID: 6505370176010898155, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   moveSpeed: 10
+  minZoom: 5
+  maxZoom: 30
+  maxZoomMult: 5
 --- !u!114 &-5903521853526006650
 MonoBehaviour:
   m_ObjectHideFlags: 0
