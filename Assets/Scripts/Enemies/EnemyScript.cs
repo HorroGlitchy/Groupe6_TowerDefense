@@ -34,12 +34,14 @@ namespace workshopTD
         public bool IsInFog => isInFog;
 
         private SplineAnimate splineAnimate;
-        [SerializeField] private float speed;
+        [SerializeField] private float baseSpeed;
+        private float speed;
         [HideInInspector] public UnityEvent<GameObject> onDeath;
 
         private void Awake()
         {
             splineAnimate = GetComponentInChildren<SplineAnimate>();
+            speed = baseSpeed;
             splineAnimate.MaxSpeed = speed;
         }
 
@@ -87,6 +89,22 @@ namespace workshopTD
         public void SetIsInFog(bool value)
         {
             isInFog = value;
+        }
+
+        public void SlowDown(float amount)
+        {
+            speed = baseSpeed * amount;
+            float prevProgress = splineAnimate.NormalizedTime;
+            splineAnimate.MaxSpeed = speed;
+            splineAnimate.NormalizedTime = prevProgress;
+        }
+
+        public void NormalSpeed()
+        {
+            speed = baseSpeed;
+            float prevProgress = splineAnimate.NormalizedTime;
+            splineAnimate.MaxSpeed = speed;
+            splineAnimate.NormalizedTime = prevProgress;
         }
     }
 

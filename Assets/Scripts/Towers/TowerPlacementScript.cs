@@ -119,6 +119,7 @@ namespace workshopTD
 
         public void ActivateTowerPlacement(GameObject tower)
         {
+
             isActive = true;
             towerPrefabTest = tower;
             towerScript = towerPrefabTest.GetComponent<TowerScript>();

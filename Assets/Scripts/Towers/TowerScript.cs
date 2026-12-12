@@ -49,6 +49,11 @@ namespace workshopTD
         [SerializeField] private int shootCost;
         [SerializeField] private int maxAmmo;
         [SerializeField] private int ammoRefillAmount;
+
+        [Header("Tower Options")]
+        [SerializeField] private bool slowsEnemies = false;
+        [SerializeField] private float speedFreeze = 0.75f;
+
         private int currentAmmo;
 
         [Header("Tower UI")]
@@ -116,14 +121,16 @@ namespace workshopTD
             }
             else if (attackType == AttackType.Zone)
             {
-
                 foreach (GameObject enemy in enemiesInTowerDetection)
                 {
+                    AfflictDamage(towerDamage, enemy);
                     if (timer >= towerAttackCooldown)
                     {
                         AfflictDamage(towerDamage, enemy);
                         timer = baseTimer;
                     }
+
+                    
                 }
             }
         }
@@ -137,8 +144,10 @@ namespace workshopTD
                 {
                     enemiesInTowerDetection.Add(other.gameObject);
                     other.GetComponent<EnemyScript>().onDeath.AddListener(EnemyDeath);
-                    Debug.Log(other.gameObject.name + " entered the tower's detection range and has been added to the list.");
                 }
+
+                if (slowsEnemies && other.TryGetComponent<EnemyScript>(out EnemyScript es))
+                    es.SlowDown(speedFreeze);
             }
         }
 
@@ -147,7 +156,9 @@ namespace workshopTD
             if (other.gameObject.CompareTag("Enemy"))
             {
                 enemiesInTowerDetection.Remove(other.gameObject);
-                Debug.Log(other.gameObject.name + " exited the tower's detection range and has been removed from the list.");
+
+                if (slowsEnemies && other.TryGetComponent<EnemyScript>(out EnemyScript es))
+                    es.NormalSpeed();
             }
         }
 

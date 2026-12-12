@@ -49,40 +49,38 @@ namespace workshopTD
 
         public bool TryTakeRune(Runes rune, int runeCost)
         {
-            bool canTake = false;
+            if (runeCost <= 0)
+                return true;
 
             switch (rune)
             {
                 case Runes.FireRune:
-                    if (fireRuneAmount >= 1)
-                    {
-                        canTake = true;
-                        print(runeCost + " rune cost");
-                        fireRuneAmount -= runeCost;
-                    }
+                    if (fireRuneAmount < runeCost)
+                        return false;
+
+                    fireRuneAmount -= runeCost;
                     break;
 
                 case Runes.IceRune:
-                    if (iceRuneAmount >= 1)
-                    {
-                        canTake = true;
-                        iceRuneAmount -= runeCost;
-                        print(iceRuneAmount + " ice rune");
-                    }
+                    if (iceRuneAmount < runeCost)
+                        return false;
+
+                    iceRuneAmount -= runeCost;
                     break;
 
                 case Runes.ThunderRune:
-                    if (thunderRuneAmount >= 1)
-                    {
-                        canTake = true;
-                        thunderRuneAmount -= runeCost;
-                        print(thunderRuneAmount + " thunder rune");
-                    }
+                    if (thunderRuneAmount < runeCost)
+                        return false;
+
+                    thunderRuneAmount -= runeCost;
                     break;
+
+                default:
+                    return false;
             }
 
             UpgradeCurrencyUI();
-            return canTake;
+            return true;
         }
 
         void UpgradeCurrencyUI()

@@ -54,7 +54,7 @@ MonoBehaviour:
   m_LoopMode: 0
   m_Method: 1
   m_Duration: 1
-  m_MaxSpeed: 2
+  m_MaxSpeed: 0
   m_EasingMode: 0
   m_AlignmentMode: 1
   m_ObjectForwardAxis: 2
@@ -79,7 +79,7 @@ MonoBehaviour:
   currencyManager: {fileID: 0}
   lifebar: {fileID: 2521399798804302153}
   life: 150
-  speed: 0.5
+  baseSpeed: 2
   onDeath:
     m_PersistentCalls:
       m_Calls: []
