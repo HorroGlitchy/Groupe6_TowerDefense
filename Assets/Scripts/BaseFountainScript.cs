@@ -10,7 +10,7 @@ namespace workshopTD
     public class BaseFountainScript : MonoBehaviour
     {
         [Header("Fountain Options")]
-        [SerializeField] private int fountainMaxLife = 100;
+        [SerializeField] private int fountainMaxLife = 1000;
         [SerializeField] private int fountainLife;
         [SerializeField] private int manaGenerated;
         [SerializeField] private int maxManaStock;
@@ -31,6 +31,7 @@ namespace workshopTD
         private void Awake()
         {
             Instance = this;
+            fountainLifeBar.value = fountainLife;
         }
         void Start()
         {

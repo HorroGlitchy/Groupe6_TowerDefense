@@ -46,6 +46,7 @@ namespace workshopTD
             if (runeCost <= 0)
                 return true;
 
+
             switch (rune)
             {
                 case Runes.FireRune:
