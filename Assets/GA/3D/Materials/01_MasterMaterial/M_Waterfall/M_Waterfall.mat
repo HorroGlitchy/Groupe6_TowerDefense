@@ -63,12 +63,14 @@ Material:
     - _NoiseScale: 30
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _RimLight: 1.45
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _SmoothstepPower: -0.05
     - _Speed: 2.16
     - _Transparency: 0.2
     m_Colors:
+    - _Color: {r: 0, g: 30.605064, b: 56.372696, a: 0}
     - _Color_01: {r: 0.24705882, g: 0.7058824, b: 0.8862745, a: 1}
     - _Color_02: {r: 0.7797704, g: 0.93255335, b: 0.9339623, a: 1}
     - _TilingGradient: {r: 1.47, g: -0.45, b: 0, a: 0}

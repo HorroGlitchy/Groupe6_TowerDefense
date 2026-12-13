@@ -8,7 +8,17 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: m_bois
-    second: {fileID: 2100000, guid: 013369da3f1428b4d9af6747e64f1426, type: 2}
+    second: {fileID: 2100000, guid: ea37ff25916e51f4ca20082d67672281, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: m_brique
+    second: {fileID: 2100000, guid: bee4e5c4a4377ba4b92a89f444e061d5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: m_toiture
+    second: {fileID: 2100000, guid: dc9c42c391570f643a3cd6cfc7c01c9a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
