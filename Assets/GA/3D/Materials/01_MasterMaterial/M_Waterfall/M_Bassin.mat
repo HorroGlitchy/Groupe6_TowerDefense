@@ -63,16 +63,16 @@ Material:
     - _NoiseScale: 30
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _RimLight: 1.55
+    - _RimLight: 1.48
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _SmoothstepPower: 0.27
     - _Speed: 0.1
     - _Transparency: 0.88
     m_Colors:
-    - _Color: {r: 0, g: 18.545471, b: 37.63098, a: 0}
+    - _Color: {r: 2.9960785, g: 2.0438068, b: 0, a: 0}
     - _Color_01: {r: 0.24679601, g: 0.7039364, b: 0.8867924, a: 1}
-    - _Color_02: {r: 0.7797704, g: 0.93255335, b: 0.9339623, a: 1}
+    - _Color_02: {r: 0.67105734, g: 0.9811321, b: 0.94881177, a: 1}
     - _TilingGradient: {r: 1, g: 5, b: 0, a: 0}
     - _TilingNoise: {r: 1, g: 0.27, b: 0, a: 0}
   m_BuildTextureStacks: []
