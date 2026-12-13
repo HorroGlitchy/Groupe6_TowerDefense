@@ -118,7 +118,7 @@ Material:
     - _Smoothness2: 1
     - _Smoothness3: 1
     m_Colors:
-    - _Color_01: {r: 0.46226418, g: 0.3312727, b: 0.16353686, a: 1}
-    - _Color_02: {r: 0.6037736, g: 0.5336954, b: 0.26486292, a: 1}
+    - _Color_01: {r: 0.3921569, g: 0.3921569, b: 0.3921569, a: 1}
+    - _Color_02: {r: 0.7735849, g: 0.7514364, b: 0.6677643, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
