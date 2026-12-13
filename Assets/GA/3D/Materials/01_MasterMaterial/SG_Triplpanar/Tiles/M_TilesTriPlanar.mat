@@ -49,8 +49,8 @@ Material:
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Tiling: 0.03
     m_Colors:
-    - _Color_01: {r: 0.8207547, g: 0.8066515, b: 0.62330896, a: 1}
-    - _Color_02: {r: 0, g: 0, b: 0, a: 1}
+    - _Color_01: {r: 0.745283, g: 0.5993814, b: 0.39021894, a: 1}
+    - _Color_02: {r: 0.6603774, g: 0.60446024, b: 0.42052335, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &7988085482409710493
