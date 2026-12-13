@@ -75,10 +75,10 @@ PrefabInstance:
     - target: {fileID: -444272266258776945, guid: 1c260627602f6aa4c9ac832309813022, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: dc9c42c391570f643a3cd6cfc7c01c9a, type: 2}
+      objectReference: {fileID: 2100000, guid: 75cd8d731afad074ab4d4a9a5abbd951, type: 2}
     - target: {fileID: 919132149155446097, guid: 1c260627602f6aa4c9ac832309813022, type: 3}
       propertyPath: m_Name
-      value: SM_WindTower
+      value: P_WindTower
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

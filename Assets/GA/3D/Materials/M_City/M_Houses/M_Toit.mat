@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_roue
-  m_Shader: {fileID: -6465566751694194690, guid: f636506b5c55198468e16405da00febc, type: 3}
+  m_Name: M_Toit
+  m_Shader: {fileID: -6465566751694194690, guid: 402d5c5e8f1d02c4294a640a8adef67a, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 56dce885feca75c4caa7355409f50a27, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -33,11 +33,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 26b1f036f063e854fbec8c7cfda82478, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SmoothTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 060737f6d975a634f8abf15f76e6ab28, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -57,21 +57,22 @@ Material:
     - _Metalic: 0
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _RimLightPower: 15.4
+    - _RimLightPower: 13.84
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Smoothness: 0
+    - _Tile: 0.32
     - _Transparency: 0
     - _UseEmisionMap: 0
-    - _UseRimLight: 1
+    - _UseRimLight: 0
     - _UseSmoothTex: 0
     m_Colors:
     - _Emission: {r: 0, g: 0, b: 0, a: 1}
-    - _RimLightColor: {r: 1.8393567, g: 1.2626668, b: 0.3563151, a: 0}
-    - _Tint: {r: 0.735849, g: 0.28744102, b: 0, a: 0}
+    - _RimLightColor: {r: 1.4791185, g: 0.6648911, b: 0.23024015, a: 0}
+    - _Tint: {r: 0.735849, g: 0.4685831, b: 0.4685831, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &8368827369736778762
+--- !u!114 &1298674110117227282
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}

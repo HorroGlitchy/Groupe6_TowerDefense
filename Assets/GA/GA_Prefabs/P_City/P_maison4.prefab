@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1542604778642573651}
   m_Layer: 0
-  m_Name: maison4
+  m_Name: P_maison4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47,15 +47,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 699252200165037509, guid: 3ceafa5013de7cf45b4d52f8c31a09f5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.83286667
+      value: 10.38
       objectReference: {fileID: 0}
     - target: {fileID: 699252200165037509, guid: 3ceafa5013de7cf45b4d52f8c31a09f5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0001449585
+      value: 2.48
       objectReference: {fileID: 0}
     - target: {fileID: 699252200165037509, guid: 3ceafa5013de7cf45b4d52f8c31a09f5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 5.1016197
+      value: 10.64
       objectReference: {fileID: 0}
     - target: {fileID: 699252200165037509, guid: 3ceafa5013de7cf45b4d52f8c31a09f5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -147,6 +147,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7127998560627132010, guid: 07b47f053d7c16d419800801dd8be007, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 75cd8d731afad074ab4d4a9a5abbd951, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
