@@ -60,9 +60,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7951562896159564025, guid: 5b60db36df454c74e9e27c449060ef72, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a1d692b9a8811f146a060cf213a60bde, type: 2}
+    - target: {fileID: -415660195896556743, guid: 5b60db36df454c74e9e27c449060ef72, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 21bf9be049edd92498a500f2bc802348, type: 2}
     - target: {fileID: 919132149155446097, guid: 5b60db36df454c74e9e27c449060ef72, type: 3}
       propertyPath: m_Name
-      value: SM_tour_de_glace_niv2
+      value: P_tour_de_glace_niv2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:

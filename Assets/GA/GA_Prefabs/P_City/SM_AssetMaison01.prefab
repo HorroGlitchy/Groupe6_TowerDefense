@@ -51,7 +51,7 @@ PrefabInstance:
     - target: {fileID: -8143710011712545758, guid: 5057f18220d321143ae1fcc1773e2389, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 013369da3f1428b4d9af6747e64f1426, type: 2}
+      objectReference: {fileID: 2100000, guid: 172ced3218ac2e644b472a63a3f258c5, type: 2}
     - target: {fileID: 281855664364225751, guid: 5057f18220d321143ae1fcc1773e2389, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 2147483647

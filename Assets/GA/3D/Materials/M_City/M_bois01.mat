@@ -63,7 +63,7 @@ Material:
     - _Smoothness: 0
     - _Transparency: 0
     - _UseEmisionMap: 0
-    - _UseRimLight: 0
+    - _UseRimLight: 1
     - _UseSmoothTex: 0
     m_Colors:
     - _Emission: {r: 0.11320752, g: 0.0699537, b: 0.021893905, a: 1}

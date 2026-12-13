@@ -3,22 +3,7 @@ guid: 37311414c1c78ac4cae87045cbe566f3
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: m_bois
-    second: {fileID: 2100000, guid: ea37ff25916e51f4ca20082d67672281, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: m_brique
-    second: {fileID: 2100000, guid: bee4e5c4a4377ba4b92a89f444e061d5, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: m_toiture
-    second: {fileID: 2100000, guid: dc9c42c391570f643a3cd6cfc7c01c9a, type: 2}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0

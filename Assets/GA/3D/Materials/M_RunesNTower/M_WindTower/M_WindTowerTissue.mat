@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_WindTower
+  m_Name: M_WindTowerTissue
   m_Shader: {fileID: -6465566751694194690, guid: f636506b5c55198468e16405da00febc, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -38,7 +38,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 6618faa121f107d4b8b08fe988119202, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -46,7 +46,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: d15a32616b90a6647bfc280af02ad603, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SmoothTex:
@@ -70,17 +70,17 @@ Material:
     - _Metalic: 0
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _RimLightPower: 3.6
+    - _RimLightPower: 5.4
     - _ScreenSpaceReflections: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Smoothness: 0
     - _Transparency: 0
     - _UseEmisionMap: 0
-    - _UseRimLight: 0
+    - _UseRimLight: 1
     - _UseSmoothTex: 0
     m_Colors:
     - _Emission: {r: 0, g: 0, b: 0, a: 1}
-    - _RimLightColor: {r: 0.5717869, g: 0, b: 1.319508, a: 0}
+    - _RimLightColor: {r: 18.815496, g: 13.791464, b: 0, a: 0}
     - _Tint: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

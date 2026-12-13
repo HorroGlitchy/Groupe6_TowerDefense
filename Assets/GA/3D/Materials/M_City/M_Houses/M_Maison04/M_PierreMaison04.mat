@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: ce212bb2bbbf53741a494ef0d8e0a55a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
@@ -33,7 +33,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NormalMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 94ea9992b309c8748b07f326fd655b08, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SmoothTex:
@@ -68,7 +68,7 @@ Material:
     m_Colors:
     - _Emission: {r: 0, g: 0, b: 0, a: 1}
     - _RimLightColor: {r: 0.7048916, g: 0.3563151, b: 1.8393567, a: 0}
-    - _Tint: {r: 0.41509432, g: 0.41509432, b: 0.41509432, a: 0}
+    - _Tint: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &2166578354135166627

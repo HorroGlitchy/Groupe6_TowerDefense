@@ -7,9 +7,9 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_brique02
-  m_Shader: {fileID: -6465566751694194690, guid: f636506b5c55198468e16405da00febc, type: 3}
-  m_Parent: {fileID: 2100000, guid: 6d72cd68ac936f340967044ed38c6e09, type: 2}
+  m_Name: M_ToitBasicTower
+  m_Shader: {fileID: -6465566751694194690, guid: 402d5c5e8f1d02c4294a640a8adef67a, type: 3}
+  m_Parent: {fileID: 2100000, guid: 75cd8d731afad074ab4d4a9a5abbd951, type: 2}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords: []
@@ -23,18 +23,16 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs:
-    - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 466cdd87535931e4eb414fa6219e49fe, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+    m_TexEnvs: []
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _RimLightPower: 4.28
+    - _UseRimLight: 1
     m_Colors:
-    - _Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _RimLightColor: {r: 5.272864, g: 3.342442, b: 0.8705199, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &7631406940370862643
+--- !u!114 &1298674110117227282
 MonoBehaviour:
   m_ObjectHideFlags: 11
   m_CorrespondingSourceObject: {fileID: 0}
