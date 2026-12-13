@@ -15,8 +15,13 @@ MonoBehaviour:
   sizeX: 5
   sizeZ: 5
   shape: 0
-  ticks: 0
+  type: 0
+  castDelay: 1
+  damage: 1
+  slowEfficiency: 0
+  ticks: 1
   duration: 0
+  tickDamage: 1
   validation:
     m_PersistentCalls:
       m_Calls: []

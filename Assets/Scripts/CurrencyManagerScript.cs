@@ -20,12 +20,6 @@ namespace workshopTD
         [SerializeField] public int thunderRuneAmount = 3;
         [SerializeField] private TMP_Text thunderRuneAmountText;
 
-        [Header("Mana")]
-        [SerializeField] public int manaAmount = 200;
-        [SerializeField] private TMP_Text manaAmountText;
-
-
-
         private void Start()
         {
             UpgradeCurrencyUI();
@@ -89,7 +83,6 @@ namespace workshopTD
             fireRuneAmountText.text = fireRuneAmount.ToString();
             iceRuneAmountText.text = iceRuneAmount.ToString();
             thunderRuneAmountText.text = thunderRuneAmount.ToString();
-            manaAmountText.text = manaAmount.ToString();
         }
     }
 }
