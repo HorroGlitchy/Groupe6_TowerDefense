@@ -825,7 +825,7 @@ PrefabInstance:
     - target: {fileID: 2293620274714517364, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
-      objectReference: {fileID: 6059457577511774391, guid: 94b878e9b6eafb14da604fc4d6936c1f, type: 3}
+      objectReference: {fileID: 6059457577511774391, guid: 07d9f4db34048e94398f6069f1314e0b, type: 3}
     - target: {fileID: 2293620274714517364, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.GameObject, UnityEngine
@@ -934,6 +934,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ActivateTowerPlacement
       objectReference: {fileID: 0}
+    - target: {fileID: 3287501651388935594, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 876045096266620226, guid: 7c68fca0a5da7b34ea4f21f8f92570d8, type: 3}
     - target: {fileID: 3544797571910080444, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
       propertyPath: m_LocalScale.x
       value: 19.304
