@@ -22,6 +22,7 @@ MonoBehaviour:
   ticks: 5
   duration: 5
   tickDamage: 1
+  spellColor: {r: 6.943396, g: 5.3617153, b: 0, a: 1}
   validation:
     m_PersistentCalls:
       m_Calls: []
