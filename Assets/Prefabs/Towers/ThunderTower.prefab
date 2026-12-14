@@ -1299,9 +1299,9 @@ MonoBehaviour:
     goldCost: 2200
     runeCost: 0
     rune: 2
-  hasProjectile: 0
-  projectilePrefab: {fileID: 3998398519835730609, guid: 089ce665e3313ec4894df1db958c7747, type: 3}
-  flightTime: 1.2
+  hasProjectile: 1
+  projectilePrefab: {fileID: 8130833945850265368, guid: 280dab6cbf2d6044d9fc59d38e23dcc7, type: 3}
+  flightTime: 0.3
   y_Curve:
     serializedVersion: 2
     m_Curve:
@@ -1315,8 +1315,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.5
-      value: 1
+      time: 0.4984034
+      value: 2.7256985
       inSlope: 0
       outSlope: 0
       tangentMode: 0
