@@ -27,6 +27,7 @@ namespace workshopTD
         [Header("Zoom")]
         [SerializeField, Min(2.5f), Tooltip("lowest height above ground")] private float minZoom = 5f;
         [SerializeField, Min(2.5f), Tooltip("highest height above ground")] private float maxZoom = 30f;
+        private float currentZoom;
         private float zoomMult = 1f;
         private float minZoomMult = 1f;
         [SerializeField] private float maxZoomMult = 5f;
@@ -41,12 +42,16 @@ namespace workshopTD
 
             if (zoom != null)
             {
-                zoom.action.performed += DebugZoom;
+                zoom.action.performed += Zoom;
             }
         }
 
         private void Start()
         {
+            if (Physics.Raycast(new Ray(transform.position, transform.forward), out RaycastHit hit))
+            {
+                currentZoom = (transform.position - hit.point).y;
+            }
             SetZoomSpeed();
         }
 
@@ -77,14 +82,15 @@ namespace workshopTD
             float y = (transform.position - hitPoint).y;
             if (y < minZoom)
             {
-                pos.y = minZoom;
+                currentZoom = minZoom;
                 SetZoomSpeed();
             }
             else if (y > maxZoom)
             {
-                pos.y = maxZoom;
+                currentZoom = maxZoom;
                 SetZoomSpeed();
             }
+            pos.y = hitPoint.y + currentZoom;
             transform.position = pos;
 
             transform.position += new Vector3(dir.y, 0.0f, -dir.x) * moveSpeed * zoomMult * Time.deltaTime;
@@ -101,13 +107,14 @@ namespace workshopTD
             Instance.targetPos.y = OFFSET_Y;
         }
 
-        private void DebugZoom(InputAction.CallbackContext ctx)
+        private void Zoom(InputAction.CallbackContext ctx)
         {
             Vector2 zoom = ctx.ReadValue<Vector2>();
             if (zoom.magnitude <= 0.001f)
                 return;
             Vector3 pos = transform.position;
             pos.y += zoom.y;
+            currentZoom += zoom.y;
             transform.position = pos;
             SetZoomSpeed();
         }
@@ -115,7 +122,7 @@ namespace workshopTD
         private void SetZoomSpeed()
         {
 
-            float t = Mathf.InverseLerp(minZoom, maxZoom, transform.position.y);
+            float t = Mathf.InverseLerp(minZoom, maxZoom, currentZoom);
             zoomMult = Mathf.Lerp(minZoomMult, maxZoomMult, t);
         }
     }
