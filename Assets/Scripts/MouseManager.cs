@@ -137,24 +137,42 @@ namespace workshopTD
 
             if (spell.TryGetComponent<BaseSpell>(out BaseSpell component))
             {
-                currentSpell = spell;
-                currentData = currentSpell.GetComponent<BaseSpell>().SpellData;
-                mouseState = MouseState.HoldingSpell;
-
-                switch (currentData.Shape)
+                if (TryAffordSpell(component))
                 {
-                    case SpellShape.Circle:
-                        if (circleMat != null)
-                            feedbackRenderer.material = circleMat;
-                        break;
-                    case SpellShape.Box:
-                        if (boxMat != null)
-                            feedbackRenderer.material = boxMat;
-                        break;
-                }
 
-                SetMouseVisibile(false);
+                    currentSpell = spell;
+                    currentData = currentSpell.GetComponent<BaseSpell>().SpellData;
+                    mouseState = MouseState.HoldingSpell;
+
+                    switch (currentData.Shape)
+                    {
+                        case SpellShape.Circle:
+                            if (circleMat != null)
+                                feedbackRenderer.material = circleMat;
+                            break;
+                        case SpellShape.Box:
+                            if (boxMat != null)
+                                feedbackRenderer.material = boxMat;
+                            break;
+                    }
+
+                    SetMouseVisibile(false);
+                }
             }
+        }
+
+        private bool TryAffordSpell(BaseSpell spell)
+        {
+            bool canAfford = false;
+            SpellCost spellCost = spell.SpellData.Cost;
+            BaseFountainScript fountain = BaseFountainScript.Instance;
+            if (fountain.manaStock >= spellCost.ManaCost && CurrencyManagerScript.Instance.TryTakeRune(spellCost.RuneType, spellCost.RuneCost))
+            {
+                canAfford = true;
+                fountain.manaStock -= spellCost.ManaCost;
+            }
+
+            return canAfford;
         }
 
         private void CastSpell(Vector3 rayPoint)

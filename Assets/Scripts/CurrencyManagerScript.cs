@@ -19,7 +19,12 @@ namespace workshopTD
         [SerializeField] private TMP_Text iceRuneAmountText;
         [SerializeField] public int thunderRuneAmount = 3;
         [SerializeField] private TMP_Text thunderRuneAmountText;
+        public static CurrencyManagerScript Instance;
 
+        private void Awake()
+        {
+            Instance = this;
+        }
         private void Start()
         {
             UpgradeCurrencyUI();

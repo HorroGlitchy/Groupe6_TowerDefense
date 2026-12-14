@@ -14,6 +14,15 @@
                 <uie:ColorField label="Spell Color" value="rgb(255, 255, 255)" binding-path="spellColor" hdr="true" style="flex-grow: 1;"/>
             </ui:VisualElement>
         </ui:GroupBox>
+        <ui:GroupBox text="Cost" name="Cost" class="group-box container">
+            <ui:VisualElement name="manaCost" style="flex-grow: 1; flex-direction: row; position: relative;">
+                <ui:IntegerField label="Mana cost" value="1" max-length="5" password="false" binding-path="cost.manaCost" style="flex-grow: 1;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="runes" style="margin-top: 10px;">
+                <ui:EnumField label="Rune type" value="FireRune" type="Runes, Assembly-CSharp" binding-path="cost.runeType"/>
+                <ui:IntegerField label="Rune cost" value="1" max-length="5" password="false" binding-path="cost.runeCost" style="flex-grow: 1;"/>
+            </ui:VisualElement>
+        </ui:GroupBox>
         <ui:VisualElement name="SpellData" class="container">
             <ui:EnumField label="Type" value="FireBall" type="workshopTD.SpellType, Assembly-CSharp" binding-path="type" name="Type"/>
             <ui:EnumField label="Shape" type="workshopTD.SpellShape, Assembly-CSharp" binding-path="shape" value="Circle" name="Shape"/>
