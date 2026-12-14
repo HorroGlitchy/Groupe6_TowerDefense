@@ -14,9 +14,9 @@ namespace workshopTD
         [SerializeField] private SplineContainer[] splines;
 
         private int randomSpline;
-        private int totalEnemiesOnScene;
+        private static int totalEnemiesOnScene;
 
-        private bool allEnemiesHaveSpawned = false;
+        private static bool allEnemiesHaveSpawned = false;
 
         [Serializable]
         public struct Wave
