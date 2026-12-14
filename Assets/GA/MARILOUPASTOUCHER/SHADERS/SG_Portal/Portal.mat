@@ -59,8 +59,10 @@ Material:
     - _NoiseStrength: 0.1
     - _QueueControl: 0
     - _QueueOffset: 0
+    - _ScreenSpaceReflectionsContributeTransparent: 1
     - _Speed: 1
     - _Strength: 15
+    - _WritesColor: 1
     m_Colors:
     - _Color: {r: 1.8895578, g: 0, b: 8, a: 1}
   m_BuildTextureStacks: []

@@ -60,6 +60,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7328233863675825844, guid: b99c5fb2240477d45bdf52a1608c3181, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a1d692b9a8811f146a060cf213a60bde, type: 2}
+    - target: {fileID: -6318691674352443967, guid: b99c5fb2240477d45bdf52a1608c3181, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a1d692b9a8811f146a060cf213a60bde, type: 2}
+    - target: {fileID: -5483674324824372042, guid: b99c5fb2240477d45bdf52a1608c3181, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a1d692b9a8811f146a060cf213a60bde, type: 2}
     - target: {fileID: -937854782287064183, guid: b99c5fb2240477d45bdf52a1608c3181, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -70,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: a1d692b9a8811f146a060cf213a60bde, type: 2}
     - target: {fileID: 919132149155446097, guid: b99c5fb2240477d45bdf52a1608c3181, type: 3}
       propertyPath: m_Name
-      value: SM_tour_de_glace_niv1
+      value: P_tour_de_glace_niv1
       objectReference: {fileID: 0}
     - target: {fileID: 1220468753929994659, guid: b99c5fb2240477d45bdf52a1608c3181, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

@@ -119,10 +119,13 @@ namespace workshopTD
 
         public void ActivateTowerPlacement(GameObject tower)
         {
-            isActive = true;
-            towerPrefabTest = tower;
-            towerScript = towerPrefabTest.GetComponent<TowerScript>();
-            print(towerScript);
+            if (towerScript.towerGoldCost <= currencyManagerScript.goldAmount && currencyManagerScript.TryTakeRune(cost.rune, cost.runeCost))
+            {
+                isActive = true;
+                towerPrefabTest = tower;
+                towerScript = towerPrefabTest.GetComponent<TowerScript>();
+                print(towerScript);
+            }
         }
 
     }

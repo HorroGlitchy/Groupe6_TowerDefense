@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: f8a1016079cf05f4eb7fe42177a59a16, type: 2}
+    - target: {fileID: -8877102543516864031, guid: 1c260627602f6aa4c9ac832309813022, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a9835ac5deb7bbe49b1a89f6bf70fe92, type: 2}
     - target: {fileID: -8679921383154817045, guid: 1c260627602f6aa4c9ac832309813022, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.43793127
@@ -67,18 +71,18 @@ PrefabInstance:
     - target: {fileID: -5327007395919268877, guid: 1c260627602f6aa4c9ac832309813022, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 60c1b07f5e8fa5640b971aa9d099d127, type: 2}
+      objectReference: {fileID: 2100000, guid: c9f5a35953698824e8d794b1b41edfc6, type: 2}
     - target: {fileID: -3572995977690298915, guid: 1c260627602f6aa4c9ac832309813022, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 60c1b07f5e8fa5640b971aa9d099d127, type: 2}
+      objectReference: {fileID: 2100000, guid: c9f5a35953698824e8d794b1b41edfc6, type: 2}
     - target: {fileID: -444272266258776945, guid: 1c260627602f6aa4c9ac832309813022, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: dc9c42c391570f643a3cd6cfc7c01c9a, type: 2}
+      objectReference: {fileID: 2100000, guid: efa71249b0adec74ea14d0a89276091d, type: 2}
     - target: {fileID: 919132149155446097, guid: 1c260627602f6aa4c9ac832309813022, type: 3}
       propertyPath: m_Name
-      value: SM_WindTower
+      value: P_WindTower
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

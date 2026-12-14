@@ -39,11 +39,11 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _RimLightPower: 1.54
+    - _RimLightPower: 1.61
     - _Transparency: 0
     m_Colors:
-    - _Emission: {r: 0, g: 0.07261501, b: 0.8018868, a: 1}
-    - _RimLightColor: {r: 0, g: 1.9410831, b: 25.120155, a: 0}
-    - _Tint: {r: 0.5990566, g: 0.85240483, b: 1, a: 0}
+    - _Emission: {r: 0, g: 0.093137264, b: 1, a: 1}
+    - _RimLightColor: {r: 0, g: 2.6338286, b: 33.537376, a: 0}
+    - _Tint: {r: 0, g: 0.19600534, b: 1, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

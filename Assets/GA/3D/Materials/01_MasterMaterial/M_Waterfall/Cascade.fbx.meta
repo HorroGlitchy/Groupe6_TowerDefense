@@ -3,7 +3,22 @@ guid: 0cbcda83bf9a8af4f8669f9cdc0e8183
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bassin
+    second: {fileID: 2100000, guid: 1bf7e5e6bf79d5e449a7210cee7cb2a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cascade
+    second: {fileID: 2100000, guid: 1d23e77314b415444992496d854c7dd1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fontaine
+    second: {fileID: 2100000, guid: edcab0d2b1d77b847ac188aef92bde9f, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
