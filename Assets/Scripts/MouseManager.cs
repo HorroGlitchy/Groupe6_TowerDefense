@@ -38,6 +38,7 @@ namespace workshopTD
         [Header("Feedback")]
         [SerializeField] private Material circleMat;
         [SerializeField] private Material boxMat;
+        [SerializeField, ColorUsage(hdr: true, showAlpha: true)] private Color invalidPosColor;
         private GameObject feedbackInstance;
         private Renderer feedbackRenderer;
 
@@ -136,24 +137,42 @@ namespace workshopTD
 
             if (spell.TryGetComponent<BaseSpell>(out BaseSpell component))
             {
-                currentSpell = spell;
-                currentData = currentSpell.GetComponent<BaseSpell>().SpellData;
-                mouseState = MouseState.HoldingSpell;
-
-                switch (currentData.Shape)
+                if (TryAffordSpell(component))
                 {
-                    case SpellShape.Circle:
-                        if (circleMat != null)
-                            feedbackRenderer.material = circleMat;
-                        break;
-                    case SpellShape.Box:
-                        if (boxMat != null)
-                            feedbackRenderer.material = boxMat;
-                        break;
-                }
 
-                SetMouseVisibile(false);
+                    currentSpell = spell;
+                    currentData = currentSpell.GetComponent<BaseSpell>().SpellData;
+                    mouseState = MouseState.HoldingSpell;
+
+                    switch (currentData.Shape)
+                    {
+                        case SpellShape.Circle:
+                            if (circleMat != null)
+                                feedbackRenderer.material = circleMat;
+                            break;
+                        case SpellShape.Box:
+                            if (boxMat != null)
+                                feedbackRenderer.material = boxMat;
+                            break;
+                    }
+
+                    SetMouseVisibile(false);
+                }
             }
+        }
+
+        private bool TryAffordSpell(BaseSpell spell)
+        {
+            bool canAfford = false;
+            SpellCost spellCost = spell.SpellData.Cost;
+            BaseFountainScript fountain = BaseFountainScript.Instance;
+            if (fountain.manaStock >= spellCost.ManaCost && CurrencyManagerScript.Instance.TryTakeRune(spellCost.RuneType, spellCost.RuneCost))
+            {
+                canAfford = true;
+                fountain.manaStock -= spellCost.ManaCost;
+            }
+
+            return canAfford;
         }
 
         private void CastSpell(Vector3 rayPoint)
@@ -287,6 +306,7 @@ namespace workshopTD
             {
                 case MouseState.Idle:
                     feedbackInstance.SetActive(false);
+                    feedbackRenderer.material.SetColor("_Color", Color.white);
                     break;
 
                 case MouseState.HoldingSpell:
@@ -299,6 +319,16 @@ namespace workshopTD
 
                     feedbackInstance.SetActive(true);
                     feedbackInstance.transform.localScale = currentData.Size;
+                    Color feedbackColor;
+                    if (validPosition)
+                    {
+                        feedbackColor = currentData.Color;
+                    }
+                    else
+                    {
+                        feedbackColor = invalidPosColor;
+                    }
+                    feedbackRenderer.material.SetColor("_Color", feedbackColor);
                     break;
 
                 case MouseState.Dispelling:
@@ -308,8 +338,6 @@ namespace workshopTD
 
             Vector3 feedbackPos = rayPoint + (Vector3.up * pointOffset);
             feedbackInstance.transform.position = feedbackPos;
-            int val = validPosition ? 1 : 0;
-            feedbackRenderer.material.SetInt("_ValidPos", val);
         }
 
         private void OnDrawGizmos()
