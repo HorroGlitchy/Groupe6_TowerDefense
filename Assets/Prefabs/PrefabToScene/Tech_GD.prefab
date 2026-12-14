@@ -36,6 +36,7 @@ Transform:
   - {fileID: 588342970146147156}
   - {fileID: 7159438376453702162}
   - {fileID: 7737025910100950337}
+  - {fileID: 8218465920941465629}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &581782131352163786
@@ -119,6 +120,79 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3452140909876788484, guid: 63caf39c156f67e49a423fda36c1c6b1, type: 3}
   m_PrefabInstance: {fileID: 581782131352163786}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1730952166233515908
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 5434463001378773468}
+    m_Modifications:
+    - target: {fileID: 7319593659458299857, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_Name
+      value: MouseManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 872.6773
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 243.15521
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.37674
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 08152207422f1874da9f63173c110693, type: 3}
+--- !u!114 &1863951782727124438 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 133847500483371602, guid: 08152207422f1874da9f63173c110693, type: 3}
+  m_PrefabInstance: {fileID: 1730952166233515908}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e7b66d3eeed014b89f8a1045763cae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::workshopTD.MouseManager
+--- !u!4 &8218465920941465629 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7640436915276351385, guid: 08152207422f1874da9f63173c110693, type: 3}
+  m_PrefabInstance: {fileID: 1730952166233515908}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3384733794562861252
 PrefabInstance:
@@ -1453,8 +1527,139 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7990632142772657035, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9003612107497035423}
+    - targetCorrespondingSourceObject: {fileID: 8086649554989251492, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1807210737810570984}
+    - targetCorrespondingSourceObject: {fileID: 2638618431274436265, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3162047644067496665}
   m_SourcePrefab: {fileID: 100100000, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+--- !u!1 &89553812074151312 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7990632142772657035, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+  m_PrefabInstance: {fileID: 8059830550027724315}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9003612107497035423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 89553812074151312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 8921794481328755819}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1863951782727124438}
+        m_TargetAssemblyTypeName: workshopTD.MouseManager, Assembly-CSharp
+        m_MethodName: SetHoldSpell
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 9126955269098484030, guid: 23dde6c1a62bfe945884fe0379a9a9e8, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!1 &2297902071292763583 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8086649554989251492, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+  m_PrefabInstance: {fileID: 8059830550027724315}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1807210737810570984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2297902071292763583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 5241580787674454799}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1863951782727124438}
+        m_TargetAssemblyTypeName: workshopTD.MouseManager, Assembly-CSharp
+        m_MethodName: SetHoldSpell
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 9126955269098484030, guid: 337054a6c2876b94d870fcc7f62d7a4b, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2760095441700082328 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5302866517728900227, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
@@ -1498,6 +1703,89 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!114 &5241580787674454799 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2839397357045906708, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+  m_PrefabInstance: {fileID: 8059830550027724315}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2297902071292763583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!1 &5423464614410526898 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2638618431274436265, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+  m_PrefabInstance: {fileID: 8059830550027724315}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3162047644067496665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5423464614410526898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 5723387911576939191}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1863951782727124438}
+        m_TargetAssemblyTypeName: workshopTD.MouseManager, Assembly-CSharp
+        m_MethodName: SetHoldSpell
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 9126955269098484030, guid: 9adf470d19447dc43977784209a47bed, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &5723387911576939191 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2357577049422466220, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+  m_PrefabInstance: {fileID: 8059830550027724315}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5423464614410526898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &6821693519229440635 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3562843401093067872, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
@@ -1541,6 +1829,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &8921794481328755819 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1444197395202732656, guid: 79549fe66b8b0524f9971c20cf4fb8e5, type: 3}
+  m_PrefabInstance: {fileID: 8059830550027724315}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 89553812074151312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &8202046059576420831
 PrefabInstance:
   m_ObjectHideFlags: 0

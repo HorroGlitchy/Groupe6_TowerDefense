@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -18,6 +19,17 @@ namespace workshopTD
         LightRay,
     }
 
+    [Serializable]
+    public class SpellCost
+    {
+        [SerializeField] private int manaCost;
+        [SerializeField] private int runeCost;
+        [SerializeField] private Runes runeType;
+        public int ManaCost => manaCost;
+        public int RuneCost => runeCost;
+        public Runes RuneType => runeType;
+    }
+
     [CreateAssetMenu(fileName = "Spell", menuName = "Scriptable Objects/Spell"), ExecuteAlways]
     public class SpellData : ScriptableObject
     {
@@ -36,6 +48,9 @@ namespace workshopTD
         [SerializeField] private int ticks;
         [SerializeField] private float duration;
         [SerializeField] private int tickDamage = 1;
+        [SerializeField] private SpellCost cost;
+        [SerializeField] private Color spellColor;
+
 
         public UnityEvent validation;
 
@@ -49,6 +64,8 @@ namespace workshopTD
         public float TickDelay => duration / ticks;
         public int TickDamage => tickDamage;
         public float Duration => duration;
+        public SpellCost Cost => cost;
+        public Color Color => spellColor;
         private void OnValidate()
         {
             validation.Invoke();
