@@ -37,6 +37,9 @@ namespace workshopTD
         [SerializeField] private float duration;
         [SerializeField] private int tickDamage = 1;
 
+        [SerializeField] private Color spellColor;
+
+
         public UnityEvent validation;
 
         public Vector3 Size => Vector3.up + (Vector3.right * sizeX) + (Vector3.forward * sizeZ);
@@ -49,6 +52,7 @@ namespace workshopTD
         public float TickDelay => duration / ticks;
         public int TickDamage => tickDamage;
         public float Duration => duration;
+        public Color Color => spellColor;
         private void OnValidate()
         {
             validation.Invoke();

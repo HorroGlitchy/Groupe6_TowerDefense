@@ -38,6 +38,7 @@ namespace workshopTD
         [Header("Feedback")]
         [SerializeField] private Material circleMat;
         [SerializeField] private Material boxMat;
+        [SerializeField, ColorUsage(hdr: true, showAlpha: true)] private Color invalidPosColor;
         private GameObject feedbackInstance;
         private Renderer feedbackRenderer;
 
@@ -287,6 +288,7 @@ namespace workshopTD
             {
                 case MouseState.Idle:
                     feedbackInstance.SetActive(false);
+                    feedbackRenderer.material.SetColor("_Color", Color.white);
                     break;
 
                 case MouseState.HoldingSpell:
@@ -299,6 +301,16 @@ namespace workshopTD
 
                     feedbackInstance.SetActive(true);
                     feedbackInstance.transform.localScale = currentData.Size;
+                    Color feedbackColor;
+                    if (validPosition)
+                    {
+                        feedbackColor = currentData.Color;
+                    }
+                    else
+                    {
+                        feedbackColor = invalidPosColor;
+                    }
+                    feedbackRenderer.material.SetColor("_Color", feedbackColor);
                     break;
 
                 case MouseState.Dispelling:
@@ -308,8 +320,6 @@ namespace workshopTD
 
             Vector3 feedbackPos = rayPoint + (Vector3.up * pointOffset);
             feedbackInstance.transform.position = feedbackPos;
-            int val = validPosition ? 1 : 0;
-            feedbackRenderer.material.SetInt("_ValidPos", val);
         }
 
         private void OnDrawGizmos()
