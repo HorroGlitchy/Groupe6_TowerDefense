@@ -7,6 +7,7 @@ namespace workshopTD
     [RequireComponent(typeof(Rigidbody))]
     public class FogZone : MonoBehaviour
     {
+        [Serializable]
         private class FogStatus
         {
             public FogStatus(Transform transform) { active = true; this.transform = transform; }
@@ -24,7 +25,7 @@ namespace workshopTD
 
         [SerializeField] private Material fogMaterial;
         [SerializeField] private GameObject fogParticle;
-        private FogStatus[] childs;
+        private List<FogStatus> childs;
         private List<EnemyEnter> enemiesList;
         private int ActiveChilds => GetActiveChilds();
         private Bounds bounds;
@@ -33,14 +34,18 @@ namespace workshopTD
         private void Start()
         {
             enemiesList = new();
+            childs = new();
             bool matSet = fogMaterial != null;
             bool particleSet = fogParticle != null;
-            childs = new FogStatus[transform.childCount];
             for (int i = 0, l = transform.childCount; i < l; i++)
             {
                 Transform child = transform.GetChild(i);
-                childs[i] = new FogStatus(child);
+                if (child.TryGetComponent<Collider>(out Collider b))
+                {
+                    childs.Add(new FogStatus(child));
+                }
             }
+
             bounds = CalculateBounds();
         }
 
@@ -79,7 +84,7 @@ namespace workshopTD
         private bool TryGetFirstActive(out FogStatus first)
         {
             first = null;
-            for (int i = 0, l = childs.Length; i < l; i++)
+            for (int i = 0, l = childs.Count; i < l; i++)
             {
                 if (childs[i].active)
                 {
@@ -94,7 +99,7 @@ namespace workshopTD
         private int GetActiveChilds()
         {
             int count = 0;
-            for (int i = 0, l = childs.Length; i < l; i++)
+            for (int i = 0, l = childs.Count; i < l; i++)
             {
                 if (childs[i].active)
                     count++;
@@ -116,7 +121,7 @@ namespace workshopTD
             }
 
             Vector3 averagePoint = Vector3.zero;
-            int l = childs.Length;
+            int l = childs.Count;
 
             for (int i = 0; i < l; i++)
             {
@@ -133,7 +138,7 @@ namespace workshopTD
         {
             Bounds b = new Bounds();
             b.center = GetAverageChildPos();
-            for (int i = 0, l = childs.Length; i < l; i++)
+            for (int i = 0, l = childs.Count; i < l; i++)
             {
                 FogStatus status = childs[i];
                 if (status.active)
