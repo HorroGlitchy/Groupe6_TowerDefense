@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 668f043e59b12dd43b104ad903c21a40
+guid: 0f84ea1002f209444b62afeec782e193
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2326094318590881248
-    second: Zoo_Pause_0
+      213: -6716754232805595286
+    second: PauseText 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Zoo_Pause_0
+      name: PauseText 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1794
-        height: 1004
+        width: 761
+        height: 292
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 022165a9a8d08bfd0800000000000000
-      internalID: -2326094318590881248
+      spriteID: a676506bc9b49c2a0800000000000000
+      internalID: -6716754232805595286
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Zoo_Pause_0: -2326094318590881248
+      PauseText 1_0: -6716754232805595286
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

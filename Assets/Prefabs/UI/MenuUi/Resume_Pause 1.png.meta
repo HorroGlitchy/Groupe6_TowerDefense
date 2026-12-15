@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a7e8bdb0be3e2144ca450a3f40f7ef52
+guid: 89e2674eab58ff146b91dd5a0da66253
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8292006495230607485
-    second: Resume_Pause_0
+      213: -7647938059072994250
+    second: Resume_Pause 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Resume_Pause_0
+      name: Resume_Pause 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1794
-        height: 1004
+        width: 711
+        height: 332
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d70c37779ff131370800000000000000
-      internalID: 8292006495230607485
+      spriteID: 63483c41bd01dd590800000000000000
+      internalID: -7647938059072994250
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Resume_Pause_0: 8292006495230607485
+      Resume_Pause 1_0: -7647938059072994250
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
