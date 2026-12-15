@@ -42,7 +42,7 @@ namespace workshopTD
 
         [Header("Attack")]
         [SerializeField] private float attackRange;
-        [SerializeField] private int drainAmmount;
+        [SerializeField] private int drainAmount;
         [SerializeField, Min(1f)] private int maxTargetCount;
         [SerializeField, Min(0f)] private float drainCooldown;
         private float currentWait;
@@ -95,13 +95,20 @@ namespace workshopTD
         #region towerDrain
         private void DrainTowers()
         {
-            List<TowerScript> temp = towersInRange.Shuffle<TowerScript>() as List<TowerScript>;
-            for (int i = 0; i < maxTargetCount; i++)
+            if (towersInRange.Count == 1)
             {
-                if (i >= temp.Count)
-                    break;
+                towersInRange[0].DrainAmmo(drainAmount);
+            }
+            else
+            {
+                List<TowerScript> temp = towersInRange.Shuffle<TowerScript>() as List<TowerScript>;
+                for (int i = 0; i < maxTargetCount; i++)
+                {
+                    if (i >= temp.Count)
+                        break;
 
-                temp[i].DrainAmmo(drainAmmount);
+                    temp[i].DrainAmmo(drainAmount);
+                }
             }
         }
         #endregion
