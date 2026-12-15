@@ -1,9 +1,11 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
+using UnityEngine.VFX;
 
 namespace workshopTD
 {
@@ -46,6 +48,15 @@ namespace workshopTD
         private const float dispelScale = 5f;
         #endregion
 
+        #region VFX
+        [Header("Reveal")]
+        [SerializeField] private GameObject revealPrefab;
+        [SerializeField] private float revealDelay = 1f;
+        [SerializeField] private int revealCost = 20;
+        private GameObject revealGO;
+        private VisualEffect revealVFX;
+        private WaitForSeconds revealWFS;
+        #endregion
 
         #region Gizmos
         Ray gizmoRay;
@@ -71,6 +82,12 @@ namespace workshopTD
                 feedbackInstance = Instantiate(feedbackPrefab);
                 feedbackInstance.SetActive(false);
                 feedbackRenderer = feedbackInstance.GetComponent<Renderer>();
+            }
+            if (revealPrefab != null)
+            {
+                revealGO = Instantiate(revealPrefab);
+                revealVFX = revealGO.GetComponent<VisualEffect>();
+                revealWFS = new WaitForSeconds(revealDelay);
             }
         }
 
@@ -170,6 +187,8 @@ namespace workshopTD
             {
                 canAfford = true;
                 fountain.manaStock -= spellCost.ManaCost;
+                fountain.UpdateManaBar();
+
             }
 
             return canAfford;
@@ -191,18 +210,49 @@ namespace workshopTD
         #region Dispel
         public void StartDispelling()
         {
-            feedbackInstance.transform.localScale = Vector3.one * dispelScale;
-            feedbackRenderer.material = circleMat;
-            mouseState = MouseState.Dispelling;
+            BaseFountainScript fountain = BaseFountainScript.Instance;
+            if (fountain.manaStock >= revealCost)
+            {
+                fountain.manaStock -= revealCost;
+                fountain.UpdateManaBar();
+                feedbackInstance.transform.localScale = Vector3.one * dispelScale;
+                feedbackRenderer.material = circleMat;
+                mouseState = MouseState.Dispelling;
+            }
         }
         private void DispelFog()
         {
             mouseState = MouseState.Idle;
             if (target.TryGetComponent<FogZone>(out FogZone comp))
             {
-                comp.LiftFogArea();
+                Transform zone = comp.GetFogAreaTransform();
+                if (zone != null)
+                {
+                    revealGO.transform.position = zone.position;
+                    DisplayRevealVFX();
+                }
+                StartCoroutine(DispelCR(comp));
             }
             ResetMouse();
+        }
+
+        private void DisplayRevealVFX()
+        {
+            if (!revealVFX.enabled)
+            {
+                revealVFX.enabled = true;
+            }
+            else
+            {
+                revealVFX.Play();
+            }
+        }
+
+        private IEnumerator DispelCR(FogZone component)
+        {
+            yield return revealWFS;
+            component.LiftFogArea();
+
         }
         #endregion
 
