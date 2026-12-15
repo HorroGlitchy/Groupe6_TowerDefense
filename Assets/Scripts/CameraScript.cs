@@ -35,6 +35,8 @@ namespace workshopTD
         private float minZoomMult = 1f;
         [SerializeField] private float maxZoomMult = 5f;
 
+        private const float CameraDistanceToSnap = 0.1f;
+
         private Vector3 dir;
         private Vector3 rotationInput;
 
@@ -83,7 +85,7 @@ namespace workshopTD
             if (Physics.Raycast(new Ray(transform.position + Vector3.up * 50, Vector3.down), out RaycastHit hit, maxDistance: Mathf.Infinity, layerMask: layerMask))
             {
                 Vector3 hitPoint = hit.point;
-                if (Mathf.Abs(hitPoint.y + currentZoom - transform.position.y) > 1f)
+                if (Mathf.Abs(hitPoint.y + currentZoom - transform.position.y) > CameraDistanceToSnap)
                 {
 
                     pos.y = Mathf.Lerp(transform.position.y, hitPoint.y + currentZoom, cameraZoomOffsetSpeed);
