@@ -23,6 +23,7 @@ namespace workshopTD
         {
             public GameObject[] Enemy;
             public float waitTilNextEnemy;
+            //public float waitTilNextWave;
         }
 
         private void Start()

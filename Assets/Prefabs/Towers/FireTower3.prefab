@@ -1142,7 +1142,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.28
+  m_Radius: 3
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &7466181803862053092
 MonoBehaviour:
@@ -1157,7 +1157,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerScript
   towerDamage: 240
-  towerAttackCooldown: 0.8
+  towerAttackCooldown: 0.6
   attackType: 0
   enemyTarget: 0
   enemiesInTowerDetection: []
