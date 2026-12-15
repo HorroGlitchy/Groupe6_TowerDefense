@@ -39,6 +39,7 @@ namespace workshopTD
 
         private Vector3 dir;
         private Vector3 rotationInput;
+        private bool isFrozen;
 
         private void Awake()
         {
@@ -62,6 +63,9 @@ namespace workshopTD
 
         void Update()
         {
+            if (isFrozen)
+                return;
+
             if (isMoving)
             {
                 currentTime += Time.deltaTime;
@@ -143,6 +147,18 @@ namespace workshopTD
 
             float t = Mathf.InverseLerp(minZoom, maxZoom, currentZoom);
             zoomMult = Mathf.Lerp(minZoomMult, maxZoomMult, t);
+        }
+
+        public void FreezeCam(bool shouldFreeze)
+        {
+            if (shouldFreeze)
+            {
+                isFrozen = true;
+            }
+            else
+            {
+                isFrozen = false;
+            }
         }
     }
 
