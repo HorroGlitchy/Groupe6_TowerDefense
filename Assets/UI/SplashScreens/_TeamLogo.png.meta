@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ffb5612a16a45004cafb2d83c95d34ad
+guid: 4d721b87da51e5e4285452e872fe0722
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 534996107171700316
-    second: TeamLogo_0
+      213: -762784546857049799
+    second: Studio_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: TeamLogo_0
+      name: Studio_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 642
-        height: 842
+        width: 2732
+        height: 2048
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c5e9f2cff10bc6700800000000000000
-      internalID: 534996107171700316
+      spriteID: 931ad6cfe7b0a65f0800000000000000
+      internalID: -762784546857049799
       vertices: []
       indices: 
       edges: []
