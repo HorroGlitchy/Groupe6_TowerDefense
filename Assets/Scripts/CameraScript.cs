@@ -26,9 +26,10 @@ namespace workshopTD
         #endregion
 
         [Header("Zoom")]
-        private LayerMask layer;
+        [SerializeField] private LayerMask layerMask;
         [SerializeField, Min(2.5f), Tooltip("lowest height above ground")] private float minZoom = 5f;
         [SerializeField, Min(2.5f), Tooltip("highest height above ground")] private float maxZoom = 30f;
+        [SerializeField] private float cameraZoomOffsetSpeed = .2f;
         private float currentZoom;
         private float zoomMult = 1f;
         private float minZoomMult = 1f;
@@ -39,8 +40,8 @@ namespace workshopTD
 
         private void Awake()
         {
-            layer = LayerMask.GetMask("Default", "TowerPlacement", "Enemy");
-            layer = ~layer;
+
+            layerMask = ~layerMask;
             Instance = this;
             OFFSET_Y = Instance.transform.position.y;
 
@@ -79,13 +80,13 @@ namespace workshopTD
             //Quaternion rotation = Quaternion.Euler(0, 45f, 0);
 
             Vector3 pos = transform.position;
-            if (Physics.Raycast(new Ray(transform.position + Vector3.up * 50, Vector3.down), out RaycastHit hit, maxDistance: Mathf.Infinity, layerMask: layer))
+            if (Physics.Raycast(new Ray(transform.position + Vector3.up * 50, Vector3.down), out RaycastHit hit, maxDistance: Mathf.Infinity, layerMask: layerMask))
             {
                 Vector3 hitPoint = hit.point;
                 if (Mathf.Abs(hitPoint.y + currentZoom - transform.position.y) > 1f)
                 {
 
-                    pos.y = Mathf.Lerp(transform.position.y, hitPoint.y + currentZoom, .2f);
+                    pos.y = Mathf.Lerp(transform.position.y, hitPoint.y + currentZoom, cameraZoomOffsetSpeed);
                 }
                 else
                 {
@@ -109,7 +110,7 @@ namespace workshopTD
 
         private void CalculateCurrentZoom()
         {
-            if (Physics.Raycast(new Ray(transform.position + Vector3.up * 50, Vector3.down), out RaycastHit hit, maxDistance: Mathf.Infinity, layerMask: layer))
+            if (Physics.Raycast(new Ray(transform.position + Vector3.up * 50, Vector3.down), out RaycastHit hit, maxDistance: Mathf.Infinity, layerMask: layerMask))
             {
                 currentZoom = (transform.position - hit.point).y;
             }
