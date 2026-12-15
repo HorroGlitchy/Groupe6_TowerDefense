@@ -11,17 +11,30 @@ namespace workshopTD
 
         #region tick
         private int tickCount;
+        private WaitForSeconds visualDelay;
         private WaitForSeconds tickDelay;
+        private EnemyScript target;
+        #endregion
+
+        #region vfx
+        private float offsetY;
         #endregion
         protected override void Awake()
         {
             base.Awake();
-            tickDelay = new WaitForSeconds(spellData.TickDelay);
+            visualDelay = new WaitForSeconds(spellData.TickDelay - effectDelay);
+            tickDelay = new WaitForSeconds(effectDelay);
         }
         protected override void Start()
         {
             tickCount = 0;
             base.Start();
+            if (spellData.Type == SpellType.ThunderStorm)
+            {
+                offsetY = effect.transform.localPosition.y;
+                effect.transform.SetParent(SpellVFXFolderObject.transform, false);
+                effect.transform.localScale = effectScale;
+            }
         }
         protected override void SpellAction()
         {
@@ -32,11 +45,34 @@ namespace workshopTD
         {
             do
             {
+                yield return visualDelay;
+                target = GetStrongest();
+                ShowVfx();
+                yield return tickDelay;
                 tickCount++;
                 TickAction();
-                yield return tickDelay;
             } while (tickCount < spellData.Ticks);
         }
+
+        private void ShowVfx()
+        {
+            switch (SpellData.Type)
+            {
+                case SpellType.FireBall:
+                    break;
+                case SpellType.ThunderStorm:
+                    if (target != null)
+                    {
+                        GameObject effectInstance = Instantiate(effect.gameObject, SpellVFXFolderObject.transform);
+                        Vector3 targetPos = target.transform.position;
+                        targetPos.y += offsetY;
+                        effectInstance.transform.position = targetPos;
+                        effectInstance.SetActive(true);
+                    }
+                    break;
+            }
+        }
+
         private void TickAction()
         {
             switch (spellData.Type)
@@ -61,7 +97,6 @@ namespace workshopTD
         }
         private void ThunderStormTick()
         {
-            EnemyScript target = GetStrongest();
             if (target != null)
             {
                 target.TakeDamage(spellData.Damage);

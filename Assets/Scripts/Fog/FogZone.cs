@@ -39,29 +39,20 @@ namespace workshopTD
             for (int i = 0, l = transform.childCount; i < l; i++)
             {
                 Transform child = transform.GetChild(i);
-                if (matSet)
-                {
-                    Renderer render = child.GetComponent<Renderer>();
-                    if (render != null)
-                    {
-                        render.material = fogMaterial;
-                        bounds.Encapsulate(render.bounds);
-                    }
-                    child.tag = "Fog";
-                }
-                if (particleSet)
-                {
-                    GameObject obj = Instantiate(fogParticle, child.transform);
-                    ParticleSystem sys = obj.GetComponent<ParticleSystem>();
-                    var mod = sys.shape;
-                    mod.scale = Vector3.one * 3f;
-                    sys.Play();
-                }
                 childs[i] = new FogStatus(child);
             }
             bounds = CalculateBounds();
         }
 
+        public Transform GetFogAreaTransform()
+        {
+            Transform t = null;
+            if (TryGetFirstActive(out FogStatus status))
+            {
+                t = status.Transform;
+            }
+            return t;
+        }
         public void LiftFogArea()
         {
             if (TryGetFirstActive(out FogStatus status))
@@ -147,7 +138,7 @@ namespace workshopTD
                 FogStatus status = childs[i];
                 if (status.active)
                 {
-                    //b.Encapsulate(status.Transform.GetComponent<Renderer>().bounds);
+                    b.Encapsulate(status.Transform.GetComponent<Collider>().bounds);
                 }
             }
             return b;
