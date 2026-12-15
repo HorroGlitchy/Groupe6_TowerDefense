@@ -7,7 +7,6 @@ namespace workshopTD
     [RequireComponent(typeof(Rigidbody))]
     public class FogZone : MonoBehaviour
     {
-        [Serializable]
         private class FogStatus
         {
             public FogStatus(Transform transform) { active = true; this.transform = transform; }
@@ -15,7 +14,6 @@ namespace workshopTD
             private Transform transform;
             public Transform Transform => transform;
         }
-        [Serializable]
         private class EnemyEnter
         {
             public int count;
