@@ -44,6 +44,15 @@ namespace workshopTD
             bounds = CalculateBounds();
         }
 
+        public Transform GetFogAreaTransform()
+        {
+            Transform t = null;
+            if (TryGetFirstActive(out FogStatus status))
+            {
+                t = status.Transform;
+            }
+            return t;
+        }
         public void LiftFogArea()
         {
             if (TryGetFirstActive(out FogStatus status))
@@ -129,7 +138,7 @@ namespace workshopTD
                 FogStatus status = childs[i];
                 if (status.active)
                 {
-                    //b.Encapsulate(status.Transform.GetComponent<Renderer>().bounds);
+                    b.Encapsulate(status.Transform.GetComponent<Collider>().bounds);
                 }
             }
             return b;
