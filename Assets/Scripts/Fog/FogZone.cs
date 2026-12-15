@@ -129,7 +129,7 @@ namespace workshopTD
                 FogStatus status = childs[i];
                 if (status.active)
                 {
-                    b.Encapsulate(status.Transform.GetComponent<Renderer>().bounds);
+                    //b.Encapsulate(status.Transform.GetComponent<Renderer>().bounds);
                 }
             }
             return b;
@@ -156,7 +156,7 @@ namespace workshopTD
         private void ToggleRender(EnemyScript enemy, bool show)
         {
             Renderer renderer = enemy.GetComponent<Renderer>();
-            renderer.enabled = show;
+            //renderer.enabled = show;
         }
 
         private void AddEnemy(EnemyScript enemy)

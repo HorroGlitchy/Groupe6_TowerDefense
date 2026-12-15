@@ -105,7 +105,7 @@ MonoBehaviour:
     x: 680
     y: -492
     width: 474
-    height: 1528
+    height: 1608
 --- !u!114 &114350483966674976
 MonoBehaviour:
   m_ObjectHideFlags: 1
@@ -979,7 +979,7 @@ MonoBehaviour:
   - {fileID: 8926484042661614557}
   - {fileID: 8926484042661614558}
   m_UIPosition: {x: 0, y: 0}
-  m_UICollapsed: 1
+  m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_MasterSlot: {fileID: 8926484042661614554}
   m_MasterData:
@@ -987,7 +987,7 @@ MonoBehaviour:
     m_Value:
       m_Type:
         m_SerializableType: UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"r":7.999999046325684,"g":1.149827241897583,"b":0.0,"a":1.0}'
+      m_SerializableObject: '{"r":1.999999761581421,"g":0.28745681047439575,"b":0.0,"a":1.0}'
     m_Space: -1
   m_Property:
     name: _ColorDown
@@ -1151,7 +1151,7 @@ MonoBehaviour:
     m_Value:
       m_Type:
         m_SerializableType: UnityEngine.Color, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"r":1.9622641801834106,"g":0.07380753755569458,"b":0.0,"a":1.0}'
+      m_SerializableObject: '{"r":0.9811320900917053,"g":0.03690376877784729,"b":0.0,"a":1.0}'
     m_Space: -1
   m_Property:
     name: _ColorUp
@@ -1744,7 +1744,7 @@ MonoBehaviour:
     m_Value:
       m_Type:
         m_SerializableType: UnityEditor.VFX.Position, Unity.VisualEffectGraph.Editor, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-      m_SerializableObject: '{"position":{"x":0.0,"y":1.4500000476837158,"z":0.05999999865889549}}'
+      m_SerializableObject: '{"position":{"x":0.05999999865889549,"y":1.4500000476837158,"z":0.05999999865889549}}'
     m_Space: 0
   m_Property:
     name: _Position

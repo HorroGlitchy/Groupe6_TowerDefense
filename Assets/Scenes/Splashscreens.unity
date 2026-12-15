@@ -401,7 +401,7 @@ Animator:
   m_GameObject: {fileID: 791338097}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 6b47fa175cb92924aa6cb914fdca2fc8, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1dcc54abd9501d94bae30b4587a8714b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -518,14 +518,14 @@ RectTransform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 5.9938, y: 5.9938, z: 5.9938}
+  m_LocalScale: {x: 10.338106, y: 10.338106, z: 10.338106}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1058114022}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 60, y: 0}
+  m_AnchoredPosition: {x: 40, y: 39}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &1000928001
@@ -570,7 +570,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ffb5612a16a45004cafb2d83c95d34ad, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4d721b87da51e5e4285452e872fe0722, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

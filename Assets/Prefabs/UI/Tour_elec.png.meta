@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ffb5612a16a45004cafb2d83c95d34ad
+guid: 793372000cbf5f84b9514170eece6b91
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 534996107171700316
-    second: TeamLogo_0
+      213: 5292348934529248476
+    second: Tour_elec_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -77,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: TeamLogo_0
+      name: Tour_elec_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 642
-        height: 842
+        width: 317
+        height: 730
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c5e9f2cff10bc6700800000000000000
-      internalID: 534996107171700316
+      spriteID: cdc680ed053327940800000000000000
+      internalID: 5292348934529248476
       vertices: []
       indices: 
       edges: []
@@ -127,7 +127,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -136,7 +136,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Tour_elec_0: 5292348934529248476
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

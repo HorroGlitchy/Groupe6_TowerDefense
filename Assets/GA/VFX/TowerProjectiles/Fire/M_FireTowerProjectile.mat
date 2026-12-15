@@ -51,16 +51,16 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _CellDensity: 5.69
+    - _CellDensity: 2.31
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ScreenSpaceReflectionsContributeTransparent: 1
-    - _SpecularSpeed: 0.59
-    - _SpecularThikness: 1.85
+    - _SpecularSpeed: 2.26
+    - _SpecularThikness: 4.31
     - _WritesColor: 1
     m_Colors:
-    - _Color: {r: 0.33962256, g: 0, b: 0, a: 1}
-    - _SpecularColor: {r: 8, g: 4.321641, b: 0, a: 1}
+    - _Color: {r: 0.23584908, g: 0.050062314, b: 0.050062314, a: 1}
+    - _SpecularColor: {r: 1, g: 0.5402051, b: 0, a: 1}
     - _Speed: {r: 0, g: 0.5, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

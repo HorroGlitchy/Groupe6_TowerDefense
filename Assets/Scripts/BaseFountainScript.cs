@@ -72,7 +72,7 @@ namespace workshopTD
         }
         public void UpdateManaBar()
         {
-            manaStockUI.value = manaStock;
+            //manaStockUI.value = manaStock;
         }
 
     }
