@@ -221,16 +221,22 @@ namespace workshopTD
 
         public void DrainAmmo(int value)
         {
+            Debug.Log("draining ammo " + value);
             currentAmmo -= value;
             RefreshManaBar();
         }
 
         public void AddAmmo()
         {
-            Debug.Log("Refill");
+            
             int refill = Mathf.Min(BaseFountainScript.Instance.manaStock, ammoRefillAmount);
             BaseFountainScript.Instance.manaStock -= refill;
+            print(refill + " refill ammo");
             currentAmmo += refill;
+            if (currentAmmo >= maxAmmo)
+            {
+                currentAmmo = maxAmmo;
+            }
             RefreshManaBar();
             BaseFountainScript.Instance.UpdateManaBar();
         }
