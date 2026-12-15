@@ -20,27 +20,58 @@ namespace workshopTD
         [SerializeField] private InputActionReference openCheat;
         [SerializeField] private TMP_InputField codeInput;
         [SerializeField] private string[] codes;
+        [SerializeField] private float displayTime = .6f;
+        [SerializeField] private int goldCheatAmount = 1000000;
+        [SerializeField] private int runeCheatAmount = 1000;
+        [SerializeField] private int lifeCheatAmount = 10000;
+
+        private CurrencyManagerScript currencyManager;
+        private BaseFountainScript fountain;
         private Color baseColor;
         private Color correctCodeColor = Color.green;
         private Color wrongCodeColor = Color.darkRed;
+        private float elapsedTime;
+        private bool isClosing;
 
         private void Start()
         {
-            baseColor = codeInput.colors.normalColor;
+            baseColor = codeInput.textComponent.color;
             codeInput.onSubmit.AddListener(SubmitCode);
             codeInput.onDeselect.AddListener(LostSelection);
             openCheat.action.performed += OpenCheats;
+            currencyManager = CurrencyManagerScript.Instance;
+            fountain = BaseFountainScript.Instance;
         }
 
+        private void Update()
+        {
+            if (isClosing)
+            {
+                elapsedTime += Time.deltaTime;
+                if (elapsedTime > displayTime)
+                {
+                    HandleInputElem(isOpening: false);
+                    isClosing = false;
+                }
+            }
+        }
 
         private void OpenCheats(InputAction.CallbackContext ctx)
         {
+            isClosing = false;
+            ChangeColors(baseColor);
             HandleCamera(freeze: true);
-            codeInput.gameObject.SetActive(true);
-            codeInput.interactable = true;
+            HandleInputElem(isOpening: true);
             codeInput.Select();
-            EventSystem.current.SetSelectedGameObject(codeInput.gameObject);
         }
+
+        private void HandleInputElem(bool isOpening)
+        {
+            codeInput.gameObject.SetActive(isOpening);
+            codeInput.interactable = isOpening;
+            codeInput.text = "";
+        }
+
         private void HandleCamera(bool freeze)
         {
             Camera.main.GetComponent<CameraScript>().FreezeCam(freeze);
@@ -63,65 +94,73 @@ namespace workshopTD
 
             if (!isValid)
             {
-                LostSelection(code);
+                DisplayWrong();
                 return;
             }
 
             ActivateCheat((Cheats)pos);
-            codeInput.ReleaseSelection();
-            HandleCamera(freeze: false);
         }
         private void LostSelection(string arg)
         {
-            Debug.Log(arg);
-            codeInput.interactable = false;
-            codeInput.ReleaseSelection();
+            if (isClosing)
+                return;
+
             HandleCamera(freeze: false);
+            HandleInputElem(isOpening: false);
+            codeInput.ReleaseSelection();
         }
 
         private void ActivateCheat(Cheats pos)
         {
             string message = "";
+            int value = 0;
             switch (pos)
             {
                 case Cheats.Gold:
-                    message = "+ XXXX Gold";
+                    value = goldCheatAmount;
+                    message = $"{value} Gold";
+                    currencyManager.CHEAT_LotsOfGold(value);
                     break;
                 case Cheats.Rune:
-                    message = "+ XXXX Rune";
+                    value = runeCheatAmount;
+                    message = $"{value} each rune";
+                    currencyManager.CHEAT_LotsOfRunes(value);
                     break;
                 case Cheats.Mana:
-                    message = "+ XXXX Mana";
+                    message = "Infinite Mana";
+                    fountain.CHEAT_InfiniteMana();
                     break;
                 case Cheats.Life:
-                    message = "+ XXXX Life";
+                    value = lifeCheatAmount;
+                    message = $"{value} Life";
+                    fountain.CHEAT_LotsOfHealth(value);
                     break;
             }
-            DisplaySucess(message);
-        }
-
-        private void DisplaySucess(string message)
-        {
-            DisplayMessage(message);
-            ChangeColors(correctCodeColor);
+            DisplaySuccess(message);
         }
 
         private void DisplayMessage(string message)
         {
+            isClosing = true;
+            elapsedTime = 0f;
             codeInput.interactable = false;
             codeInput.text = message;
+            HandleCamera(freeze: false);
         }
-        private void ChangeColors(Color color)
+        private void DisplaySuccess(string message)
         {
-            ColorBlock colors = codeInput.colors;
-            colors.normalColor = color;
-            codeInput.colors = colors;
+            DisplayMessage(message);
+            ChangeColors(correctCodeColor);
         }
-
-        private void DisplayWrongCode()
+        private void DisplayWrong()
         {
             DisplayMessage("Wrong");
             ChangeColors(wrongCodeColor);
         }
+        private void ChangeColors(Color color)
+        {
+            codeInput.textComponent.color = color;
+        }
+
     }
 }

@@ -27,13 +27,13 @@ namespace workshopTD
         }
         private void Start()
         {
-            UpgradeCurrencyUI();
+            UpdateCurrencyUI();
         }
 
         public void AddGold(int goldDropped)
         {
             goldAmount += goldDropped;
-            UpgradeCurrencyUI();
+            UpdateCurrencyUI();
         }
 
         public void TakeGold(int goldCost)
@@ -43,7 +43,7 @@ namespace workshopTD
             {
                 goldAmount = 0;
             }
-            UpgradeCurrencyUI();
+            UpdateCurrencyUI();
         }
 
         public bool TryTakeRune(Runes rune, int runeCost)
@@ -79,16 +79,30 @@ namespace workshopTD
                     return false;
             }
 
-            UpgradeCurrencyUI();
+            UpdateCurrencyUI();
             return true;
         }
 
-        void UpgradeCurrencyUI()
+        void UpdateCurrencyUI()
         {
             goldAmountText.text = goldAmount.ToString();
             fireRuneAmountText.text = fireRuneAmount.ToString();
             iceRuneAmountText.text = iceRuneAmount.ToString();
             thunderRuneAmountText.text = thunderRuneAmount.ToString();
+        }
+
+        public void CHEAT_LotsOfGold(int amount)
+        {
+            goldAmount = amount;
+            UpdateCurrencyUI();
+        }
+
+        public void CHEAT_LotsOfRunes(int amount)
+        {
+            fireRuneAmount = amount;
+            iceRuneAmount = amount;
+            thunderRuneAmount = amount;
+            UpdateCurrencyUI();
         }
     }
 }
