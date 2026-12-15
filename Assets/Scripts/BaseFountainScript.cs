@@ -23,6 +23,8 @@ namespace workshopTD
         private float baseTimer = 0.01f;
         private float timer;
 
+        private bool CHEAT_infMana = false;
+
         public static BaseFountainScript Instance;
 
 
@@ -46,6 +48,12 @@ namespace workshopTD
 
         void Update()
         {
+            if (CHEAT_infMana)
+            {
+                manaStock = maxManaStock;
+                UpdateManaBar();
+                return;
+            }
             timer = timer += Time.deltaTime;
             if (timer >= timeTillMana)
             {
@@ -73,6 +81,28 @@ namespace workshopTD
         public void UpdateManaBar()
         {
             manaStockUI.value = manaStock;
+        }
+
+        private void UpgradeManaBar()
+        {
+            manaStockUI.maxValue = maxManaStock;
+            manaStockUI.value = manaStock;
+        }
+
+        public void CHEAT_InfiniteMana()
+        {
+            CHEAT_infMana = true;
+            maxManaStock = 10000000;
+            manaStock = maxManaStock;
+            UpgradeManaBar();
+        }
+
+        public void CHEAT_LotsOfHealth(int amount)
+        {
+            fountainMaxLife = amount;
+            fountainLife = fountainMaxLife;
+            fountainLifeBar.maxValue = fountainMaxLife;
+            fountainLifeBar.value = fountainLife;
         }
 
     }

@@ -140,6 +140,7 @@ namespace workshopTD
         {
             if (other.gameObject.CompareTag("Enemy"))
             {
+                Debug.Log("enemy entered");
                 if (CheckIfRight(other))
                 {
                     enemiesInTowerDetection.Add(other.gameObject);
@@ -226,6 +227,7 @@ namespace workshopTD
 
         public void AddAmmo()
         {
+            Debug.Log("Refill");
             int refill = Mathf.Min(BaseFountainScript.Instance.manaStock, ammoRefillAmount);
             BaseFountainScript.Instance.manaStock -= refill;
             currentAmmo += refill;

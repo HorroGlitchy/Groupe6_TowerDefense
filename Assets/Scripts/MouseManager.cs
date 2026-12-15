@@ -321,7 +321,7 @@ namespace workshopTD
         private void CheckSpellPos()
         {
             Ray ray = MakePointerRay();
-            int mask = LayerMask.GetMask("Default", "Ground"); ;
+            int mask = LayerMask.GetMask("Default", "Ground", "Path"); ;
             if (TryGetRaycastHit(ray, mask, out RaycastHit hit))
             {
                 bool hitPointsUp = Vector3.Dot(hit.normal, Vector3.up) > 0.8f;
@@ -333,7 +333,7 @@ namespace workshopTD
         private void CheckDispelPos()
         {
             Ray ray = MakePointerRay();
-            int mask = LayerMask.GetMask("Default", "Ignore Raycast", "Ground");
+            int mask = LayerMask.GetMask("Default", "Ignore Raycast", "Ground", "Path");
             TryGetRaycastHit(ray, mask, out RaycastHit _);
 
             if (FogManager.IntersectRay(ray, out FogZone zone))

@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.VFX;
-using static UnityEngine.EventSystems.EventTrigger;
 
 namespace workshopTD
 {
@@ -71,6 +70,7 @@ namespace workshopTD
                     return;
 
                 enemies.Add(enemy);
+                enemy.onDeath.AddListener(EnemyDied);
 
                 if (enemy.IsInFog)
                     return;
@@ -93,9 +93,6 @@ namespace workshopTD
 
         private void OnTriggerExit(Collider other)
         {
-            if (status == SpellStatus.Activated)
-                return;
-
             if (other.gameObject.layer == LayerMask.NameToLayer("Enemy"))
             {
                 EnemyScript enemy = other.gameObject.GetComponent<EnemyScript>();
@@ -108,6 +105,12 @@ namespace workshopTD
                     }
                 }
             }
+        }
+
+        private void EnemyDied(GameObject obj)
+        {
+            EnemyScript enemy = obj.GetComponent<EnemyScript>();
+            enemies.Remove(enemy);
         }
 
         protected EnemyScript GetStrongest()
@@ -163,7 +166,9 @@ namespace workshopTD
         }
         private void DamageEnemies()
         {
-            foreach (EnemyScript enemy in enemies)
+            List<EnemyScript> temp = new List<EnemyScript>(enemies);
+
+            foreach (EnemyScript enemy in temp)
             {
                 if (enemy.IsInFog)
                     continue;
@@ -178,18 +183,21 @@ namespace workshopTD
 
         private void BlizzardEnemies()
         {
-            foreach (EnemyScript enemy in enemies)
+            float slow = 1 - (spellData.SlowEfficiency / 100);
+            List<EnemyScript> temp = new List<EnemyScript>(enemies);
+            foreach (EnemyScript enemy in temp)
             {
                 if (enemy.IsInFog)
                     continue;
-                enemy.SlowDown(spellData.SlowEfficiency);
+                enemy.SlowDown(slow);
             }
             Debug.Log("Blizzard cast");
         }
 
         private void BlizzardEnemy(EnemyScript enemy)
         {
-            enemy.SlowDown(spellData.SlowEfficiency);
+            float slow = 1 - (spellData.SlowEfficiency / 100);
+            enemy.SlowDown(slow);
         }
 
         private void OnDestroy()

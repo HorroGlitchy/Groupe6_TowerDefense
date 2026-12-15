@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: ee6106f733eca6b49856092d0f1f2439
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - openCheat: {fileID: 4374199325678753996, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  - codeInput: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
