@@ -61,7 +61,7 @@ namespace workshopTD
             if (TryGetFirstActive(out FogStatus status))
             {
                 status.active = false;
-                Bounds b = status.Transform.GetComponent<Renderer>().bounds;
+                Bounds b = status.Transform.GetComponent<Collider>().bounds;
                 List<EnemyEnter> removeList = new();
                 foreach (EnemyEnter enemy in enemiesList)
                 {
@@ -168,7 +168,7 @@ namespace workshopTD
         private void ToggleRender(EnemyScript enemy, bool show)
         {
             Renderer renderer = enemy.GetComponent<Renderer>();
-            //renderer.enabled = show;
+            renderer.enabled = show;
         }
 
         private void AddEnemy(EnemyScript enemy)
