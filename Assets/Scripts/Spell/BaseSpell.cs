@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.VFX;
+using static UnityEngine.EventSystems.EventTrigger;
 
 namespace workshopTD
 {
@@ -99,7 +100,13 @@ namespace workshopTD
             {
                 EnemyScript enemy = other.gameObject.GetComponent<EnemyScript>();
                 if (enemies.Contains(enemy))
+                {
                     enemies.Remove(enemy);
+                    if (spellData.Type == SpellType.Blizzard)
+                    {
+                        enemy.NormalSpeed();
+                    }
+                }
             }
         }
 
@@ -133,6 +140,7 @@ namespace workshopTD
             Destroy(gameObject, spellData.Duration);
             SpellAction();
         }
+
         private IEnumerator VFXDelay()
         {
             yield return new WaitForSeconds(effectDelay);
@@ -182,6 +190,17 @@ namespace workshopTD
         private void BlizzardEnemy(EnemyScript enemy)
         {
             enemy.SlowDown(spellData.SlowEfficiency);
+        }
+
+        private void OnDestroy()
+        {
+            if (spellData.Type == SpellType.Blizzard)
+            {
+                foreach (EnemyScript enemy in enemies)
+                {
+                    enemy.NormalSpeed();
+                }
+            }
         }
     }
 }
