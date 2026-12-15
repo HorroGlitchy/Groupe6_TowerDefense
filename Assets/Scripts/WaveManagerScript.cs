@@ -23,7 +23,7 @@ namespace workshopTD
         {
             public GameObject[] Enemy;
             public float waitTilNextEnemy;
-            //public float waitTilNextWave;
+            public float waitTilNextWave;
         }
 
         private void Start()
@@ -36,15 +36,23 @@ namespace workshopTD
 
         private IEnumerator WaveSpawnSystem()
         {
-            Vector3 splinePosition = currentSpline.EvaluatePosition(0);
-            Vector3 tangent = currentSpline.EvaluateTangent(1);
-
-            foreach (Wave wave in waves)
+            for (int i = 0; i < waves.Length; i++)
             {
+                Wave wave = waves[i];
+
                 randomSpline = UnityEngine.Random.Range(0, splines.Length);
                 currentSpline = splines[randomSpline];
+
+                Vector3 splinePosition = currentSpline.EvaluatePosition(0);
+                Vector3 tangent = currentSpline.EvaluateTangent(0);
+
                 yield return StartCoroutine(WaitNextEnemy(wave, splinePosition, tangent));
+
+                if (i < waves.Length - 1)
+                    yield return new WaitForSeconds(wave.waitTilNextWave);
             }
+
+            allEnemiesHaveSpawned = true;
         }
 
         private IEnumerator WaitNextEnemy(Wave wave, Vector3 splinePosition, Vector3 tangent)
@@ -66,7 +74,6 @@ namespace workshopTD
 
                 yield return new WaitForSeconds(wave.waitTilNextEnemy);
             }
-            allEnemiesHaveSpawned = true;
         }
 
         void AddCountAllEnemies()
