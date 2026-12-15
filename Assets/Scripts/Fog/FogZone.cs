@@ -167,8 +167,11 @@ namespace workshopTD
         }
         private void ToggleRender(EnemyScript enemy, bool show)
         {
-            Renderer renderer = enemy.GetComponent<Renderer>();
-            renderer.enabled = show;
+            SkinnedMeshRenderer[] enemySkinRenderers = enemy.GetComponentsInChildren<SkinnedMeshRenderer>();
+            for (int i = 0; i < enemySkinRenderers.Length; i++)
+            {
+                enemySkinRenderers[i].enabled = show;
+            }
         }
 
         private void AddEnemy(EnemyScript enemy)
