@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.VFX;
 
 namespace workshopTD
 {
@@ -14,6 +15,11 @@ namespace workshopTD
             Activated
         }
         [SerializeField] protected SpellData spellData;
+        [SerializeField] protected VisualEffect effect;
+        [SerializeField] protected float effectDelay;
+        [SerializeField] protected Vector3 effectScale = Vector3.one;
+
+        protected static GameObject SpellVFXFolderObject;
         public SpellData SpellData => spellData;
 
         #region logic
@@ -22,16 +28,13 @@ namespace workshopTD
         private WaitForSeconds delayWFS;
         #endregion
 
-        #region feedback
-        private Material material;
-        private const string timeProperty = "_elapsedTime";
-        private const string durationProperty = "_Duration";
-        private float elapsedTime;
-        #endregion
-
-
         protected virtual void Awake()
         {
+            if (SpellVFXFolderObject == null)
+            {
+                SpellVFXFolderObject = new GameObject("SpellVFXObject");
+            }
+
             if (spellData == null)
             {
                 throw new ArgumentException("Spell data cannot be null");
@@ -39,8 +42,6 @@ namespace workshopTD
 
             Collider collider = GetComponent<Collider>();
             collider.isTrigger = true;
-            material = GetComponent<Renderer>().material;
-            GetComponent<Renderer>().enabled = false;
             delayWFS = new WaitForSeconds(spellData.CastDelay);
             status = SpellStatus.Casting;
         }
@@ -50,15 +51,13 @@ namespace workshopTD
         {
             enemies = new List<EnemyScript>();
             gameObject.transform.localScale = spellData.Size;
-            elapsedTime = 0f;
             StartCoroutine(WaitDelayCR());
-        }
-
-
-        private void Update()
-        {
-            elapsedTime += Time.deltaTime;
-            AdvanceShader();
+            if (SpellData.Type != SpellType.ThunderStorm)
+            {
+                StartCoroutine(VFXDelay());
+                effect.transform.SetParent(SpellVFXFolderObject.transform, true);
+                effect.transform.localScale = effectScale;
+            }
         }
 
         private void OnTriggerEnter(Collider other)
@@ -90,7 +89,6 @@ namespace workshopTD
                 }
             }
         }
-
 
         private void OnTriggerExit(Collider other)
         {
@@ -132,11 +130,13 @@ namespace workshopTD
         private IEnumerator WaitDelayCR()
         {
             yield return delayWFS;
-            elapsedTime = 0;
-            material.SetFloat(durationProperty, spellData.Duration);
-            GetComponent<Renderer>().enabled = true;
             Destroy(gameObject, spellData.Duration);
             SpellAction();
+        }
+        private IEnumerator VFXDelay()
+        {
+            yield return new WaitForSeconds(effectDelay);
+            effect.gameObject.SetActive(true);
         }
 
         protected virtual void SpellAction()
@@ -174,19 +174,14 @@ namespace workshopTD
             {
                 if (enemy.IsInFog)
                     continue;
-                //slow logic
+                enemy.SlowDown(spellData.SlowEfficiency);
             }
             Debug.Log("Blizzard cast");
         }
 
         private void BlizzardEnemy(EnemyScript enemy)
         {
-            //slow logic
-            Debug.Log($"{enemy.gameObject.name} entered blizzard");
-        }
-        private void AdvanceShader()
-        {
-            material.SetFloat(timeProperty, elapsedTime);
+            enemy.SlowDown(spellData.SlowEfficiency);
         }
     }
 }
