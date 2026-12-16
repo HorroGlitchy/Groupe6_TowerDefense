@@ -1444,7 +1444,7 @@ MonoBehaviour:
   iceRuneCost: 0
   thunderRuneCost: 0
   shootCost: 20
-  maxAmmo: 100
+  maxAmmo: 150
   ammoRefillAmount: 50
   slowsEnemies: 1
   speedFreeze: 0.75
