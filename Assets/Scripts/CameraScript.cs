@@ -43,8 +43,6 @@ namespace workshopTD
 
         private void Awake()
         {
-
-            layerMask = ~layerMask;
             Instance = this;
             OFFSET_Y = Instance.transform.position.y;
 
