@@ -35,6 +35,7 @@ namespace workshopTD
         private float minZoomMult = 1f;
         [SerializeField] private float maxZoomMult = 5f;
 
+        private const float OFFSET_X = -10f;
         private const float CameraDistanceToSnap = 0.1f;
 
         private Vector3 dir;
@@ -105,6 +106,7 @@ namespace workshopTD
         public void MoveTo(GameObject Obj)
         {
             Vector3 location = Obj.transform.position;
+            location.x += OFFSET_X;
             Instance.isMoving = true;
             Instance.currentTime = 0;
             Instance.origPos = Instance.transform.position;
