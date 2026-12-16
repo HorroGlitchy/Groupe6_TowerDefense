@@ -3,7 +3,9 @@ guid: a0bc125093f1a2545ac5a3b1e93ab736
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - alert: {instanceID: 0}
+  - gradient: {fileID: 11400000, guid: e2dbd05333661794285a5489b65c9445, type: 2}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

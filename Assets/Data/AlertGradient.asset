@@ -9,13 +9,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: b4564f5b03aaf5a4c8c20ab87e300824, type: 3}
   m_Name: AlertGradient
-  m_EditorClassIdentifier: Assembly-CSharp:workshopTD:AlertGradient
+  m_EditorClassIdentifier: Assembly-CSharp::workshopTD.AlertGradient
   gradient:
     serializedVersion: 2
-    key0: {r: 0.83699995, g: 0.7049509, b: 0.46286097, a: 1}
-    key1: {r: 1, g: 0.6470588, b: 0, a: 1}
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 0.5490196, b: 0, a: 1}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
