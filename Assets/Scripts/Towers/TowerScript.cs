@@ -314,36 +314,35 @@ namespace workshopTD
         {
             if (!projIsShot)
             {
-                Transform transform = soloEnemyCibled.transform;
-                AddFateDamage(transform.gameObject);
+                Transform tform = soloEnemyCibled.transform;
+                AddFateDamage(tform.gameObject);
                 projIsShot = true;
                 DrainAmmo(shootCost);
                 timer = baseTimer;
-                targetPos = transform;
 
-                GameObject proj = Instantiate(projectilePrefab, base.transform.position, Quaternion.identity);
+                GameObject proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
                 float currentTime = 0;
                 while (currentTime < flightTime)
                 {
                     currentTime += Time.deltaTime;
 
-                    if (targetPos == null)
+                    if (tform == null)
                     {
                         break;
                     }
-
+                    Vector3 targetPos = tform.position;
                     float t = Mathf.Clamp01(currentTime / flightTime);
-                    Vector3 nextPos = Evaluate(t);
+                    Vector3 nextPos = Evaluate(t, targetPos);
 
                     proj.transform.position = nextPos;
                     yield return null;
                 }
 
-                if (targetPos != null)
+                if (tform != null)
                 {
-                    proj.transform.position = targetPos.position;
-                    RemoveFateDamage(transform.gameObject);
-                    AfflictDamage(towerDamage, transform.gameObject);
+                    proj.transform.position = tform.position;
+                    RemoveFateDamage(tform.gameObject);
+                    AfflictDamage(towerDamage, tform.gameObject);
                 }
 
                 Destroy(proj);
@@ -351,14 +350,12 @@ namespace workshopTD
             }
         }
 
-        private Vector3 Evaluate(float t)
+        private Vector3 Evaluate(float t, Vector3 targetPos)
         {
 
-            Vector3 linear = Vector3.Lerp(origPos.position, targetPos.position, t);
+            Vector3 linear = Vector3.Lerp(origPos.position, targetPos, t);
             float y = y_Curve.Evaluate(t) * y_Height;
             return linear + Vector3.up * y;
-
-
         }
 
         private void AddFateDamage(GameObject target)
@@ -402,11 +399,11 @@ namespace workshopTD
                 if (targetPos == null)
                     return;
                 Gizmos.color = Color.indianRed;
-                Vector3 currentPos = Evaluate(0f);
+                Vector3 currentPos = Evaluate(0f, targetPos.position);
                 for (int i = 1; i < lineSegments; i++)
                 {
                     float t = i / (float)(lineSegments - 1);
-                    Vector3 nextPos = Evaluate(t);
+                    Vector3 nextPos = Evaluate(t, targetPos.position);
                     Gizmos.DrawLine(currentPos, nextPos);
                     currentPos = nextPos;
                 }
