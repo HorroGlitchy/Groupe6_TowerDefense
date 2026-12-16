@@ -2140,6 +2140,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 601.827}
+--- !u!114 &168417677 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8683820836581954560, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
+  m_PrefabInstance: {fileID: 1176380831}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e7b66d3eeed014b89f8a1045763cae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::workshopTD.MouseManager
 --- !u!1001 &172228609
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7872,6 +7883,78 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 638848620794295965, guid: be5bfb83f8413624ea35a1e4a2f0021c, type: 3}
   m_PrefabInstance: {fileID: 690464672}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &458186781 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1826784416130055610, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
+  m_PrefabInstance: {fileID: 1176380831}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &458186784 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 408387245466612217, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
+  m_PrefabInstance: {fileID: 1176380831}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458186781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &458186786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 458186781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 458186784}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 168417677}
+        m_TargetAssemblyTypeName: workshopTD.MouseManager, Assembly-CSharp
+        m_MethodName: StartDispelling
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &464060679
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21714,6 +21797,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 5122317741882251409, guid: e2881f15a8b1801429e725d07a8db3c7, type: 3}
+    - target: {fileID: 3299765167221091224, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 151
+      objectReference: {fileID: 0}
     - target: {fileID: 3301912225931709553, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: 'splines.Array.data[0]'
       value: 
@@ -23606,6 +23693,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tech_GD
       objectReference: {fileID: 0}
+    - target: {fileID: 8683820836581954560, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
+      propertyPath: revealCost
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8683820836581954560, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
+      propertyPath: revealPrefab
+      value: 
+      objectReference: {fileID: 9126955269098484030, guid: 96d9a8dde6194cc46b1876c42d12a7be, type: 3}
     - target: {fileID: 8699792512840543021, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -23678,7 +23773,10 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6284114169396954914, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1467255378}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1826784416130055610, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 458186786}
   m_SourcePrefab: {fileID: 100100000, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
 --- !u!114 &1176380832 stripped
 MonoBehaviour:
