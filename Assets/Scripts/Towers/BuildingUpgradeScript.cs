@@ -37,7 +37,7 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
     void Awake()
     {
         currencyManagerScript = FindAnyObjectByType<CurrencyManagerScript>();
-        towerScript = FindAnyObjectByType<TowerScript>();
+        towerScript = gameObject.GetComponent<TowerScript>();
     }
 
     void Start()
@@ -77,6 +77,7 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
         countTo++;
         if (cost.goldCost <= currencyManagerScript.goldAmount && currencyManagerScript.TryTakeRune(cost.rune, cost.runeCost))
         {
+            towerScript.SkipProj();
             currencyManagerScript.TakeGold(cost.goldCost);
             //currencyManagerScript.TryTakeRune(cost.rune, cost.runeCost);
 

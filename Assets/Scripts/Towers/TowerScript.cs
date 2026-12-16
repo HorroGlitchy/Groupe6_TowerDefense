@@ -77,7 +77,9 @@ namespace workshopTD
         [SerializeField] private float y_Height = 3f;
         [SerializeField] private Transform origPos;
         private bool projIsShot = false;
-        private Transform targetPos;
+        private bool skipProj = false;
+        private Transform targetTForm;
+        private GameObject proj;
 
         [Header("Gizmos")]
         [SerializeField, Range(10f, 100f)] private int lineSegments = 10;
@@ -102,7 +104,6 @@ namespace workshopTD
                 soloEnemyCibled = GetFirstVisibleEnemy();
                 if (soloEnemyCibled == null)
                 {
-                    targetPos = null;
                     return;
                 }
 
@@ -117,7 +118,7 @@ namespace workshopTD
                         DrainAmmo(shootCost);
                         AfflictDamage(towerDamage, soloEnemyCibled);
                         timer = baseTimer;
-                        targetPos = soloEnemyCibled.transform;
+                        targetTForm = soloEnemyCibled.transform;
                     }
                 }
             }
@@ -314,23 +315,23 @@ namespace workshopTD
         {
             if (!projIsShot)
             {
-                Transform tform = soloEnemyCibled.transform;
-                AddFateDamage(tform.gameObject);
+                targetTForm = soloEnemyCibled.transform;
+                AddFateDamage(targetTForm.gameObject);
                 projIsShot = true;
                 DrainAmmo(shootCost);
                 timer = baseTimer;
 
-                GameObject proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+                proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
                 float currentTime = 0;
                 while (currentTime < flightTime)
                 {
                     currentTime += Time.deltaTime;
 
-                    if (tform == null)
+                    if (targetTForm == null)
                     {
                         break;
                     }
-                    Vector3 targetPos = tform.position;
+                    Vector3 targetPos = targetTForm.position;
                     float t = Mathf.Clamp01(currentTime / flightTime);
                     Vector3 nextPos = Evaluate(t, targetPos);
 
@@ -338,11 +339,11 @@ namespace workshopTD
                     yield return null;
                 }
 
-                if (tform != null)
+                if (targetTForm != null)
                 {
-                    proj.transform.position = tform.position;
-                    RemoveFateDamage(tform.gameObject);
-                    AfflictDamage(towerDamage, tform.gameObject);
+                    proj.transform.position = targetTForm.position;
+                    RemoveFateDamage(targetTForm.gameObject);
+                    AfflictDamage(towerDamage, targetTForm.gameObject);
                 }
 
                 Destroy(proj);
@@ -388,22 +389,33 @@ namespace workshopTD
             enemy.RemoveFatedDamage(towerDamage);
         }
 
+        public void SkipProj()
+        {
+            if (!projIsShot)
+                return;
+            Destroy(proj);
+            RemoveFateDamage(targetTForm.gameObject);
+            AfflictDamage(towerDamage, targetTForm.gameObject);
+
+        }
+
+
         private void OnDrawGizmos()
         {
             if (hasProjectile && origPos != null)
             {
                 if (debugPos != null)
                 {
-                    targetPos = debugPos;
+                    targetTForm = debugPos;
                 }
-                if (targetPos == null)
+                if (targetTForm == null)
                     return;
                 Gizmos.color = Color.indianRed;
-                Vector3 currentPos = Evaluate(0f, targetPos.position);
+                Vector3 currentPos = Evaluate(0f, targetTForm.position);
                 for (int i = 1; i < lineSegments; i++)
                 {
                     float t = i / (float)(lineSegments - 1);
-                    Vector3 nextPos = Evaluate(t, targetPos.position);
+                    Vector3 nextPos = Evaluate(t, targetTForm.position);
                     Gizmos.DrawLine(currentPos, nextPos);
                     currentPos = nextPos;
                 }
