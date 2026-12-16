@@ -336,7 +336,7 @@ MonoBehaviour:
   enemiesInTowerDetection: []
   currencyManager: {fileID: 0}
   typeCost: 0
-  towerGoldCost: 1000
+  towerGoldCost: 1500
   fireRuneCost: 0
   iceRuneCost: 0
   thunderRuneCost: 0
@@ -347,9 +347,10 @@ MonoBehaviour:
   speedFreeze: 0.75
   manaBar: {fileID: 7882900778878050306}
   cost:
-    goldCost: 2200
+    goldCost: 1500
     runeCost: 0
     rune: 0
+  thunderRenderers: []
   hasProjectile: 1
   projectilePrefab: {fileID: 6791320966273377385, guid: a68626176e8e5d04baae9de3b5221a2b, type: 3}
   flightTime: 0.6

@@ -1319,7 +1319,7 @@ MonoBehaviour:
   enemiesInTowerDetection: []
   currencyManager: {fileID: 0}
   typeCost: 1
-  towerGoldCost: 1800
+  towerGoldCost: 2000
   fireRuneCost: 0
   iceRuneCost: 0
   thunderRuneCost: 0
@@ -1330,7 +1330,7 @@ MonoBehaviour:
   speedFreeze: 0.75
   manaBar: {fileID: 3316305475589949209}
   cost:
-    goldCost: 2200
+    goldCost: 2000
     runeCost: 0
     rune: 2
   thunderRenderers:
