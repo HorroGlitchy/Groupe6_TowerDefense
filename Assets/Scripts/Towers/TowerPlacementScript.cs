@@ -21,6 +21,7 @@ namespace workshopTD
         [SerializeField] private GameObject path;
         private GameObject currentTower;
         [SerializeField] private InputActionReference placeTower;
+        [SerializeField] private InputActionReference cancelPlaceTower;
 
         [Header("Tower Deadzone")]
         [SerializeField] private float deadZone;
@@ -97,8 +98,21 @@ namespace workshopTD
                     break;
                 }
 
-                Renderer previewRenderer = currentTower.GetComponentInChildren<Renderer>();
-                previewRenderer.material.color = canPlace ? Color.green : Color.red;
+                Renderer[] renderers = currentTower.GetComponentsInChildren<Renderer>();
+                Color targetColor = canPlace ? Color.green : Color.red;
+
+                foreach (Renderer r in renderers)
+                {
+                    foreach (Material m in r.materials)
+                    {
+                        if (m.HasProperty("_Color"))
+                            m.SetColor("_Color", targetColor);
+                        else if (m.HasProperty("_BaseColor")) 
+                            m.SetColor("_BaseColor", targetColor);
+                        else if (m.HasProperty("_TintColor")) 
+                            m.SetColor("_TintColor", targetColor);
+                    }
+                }
 
                 if (canPlace && placeTower != null && placeTower.action.WasPressedThisFrame())
                 {
