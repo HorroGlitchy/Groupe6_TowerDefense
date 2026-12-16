@@ -53,12 +53,16 @@ namespace workshopTD
 
         protected virtual void Start()
         {
+            bool isInFog = FogManager.ContainsPoint(transform.position);
             splineAnimate.Play();
             currencyManager = GameObject.Find("CurrencyManager").GetComponent<CurrencyManagerScript>();
             lifebar.maxValue = life;
             lifebar.value = life;
+            if (isInFog)
+            {
+                ToggleRender(show: false);
+            }
         }
-
 
         public void TakeDamage(int damage)
         {
@@ -126,6 +130,21 @@ namespace workshopTD
         {
             fatedDamage -= fateDamage;
         }
+
+        public void ToggleRender(bool show)
+        {
+            SkinnedMeshRenderer[] enemySkinRenderers = transform.GetComponentsInChildren<SkinnedMeshRenderer>();
+            for (int i = 0; i < enemySkinRenderers.Length; i++)
+            {
+                enemySkinRenderers[i].enabled = show;
+            }
+            Canvas canva = transform.GetComponentInChildren<Canvas>(includeInactive: true);
+            if (canva != null)
+            {
+                canva.gameObject.SetActive(show);
+            }
+        }
+
     }
 
 }
