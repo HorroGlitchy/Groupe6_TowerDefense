@@ -63,7 +63,7 @@ public class UiManagerScript : MonoBehaviour
 
     public void QuitMenu()
     {
-        SceneManager.LoadScene("Splashscreens");
+        SceneManager.LoadScene("MainMenu");
     }
 
     public void QuitGame()

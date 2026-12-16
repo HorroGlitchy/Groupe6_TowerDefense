@@ -17,13 +17,13 @@ MonoBehaviour:
   shape: 0
   type: 0
   castDelay: 3
-  damage: 150
+  damage: 1000
   slowEfficiency: 0
   ticks: 5
   duration: 4
   tickDamage: 5
   cost:
-    manaCost: 700
+    manaCost: 350
     runeCost: 1
     runeType: 0
   spellColor: {r: 5.992157, g: 1.6598272, b: 1.6598272, a: 1}

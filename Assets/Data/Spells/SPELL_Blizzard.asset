@@ -23,7 +23,7 @@ MonoBehaviour:
   duration: 5
   tickDamage: 1
   cost:
-    manaCost: 300
+    manaCost: 200
     runeCost: 1
     runeType: 1
   spellColor: {r: 0, g: 0.4960825, b: 8.613824, a: 1}

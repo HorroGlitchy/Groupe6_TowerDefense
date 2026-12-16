@@ -1,8 +1,10 @@
 //Code made by VEROT Loïc
 
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static workshopTD.TowerPlacementScript;
 
 namespace workshopTD
 {
@@ -112,6 +114,14 @@ namespace workshopTD
                         else if (m.HasProperty("_TintColor")) 
                             m.SetColor("_TintColor", targetColor);
                     }
+                }
+
+                if (cancelPlaceTower.action.WasPressedThisFrame())
+                {
+                    isActive = false;
+                    //IsPlacing = false;
+                    towerPrefabTest = null;
+                    Destroy(currentTower);
                 }
 
                 if (canPlace && placeTower != null && placeTower.action.WasPressedThisFrame())
