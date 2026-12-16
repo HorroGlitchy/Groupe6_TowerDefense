@@ -66,6 +66,7 @@ namespace workshopTD
         private float timer;
 
         public TowerCost cost;
+        [SerializeField] Renderer[] thunderRenderers;
 
 
         [Header("Projectile"), Space(10f)]
@@ -122,16 +123,26 @@ namespace workshopTD
             }
             else if (attackType == AttackType.Zone)
             {
-                foreach (GameObject enemy in enemiesInTowerDetection)
+                if (currentAmmo >= shootCost)
                 {
-                    AfflictDamage(towerDamage, enemy);
+
                     if (timer >= towerAttackCooldown)
                     {
-                        AfflictDamage(towerDamage, enemy);
                         timer = baseTimer;
+                        foreach (GameObject enemy in enemiesInTowerDetection)
+                        {
+                            AfflictDamage(towerDamage, enemy);
+                        }
+                        DrainAmmo(shootCost);
                     }
-
-
+                }
+                else if (slowsEnemies)
+                {
+                    foreach (GameObject enemy in enemiesInTowerDetection)
+                    {
+                        EnemyScript es = enemy.GetComponent<EnemyScript>();
+                        es.NormalSpeed();
+                    }
                 }
             }
         }
@@ -148,8 +159,11 @@ namespace workshopTD
                     other.GetComponent<EnemyScript>().onDeath.AddListener(EnemyDeath);
                 }
 
-                if (slowsEnemies && other.TryGetComponent<EnemyScript>(out EnemyScript es))
-                    es.SlowDown(speedFreeze);
+                if (currentAmmo > shootCost)
+                {
+                    if (slowsEnemies && other.TryGetComponent<EnemyScript>(out EnemyScript es))
+                        es.SlowDown(speedFreeze);
+                }
             }
         }
 
@@ -250,15 +264,42 @@ namespace workshopTD
         }
         private void ToggleTowerManaFeedback(bool hasMana)
         {
-            VisualEffect effect = GetComponent<VisualEffect>();
-            if (hasMana)
+            void ToggleIce()
             {
+                VisualEffect effect = GetComponentInChildren<VisualEffect>();
+                GameObject sol = transform.Find("SolRond").gameObject;
+                effect.enabled = hasMana;
+                sol.SetActive(hasMana);
+            }
+            void ToggleThunder()
+            {
+                if (thunderRenderers.Length > 0)
+                {
+                    for (int i = 0, l = thunderRenderers.Length; i < l; i++)
+                    {
+                        thunderRenderers[i].material.SetInt("_UseRimLight", hasMana ? 1 : 0);
+                    }
+                }
+            }
+            void ToggleFire()
+            {
+                VisualEffect effect = GetComponent<VisualEffect>();
+                effect.enabled = hasMana;
+            }
 
+            if (slowsEnemies)
+            {
+                ToggleIce();
+            }
+            else if (enemyTarget == EnemyTarget.Air)
+            {
+                ToggleThunder();
             }
             else
             {
-
+                ToggleFire();
             }
+
         }
 
         private void RefreshManaBar()
