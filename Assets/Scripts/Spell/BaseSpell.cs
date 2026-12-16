@@ -58,6 +58,11 @@ namespace workshopTD
                 effect.transform.SetParent(SpellVFXFolderObject.transform, true);
                 effect.transform.localScale = effectScale;
             }
+            Renderer magicCircleRender = GetComponentInChildren<Renderer>();
+            if (magicCircleRender != null)
+            {
+                magicCircleRender.material.SetColor("_Color", spellData.Color);
+            }
         }
 
         private void OnTriggerEnter(Collider other)

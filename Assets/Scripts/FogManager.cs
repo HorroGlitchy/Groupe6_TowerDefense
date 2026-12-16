@@ -42,5 +42,19 @@ namespace workshopTD
             }
             return inter;
         }
+
+        public static bool ContainsPoint(Vector3 point)
+        {
+            bool isInside = false;
+            for (int i = 0, l = Instance.zones.Length; i < l; i++)
+            {
+                if (Instance.zones[i].Bounds.Contains(point))
+                {
+                    isInside = true;
+                    break;
+                }
+            }
+            return isInside;
+        }
     }
 }
