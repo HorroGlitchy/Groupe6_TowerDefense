@@ -12338,7 +12338,7 @@ GameObject:
   - component: {fileID: 689646565}
   - component: {fileID: 689646564}
   - component: {fileID: 689646566}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: PathAlert3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21649,6 +21649,10 @@ PrefabInstance:
       propertyPath: gridSize
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1766769129654069994, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
+      propertyPath: cancelPlaceTower
+      value: 
+      objectReference: {fileID: -6063440917540631655, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 1802551823272139114, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -30202,7 +30206,7 @@ GameObject:
   - component: {fileID: 1627818022}
   - component: {fileID: 1627818021}
   - component: {fileID: 1627818023}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: PathAlert1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35250,7 +35254,7 @@ GameObject:
   - component: {fileID: 1918592738}
   - component: {fileID: 1918592737}
   - component: {fileID: 1918592739}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: PathAlert2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35930,7 +35934,7 @@ GameObject:
   - component: {fileID: 1947021593}
   - component: {fileID: 1947021592}
   - component: {fileID: 1947021594}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: PathAlert4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
