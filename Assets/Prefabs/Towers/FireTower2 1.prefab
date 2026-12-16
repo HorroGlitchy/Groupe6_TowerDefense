@@ -1187,7 +1187,7 @@ MonoBehaviour:
   iceRuneCost: 0
   thunderRuneCost: 0
   shootCost: 5
-  maxAmmo: 100
+  maxAmmo: 150
   ammoRefillAmount: 50
   slowsEnemies: 0
   speedFreeze: 0.75
@@ -1196,6 +1196,7 @@ MonoBehaviour:
     goldCost: 2900
     runeCost: 1
     rune: 0
+  thunderRenderers: []
   hasProjectile: 1
   projectilePrefab: {fileID: 3998398519835730609, guid: 089ce665e3313ec4894df1db958c7747, type: 3}
   flightTime: 1.2

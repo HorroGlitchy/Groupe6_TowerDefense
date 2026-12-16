@@ -24639,11 +24639,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8349771862618519603, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: iceRuneAmount
-      value: 25
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8349771862618519603, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: fireRuneAmount
-      value: 25
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8349771862618519603, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: goldAmountText
@@ -24651,7 +24651,7 @@ PrefabInstance:
       objectReference: {fileID: 233292732}
     - target: {fileID: 8349771862618519603, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: thunderRuneAmount
-      value: 25
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8463499278836163766, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: m_Name
