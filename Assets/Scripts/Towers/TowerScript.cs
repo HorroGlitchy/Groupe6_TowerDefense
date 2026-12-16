@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.VFX;
 
 
 namespace workshopTD
@@ -104,19 +105,19 @@ namespace workshopTD
                     return;
                 }
 
-                if (hasProjectile && !projIsShot && timer >= towerAttackCooldown - flightTime)
-                {
-                    targetPos = soloEnemyCibled.transform;
-                    projIsShot = true;
-                    StartCoroutine(ShootProj());
-                }
-
                 if (timer >= towerAttackCooldown)
                 {
-                    DrainAmmo(shootCost);
-                    AfflictDamage(towerDamage, soloEnemyCibled);
-                    timer = baseTimer;
-                    targetPos = soloEnemyCibled.transform;
+                    if (hasProjectile)
+                    {
+                        StartCoroutine(ShootProj());
+                    }
+                    else
+                    {
+                        DrainAmmo(shootCost);
+                        AfflictDamage(towerDamage, soloEnemyCibled);
+                        timer = baseTimer;
+                        targetPos = soloEnemyCibled.transform;
+                    }
                 }
             }
             else if (attackType == AttackType.Zone)
@@ -130,7 +131,7 @@ namespace workshopTD
                         timer = baseTimer;
                     }
 
-                    
+
                 }
             }
         }
@@ -209,7 +210,7 @@ namespace workshopTD
                 GameObject e = enemiesInTowerDetection[i];
                 if (e.TryGetComponent<EnemyScript>(out EnemyScript enemy))
                 {
-                    if (!enemy.IsInFog)
+                    if (!enemy.IsInFog && !enemy.FatedToDie)
                     {
                         enemyVal = e;
                         break;
@@ -224,11 +225,16 @@ namespace workshopTD
             Debug.Log("draining ammo " + value);
             currentAmmo -= value;
             RefreshManaBar();
+            if (currentAmmo < shootCost)
+            {
+                ToggleTowerManaFeedback(hasMana: false);
+            }
         }
+
 
         public void AddAmmo()
         {
-            
+
             int refill = Mathf.Min(BaseFountainScript.Instance.manaStock, ammoRefillAmount);
             BaseFountainScript.Instance.manaStock -= refill;
             print(refill + " refill ammo");
@@ -239,6 +245,20 @@ namespace workshopTD
             }
             RefreshManaBar();
             BaseFountainScript.Instance.UpdateManaBar();
+
+            ToggleTowerManaFeedback(hasMana: true);
+        }
+        private void ToggleTowerManaFeedback(bool hasMana)
+        {
+            VisualEffect effect = GetComponent<VisualEffect>();
+            if (hasMana)
+            {
+
+            }
+            else
+            {
+
+            }
         }
 
         private void RefreshManaBar()
@@ -251,31 +271,43 @@ namespace workshopTD
         #region projectile
         private IEnumerator ShootProj()
         {
-            GameObject proj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
-            float currentTime = 0;
-            while (currentTime < flightTime)
+            if (!projIsShot)
             {
-                currentTime += Time.deltaTime;
+                Transform transform = soloEnemyCibled.transform;
+                AddFateDamage(transform.gameObject);
+                projIsShot = true;
+                DrainAmmo(shootCost);
+                timer = baseTimer;
+                targetPos = transform;
 
-                if (targetPos == null)
+                GameObject proj = Instantiate(projectilePrefab, base.transform.position, Quaternion.identity);
+                float currentTime = 0;
+                while (currentTime < flightTime)
                 {
-                    break;
+                    currentTime += Time.deltaTime;
+
+                    if (targetPos == null)
+                    {
+                        break;
+                    }
+
+                    float t = Mathf.Clamp01(currentTime / flightTime);
+                    Vector3 nextPos = Evaluate(t);
+
+                    proj.transform.position = nextPos;
+                    yield return null;
                 }
 
-                float t = Mathf.Clamp01(currentTime / flightTime);
-                Vector3 nextPos = Evaluate(t);
+                if (targetPos != null)
+                {
+                    proj.transform.position = targetPos.position;
+                    RemoveFateDamage(transform.gameObject);
+                    AfflictDamage(towerDamage, transform.gameObject);
+                }
 
-                proj.transform.position = nextPos;
-                yield return null;
+                Destroy(proj);
+                projIsShot = false;
             }
-
-            if (targetPos != null)
-            {
-                proj.transform.position = targetPos.position;
-            }
-
-            Destroy(proj);
-            projIsShot = false;
         }
 
         private Vector3 Evaluate(float t)
@@ -286,6 +318,36 @@ namespace workshopTD
             return linear + Vector3.up * y;
 
 
+        }
+
+        private void AddFateDamage(GameObject target)
+        {
+            if (target == null)
+            {
+                return;
+            }
+
+            EnemyScript enemy = target.GetComponent<EnemyScript>();
+            if (enemy == null)
+            {
+                return;
+            }
+            enemy.AddFatedDamage(towerDamage);
+        }
+
+        private void RemoveFateDamage(GameObject target)
+        {
+            if (target == null)
+            {
+                return;
+            }
+
+            EnemyScript enemy = target.GetComponent<EnemyScript>();
+            if (enemy == null)
+            {
+                return;
+            }
+            enemy.RemoveFatedDamage(towerDamage);
         }
 
         private void OnDrawGizmos()
