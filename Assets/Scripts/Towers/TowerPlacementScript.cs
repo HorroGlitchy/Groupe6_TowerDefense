@@ -21,6 +21,7 @@ namespace workshopTD
         [SerializeField] private GameObject path;
         private GameObject currentTower;
         [SerializeField] private InputActionReference placeTower;
+        [SerializeField] private InputActionReference cancelPlaceTower;
 
         [Header("Tower Deadzone")]
         [SerializeField] private float deadZone;
