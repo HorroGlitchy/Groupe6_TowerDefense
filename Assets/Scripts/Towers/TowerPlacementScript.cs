@@ -119,7 +119,7 @@ namespace workshopTD
                 if (cancelPlaceTower.action.WasPressedThisFrame())
                 {
                     isActive = false;
-                    IsPlacing = false;
+                    //IsPlacing = false;
                     towerPrefabTest = null;
                     Destroy(currentTower);
                 }

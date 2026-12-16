@@ -11064,9 +11064,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.BaseFountainScript
   fountainMaxLife: 1000
   fountainLife: 1000
-  manaGenerated: 20
-  maxManaStock: 300
-  manaStock: 150
+  manaGenerated: 50
+  maxManaStock: 1000
+  manaStock: 500
   timeTillMana: 1
   manaStockUI: {fileID: 1383000454}
   fountainLifeBar: {fileID: 429217140}
@@ -23679,7 +23679,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8349771862618519603, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: goldAmount
-      value: 10000
+      value: 20000
       objectReference: {fileID: 0}
     - target: {fileID: 8349771862618519603, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: iceRuneAmount
