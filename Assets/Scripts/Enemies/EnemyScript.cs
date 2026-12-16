@@ -81,6 +81,8 @@ namespace workshopTD
 
         private void OnTriggerEnter(Collider other)
         {
+            if (fatedToDie)
+                return;
             if (other.gameObject.CompareTag("Fountain"))
             {
                 Debug.Log("enemy hit the base");
