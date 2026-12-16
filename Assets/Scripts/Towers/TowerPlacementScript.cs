@@ -35,6 +35,9 @@ namespace workshopTD
         private CurrencyManagerScript currencyManagerScript;
         public TowerCost cost;
 
+        public static bool IsPlacing;
+        public static float LastPlaceTime;
+
         void Awake()
         {
             towerScript = towerPrefabTest.GetComponent<TowerScript>();
@@ -111,6 +114,8 @@ namespace workshopTD
                         Destroy(currentTower);
                         currentTower = null;
                         isActive = false;
+                        IsPlacing = false;
+                        LastPlaceTime = Time.time;
                     }
                 }
             }
@@ -122,6 +127,7 @@ namespace workshopTD
             if (towerScript.towerGoldCost <= currencyManagerScript.goldAmount && currencyManagerScript.TryTakeRune(cost.rune, cost.runeCost))
             {
                 isActive = true;
+                IsPlacing = true;
                 towerPrefabTest = tower;
                 towerScript = towerPrefabTest.GetComponent<TowerScript>();
                 print(towerScript);

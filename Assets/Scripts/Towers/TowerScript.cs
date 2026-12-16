@@ -140,6 +140,7 @@ namespace workshopTD
         {
             if (other.gameObject.CompareTag("Enemy"))
             {
+                Debug.Log("enemy entered");
                 if (CheckIfRight(other))
                 {
                     enemiesInTowerDetection.Add(other.gameObject);
@@ -220,15 +221,22 @@ namespace workshopTD
 
         public void DrainAmmo(int value)
         {
+            Debug.Log("draining ammo " + value);
             currentAmmo -= value;
             RefreshManaBar();
         }
 
         public void AddAmmo()
         {
+            
             int refill = Mathf.Min(BaseFountainScript.Instance.manaStock, ammoRefillAmount);
             BaseFountainScript.Instance.manaStock -= refill;
+            print(refill + " refill ammo");
             currentAmmo += refill;
+            if (currentAmmo >= maxAmmo)
+            {
+                currentAmmo = maxAmmo;
+            }
             RefreshManaBar();
             BaseFountainScript.Instance.UpdateManaBar();
         }

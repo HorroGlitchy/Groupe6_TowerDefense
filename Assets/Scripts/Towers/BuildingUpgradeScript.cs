@@ -47,6 +47,8 @@ public class BuildingUpgradeScript : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (TowerPlacementScript.IsPlacing || Time.time - TowerPlacementScript.LastPlaceTime < 0.2f)
+            return;
         print("hello tower");
 
         if (canvasActif != null && canvasActif != towerUpgradeCanva)

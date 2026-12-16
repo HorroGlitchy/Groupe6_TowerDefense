@@ -6,14 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Splashscreens.unity
+    guid: 1f091f451c63bae45a645e5f0ff71307
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: f05d0618c981ca844bac2e7ab57e5758
+  - enabled: 1
     path: Assets/Scenes/LA.unity
     guid: 84fba6d053b0ea741aa7321569c85f9d
   - enabled: 0
     path: Assets/Scenes/Marvin_Scene.unity
     guid: b6d8d61f28e0fcb4baeee6ebb932f120
-  - enabled: 0
-    path: Assets/Scenes/MainMenu.unity
-    guid: f05d0618c981ca844bac2e7ab57e5758
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05

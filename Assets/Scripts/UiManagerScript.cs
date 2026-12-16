@@ -58,7 +58,7 @@ public class UiManagerScript : MonoBehaviour
     public void Retry()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("SampleScene");
+        SceneManager.LoadScene("LA");
     }
 
     public void QuitMenu()

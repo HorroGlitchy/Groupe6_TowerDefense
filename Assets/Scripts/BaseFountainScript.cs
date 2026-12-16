@@ -38,7 +38,7 @@ namespace workshopTD
         void Start()
         {
             fountainLife = fountainMaxLife;
-            fountainLifeBar.value = fountainMaxLife;
+            fountainLifeBar.value = fountainLife;
             fountainLifeBar.maxValue = fountainMaxLife;
 
             manaGenerated = 6;
@@ -48,6 +48,7 @@ namespace workshopTD
 
         void Update()
         {
+            fountainLifeBar.value = fountainLife;
             if (CHEAT_infMana)
             {
                 manaStock = maxManaStock;
