@@ -22593,6 +22593,10 @@ PrefabInstance:
       propertyPath: cancelPlaceTower
       value: 
       objectReference: {fileID: -6063440917540631655, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 1766769129654069994, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
+      propertyPath: groundLayer.m_Bits
+      value: 1792
+      objectReference: {fileID: 0}
     - target: {fileID: 1802551823272139114, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -24635,7 +24639,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8349771862618519603, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: goldAmount
-      value: 30000
+      value: 6000
       objectReference: {fileID: 0}
     - target: {fileID: 8349771862618519603, guid: 9722d2c1e582d7d4186b05ee7a14a5c2, type: 3}
       propertyPath: iceRuneAmount
@@ -40491,7 +40495,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 2b1f299171421ac48905546300bb88bc, type: 3}
+  m_Resource: {fileID: 8300000, guid: f388830365fceca40abefca7828087f7, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1

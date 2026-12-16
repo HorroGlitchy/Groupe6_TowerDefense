@@ -69,7 +69,7 @@ namespace workshopTD
                     Mathf.Round(hit.point.z / gridSize) * gridSize
                 );
 
-                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Path"))
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Path") || hit.collider.gameObject.layer == LayerMask.NameToLayer("Tower"))
                 {
                     canPlace = false;
                 }

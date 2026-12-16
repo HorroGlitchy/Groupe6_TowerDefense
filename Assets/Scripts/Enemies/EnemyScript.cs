@@ -17,9 +17,7 @@ namespace workshopTD
 
         [Header("Enemy Options")]
         [SerializeField] public EnemyType enemyType;
-        [Range(100, 200)]
         [SerializeField] private int goldDropMin;
-        [Range(400, 500)]
         [SerializeField] private int goldDropMax;
         [SerializeField] private int damage;
         [SerializeField] private CurrencyManagerScript currencyManager;

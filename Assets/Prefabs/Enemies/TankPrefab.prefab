@@ -74,11 +74,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::workshopTD.EnemyScript
   enemyType: 0
   goldDropMin: 100
-  goldDropMax: 400
+  goldDropMax: 120
   damage: 35
   currencyManager: {fileID: 0}
   lifebar: {fileID: 2521399798804302153}
-  life: 1500
+  life: 3000
   baseSpeed: 2
   onDeath:
     m_PersistentCalls:
