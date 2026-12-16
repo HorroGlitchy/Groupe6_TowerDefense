@@ -1333,6 +1333,10 @@ MonoBehaviour:
     goldCost: 2200
     runeCost: 0
     rune: 2
+  thunderRenderers:
+  - {fileID: 7311149925413944020}
+  - {fileID: 6104476524025628661}
+  - {fileID: 2160307303106709176}
   hasProjectile: 1
   projectilePrefab: {fileID: 8130833945850265368, guid: 280dab6cbf2d6044d9fc59d38e23dcc7, type: 3}
   flightTime: 0.3
@@ -1823,6 +1827,21 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 610c9b4b97335e84990f4e322b69e747, type: 3}
+--- !u!23 &2160307303106709176 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5442687978599205766, guid: 610c9b4b97335e84990f4e322b69e747, type: 3}
+  m_PrefabInstance: {fileID: 6229247850936159550}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6104476524025628661 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 199793240871275211, guid: 610c9b4b97335e84990f4e322b69e747, type: 3}
+  m_PrefabInstance: {fileID: 6229247850936159550}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &7311149925413944020 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3676300640541325290, guid: 610c9b4b97335e84990f4e322b69e747, type: 3}
+  m_PrefabInstance: {fileID: 6229247850936159550}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8581447774892689727 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2406565569150174209, guid: 610c9b4b97335e84990f4e322b69e747, type: 3}

@@ -38,6 +38,12 @@ namespace workshopTD
         private float speed;
         [HideInInspector] public UnityEvent<GameObject> onDeath;
 
+        #region LifeFateLogic
+        private int fatedDamage;
+        private bool fatedToDie = false;
+        public bool FatedToDie => fatedToDie;
+        #endregion
+
         private void Awake()
         {
             splineAnimate = GetComponentInChildren<SplineAnimate>();
@@ -105,6 +111,18 @@ namespace workshopTD
             float prevProgress = splineAnimate.NormalizedTime;
             splineAnimate.MaxSpeed = speed;
             splineAnimate.NormalizedTime = prevProgress;
+        }
+
+        public void AddFatedDamage(int fateDamage)
+        {
+            fatedDamage += fateDamage;
+            if (fatedDamage >= life)
+                fatedToDie = true;
+        }
+
+        public void RemoveFatedDamage(int fateDamage)
+        {
+            fatedDamage -= fateDamage;
         }
     }
 
